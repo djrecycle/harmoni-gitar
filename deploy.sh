@@ -51,6 +51,7 @@ for attempt in 1 2 3; do
     --exclude '.next' \
     --exclude 'uploads' \
     --exclude 'backups' \
+    --exclude 'Tema' \
     --exclude 'tsconfig.tsbuildinfo' \
     --exclude '.env.local' \
     --exclude '.env.docker' \
