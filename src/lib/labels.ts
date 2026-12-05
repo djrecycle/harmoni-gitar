@@ -30,5 +30,7 @@ export type LessonLocation = (typeof LOCATIONS)[number];
 export const LOCATION_LABEL: Record<LessonLocation, string> = { studio: "Studio", rumah_siswa: "Student's home", online: "Online" };
 
 export const SEGMENT_LABEL = { warmup: "Warm-up, posture & technique", etude: "Etude", piece: "Piece" } as const;
+/** Short segment names for small places (chips, the rosette). */
+export const SEGMENT_SHORT_LABEL = { warmup: "Warm-up", etude: "Etude", piece: "Piece" } as const;
 
 export const LESSON_KIND_LABEL = { theory: "Theory", technique: "Technique", etude: "Etude", piece: "Piece", check: "Unit check" } as const;

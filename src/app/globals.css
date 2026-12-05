@@ -3,53 +3,68 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.985 0.006 285);
-  --foreground: oklch(0.22 0.03 285);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.03 285);
-  --muted: oklch(0.955 0.012 285);
-  --muted-foreground: oklch(0.5 0.03 285);
-  --border: oklch(0.91 0.015 285);
-  --input: oklch(0.88 0.02 285);
-  --primary: oklch(0.52 0.22 277);
-  --primary-foreground: oklch(0.99 0 0);
-  --primary-soft: oklch(0.94 0.04 277);
-  --accent: oklch(0.82 0.16 75);
-  --accent-foreground: oklch(0.28 0.06 60);
-  --success: oklch(0.6 0.16 155);
-  --success-soft: oklch(0.95 0.05 155);
-  --danger: oklch(0.58 0.22 25);
-  --danger-soft: oklch(0.96 0.03 25);
-  --warning-soft: oklch(0.96 0.06 85);
-  --ring: oklch(0.52 0.22 277 / 0.45);
-  --radius: 0.9rem;
+  /* Tema "Kayu & Senar": krem kayu spruce, cokelat rosewood, oranye untuk aksi utama. */
+  --background: #f6eedf;
+  --foreground: #2b1d14;
+  --card: #fffaf2;
+  --card-foreground: #2b1d14;
+  --muted: #f1e5d1;
+  --muted-foreground: #75604f;
+  --border: #e6d7bf;
+  --input: #d8c4a6;
+  --primary: #c84b17;
+  --primary-foreground: #ffffff;
+  --primary-soft: #fbe1d4;
+  --accent: #f2a51a;
+  --accent-foreground: #2b1d14;
+  --success: #2a7d52;
+  --success-soft: #dcefe3;
+  --danger: #b42318;
+  --danger-soft: #fbe4e1;
+  --warning-soft: #fde9c4;
+  --ring: #c84b1773;
+  /* Baru: kartu hero gelap (latihan hari ini, level) dan warna XP/level */
+  --rosewood: #4a2416;
+  --rosewood-foreground: #f6e7cf;
+  --rosewood-muted: #d9bfa0;
+  --rosewood-soft: #5e3020;
+  --xp: #7c3aed;
+  --xp-soft: #ede4fd;
+  --radius: 1.1rem;
 }
 
 .dark {
   color-scheme: dark; /* native controls (dropdown popups, scrollbars) follow the dark theme */
-  --background: oklch(0.17 0.02 285);
-  --foreground: oklch(0.95 0.01 285);
-  --card: oklch(0.21 0.025 285);
-  --card-foreground: oklch(0.95 0.01 285);
-  --muted: oklch(0.26 0.025 285);
-  --muted-foreground: oklch(0.7 0.03 285);
-  --border: oklch(0.31 0.03 285);
-  --input: oklch(0.35 0.03 285);
-  --primary: oklch(0.7 0.16 277);
-  --primary-foreground: oklch(0.16 0.03 285);
-  --primary-soft: oklch(0.29 0.06 277);
-  --accent: oklch(0.8 0.15 75);
-  --accent-foreground: oklch(0.2 0.04 60);
-  --success: oklch(0.74 0.16 155);
-  --success-soft: oklch(0.28 0.06 155);
-  --danger: oklch(0.7 0.19 25);
-  --danger-soft: oklch(0.29 0.07 25);
-  --warning-soft: oklch(0.3 0.06 85);
-  --ring: oklch(0.7 0.16 277 / 0.5);
+  --background: #1a110c;
+  --foreground: #f6e7cf;
+  --card: #24170f;
+  --card-foreground: #f6e7cf;
+  --muted: #2e1e14;
+  --muted-foreground: #cdb59a;
+  --border: #3d2a1d;
+  --input: #4a3424;
+  --primary: #ef7a45;
+  --primary-foreground: #1a110c;
+  --primary-soft: #4a2416;
+  --accent: #f2a51a;
+  --accent-foreground: #1a110c;
+  --success: #4cc285;
+  --success-soft: #173826;
+  --danger: #f07167;
+  --danger-soft: #3d1a16;
+  --warning-soft: #3d2a12;
+  --ring: #ef7a4580;
+  --rosewood: #3a1c11;
+  --rosewood-foreground: #f6e7cf;
+  --rosewood-muted: #d9bfa0;
+  --rosewood-soft: #4f2a1b;
+  --xp: #a78bfa;
+  --xp-soft: #2e2150;
 }
 
 @theme inline {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -69,6 +84,12 @@
   --color-danger-soft: var(--danger-soft);
   --color-warning-soft: var(--warning-soft);
   --color-ring: var(--ring);
+  --color-rosewood: var(--rosewood);
+  --color-rosewood-foreground: var(--rosewood-foreground);
+  --color-rosewood-muted: var(--rosewood-muted);
+  --color-rosewood-soft: var(--rosewood-soft);
+  --color-xp: var(--xp);
+  --color-xp-soft: var(--xp-soft);
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 0.2rem);
   --radius-sm: calc(var(--radius) - 0.4rem);
@@ -102,6 +123,13 @@
   select optgroup {
     background-color: var(--card);
     color: var(--foreground);
+  }
+  /* Judul memakai Bricolage Grotesque (lebih ceria); isi tetap Plus Jakarta Sans */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -151,10 +179,10 @@
  * colours are fixed: a moving line on the beat (it glides in time with the tempo), a light band on the bar, and the
  * notes being played turn blue.
  */
-.at-cursor-bar { background: rgba(250, 204, 21, 0.22); }
-.at-cursor-beat { background: rgba(79, 70, 229, 0.9); box-shadow: 0 0 6px rgba(79, 70, 229, 0.6); }
-.at-highlight * { fill: #4f46e5; stroke: #4f46e5; }
-.at-selection div { background: rgba(79, 70, 229, 0.12); }
+.at-cursor-bar { background: rgba(242, 165, 26, 0.22); }
+.at-cursor-beat { background: rgba(200, 75, 23, 0.9); box-shadow: 0 0 6px rgba(200, 75, 23, 0.6); }
+.at-highlight * { fill: #c84b17; stroke: #c84b17; }
+.at-selection div { background: rgba(200, 75, 23, 0.12); }
 
 /* Lesson illustrations (src/components/illustrations). */
 .ill-pop { transform-box: fill-box; transform-origin: center; animation: ill-pop 0.35s ease-out; }
@@ -179,3 +207,21 @@
   font-display: block;
 }
 .font-music { font-family: "Bravura", serif; font-feature-settings: normal; line-height: 1; }
+
+/*
+ * Rosette: lingkaran progres bergaya hiasan lubang suara gitar klasik (dipakai di kartu "Latihan hari ini" dan timer).
+ * Pakai di <svg>: lingkaran jalur `.rosette-track`, busur progres `.rosette-arc` (stroke-dasharray dari progres),
+ * cincin mosaik `.rosette-tiles` + `.rosette-tiles-alt`, dan lubang suara `.rosette-hole`.
+ */
+.rosette-track { fill: none; stroke: var(--rosewood-soft); }
+.rosette-arc { fill: none; stroke: var(--accent); stroke-linecap: round; transition: stroke-dasharray 0.4s ease; }
+.rosette-tiles { fill: none; stroke: #d9a066; stroke-dasharray: 3 2.2; }
+.rosette-tiles-alt { fill: none; stroke: var(--success); stroke-dasharray: 1.4 3.8; stroke-dashoffset: -0.8; }
+.rosette-hole { fill: #1f120b; }
+/* Large rosette with the practice clock (RosetteClock), drawn on a light card: lighter track, orange arc. */
+.rosette-lg .rosette-track { stroke: var(--border); }
+.rosette-lg .rosette-arc { stroke: var(--primary); }
+.rosette-lg .rosette-tiles { stroke: #c89157; stroke-dasharray: 4 2.6; }
+.rosette-lg .rosette-tiles-alt { stroke-dasharray: 1.6 5; stroke-dashoffset: -1; }
+.rosette-lg .rosette-hole { fill: var(--rosewood); }
+.rosette-ring { fill: none; stroke: var(--rosewood); }

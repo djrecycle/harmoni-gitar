@@ -413,6 +413,9 @@ export const id: Record<string, string> = {
     "Sekitar {0} menit: pemanasan & teknik, etude, dan lagu. Lebih baik sedikit setiap hari daripada banyak seminggu sekali.",
   "Segment {0} of {1}": "Segmen {0} dari {1}",
   "Segment progress": "Kemajuan segmen",
+  "time left": "tersisa",
+  "Time left: {0}": "Sisa waktu: {0}",
+  done: "selesai",
   "Sit up straight, check your posture, then the technique exercise from your lesson: rest stroke / free stroke, block position, open strings.":
     "Duduk tegap dan periksa posturmu, lalu latihan teknik dari pelajaranmu: petikan apoyando / tirando, posisi blok, dawai terbuka.",
   "The etude you are learning now. Slowly, two bars at a time.": "Etude yang sedang kamu pelajari. Pelan-pelan, dua birama sekali.",
@@ -519,6 +522,12 @@ export const id: Record<string, string> = {
   "See schedule": "Lihat jadwal",
   "Latest note from your teacher": "Catatan terbaru dari guru",
   "No notes yet.": "Belum ada catatan.",
+  "Today's practice": "Latihan hari ini",
+  "Today's practice: {0} of {1} minutes": "Latihan hari ini: {0} dari {1} menit",
+  "of {0}′": "dari {0}′",
+  "Warm-up": "Pemanasan",
+  "Continue practising": "Lanjut latihan",
+  "{0} of {1}": "{0} dari {1}",
 
   // Pieces & notation (stage 2)
   Pieces: "Karya",

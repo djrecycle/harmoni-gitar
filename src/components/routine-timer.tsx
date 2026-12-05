@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { CircleCheck, Flag, Minus, Pause, Play, Plus, RotateCcw, SkipForward } from "lucide-react";
+import { Check, CircleCheck, Flag, Minus, Pause, Play, Plus, RotateCcw, SkipForward } from "lucide-react";
 import { toast } from "sonner";
 import { savePracticeSession } from "@/app/actions/practice";
 import { Metronome } from "@/components/metronome";
@@ -10,9 +10,9 @@ import { ScorePlayer } from "@/components/score/score-player";
 import { TempoLadder } from "@/components/tempo-ladder";
 import { Button } from "@/components/ui/button";
 import { Select, Textarea } from "@/components/ui/input";
-import { Progress } from "@/components/ui/misc";
+import { RosetteClock } from "@/components/rosette";
 import { audioTime, scheduleChime, unlockAudio } from "@/lib/audio";
-import { SEGMENT_LABEL } from "@/lib/labels";
+import { SEGMENT_LABEL, SEGMENT_SHORT_LABEL } from "@/lib/labels";
 import { ROUTINE_KEYS, type RoutineKey, type RoutineSegments } from "@/lib/routine";
 import { GENERAL_BPM_KEY } from "@/lib/practice-keys";
 import { cn, shortLabel } from "@/lib/utils";
@@ -345,79 +345,105 @@ export function RoutineTimer({
     <div className="grid gap-4">
       <div className="grid gap-4 lg:grid-cols-[1fr_22rem] lg:items-start">
         <div className="grid gap-4">
-          <div className="rounded-2xl border bg-card p-5 text-center shadow-sm">
-            <p className="text-xs font-bold tracking-wider text-primary uppercase">
-              {t("Segment {0} of {1}", state.index + 1, segments.length)}
-            </p>
-            <h2 className="mt-1 text-2xl font-extrabold">{t(SEGMENT_LABEL[seg.key])}</h2>
-            <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">{t(SEGMENT_HINT[seg.key])}</p>
-            <p className={cn("my-5 text-7xl font-extrabold tabular-nums", running ? "text-foreground" : "text-muted-foreground")} aria-live="off">
-              {mmss(remaining)}
-            </p>
-            <Progress value={(current(state.index) / seg.ms) * 100} label={t("Segment progress")} />
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
-              {running ? (
-                <Button size="lg" variant="secondary" onClick={pause}>
-                  <Pause /> {t("Pause")}
-                </Button>
-              ) : (
-                <Button size="lg" onClick={start}>
-                  <Play /> {state.startedAt ? t("Continue") : t("Start practising")}
-                </Button>
-              )}
+          <ol className="grid grid-cols-3 gap-1.5" aria-label={t("Segment {0} of {1}", state.index + 1, segments.length)}>
+            {segments.map((s, i) => {
+              const done = i < state.index;
+              const now_ = i === state.index;
+              return (
+                <li
+                  key={s.key}
+                  aria-current={now_ ? "step" : undefined}
+                  className={cn(
+                    "relative overflow-hidden rounded-[0.9rem] border-2 bg-card px-1 py-2 text-center leading-tight",
+                    now_ ? "border-primary text-primary" : done ? "border-accent bg-warning-soft" : "border-border",
+                  )}
+                >
+                  <span className="block truncate text-[0.8rem] font-extrabold">{t(SEGMENT_SHORT_LABEL[s.key])}</span>
+                  <span className={cn("block text-[0.7rem] font-bold tabular-nums", !now_ && "text-muted-foreground")}>
+                    {done ? (
+                      <span className="inline-flex items-center gap-0.5 text-foreground">
+                        <Check className="size-3" /> {t("done")}
+                      </span>
+                    ) : now_ && state.startedAt ? (
+                      `${mmss(current(i))} / ${Math.round(s.ms / 60_000)}′`
+                    ) : (
+                      `${Math.round(s.ms / 60_000)}′`
+                    )}
+                  </span>
+                  {now_ && (
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-primary-soft">
+                      <span className="block h-full bg-primary" style={{ width: `${Math.min(100, (current(i) / s.ms) * 100)}%` }} />
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+
+          <div className="flex flex-col items-center gap-3 rounded-2xl border bg-card p-5 text-center shadow-sm">
+            <div>
+              <p className="text-xs font-bold tracking-wider text-primary uppercase">
+                {t("Segment {0} of {1}", state.index + 1, segments.length)}
+              </p>
+              <h2 className="mt-0.5 text-2xl font-extrabold">{t(SEGMENT_LABEL[seg.key])}</h2>
+            </div>
+            <RosetteClock
+              left={remaining / seg.ms}
+              time={mmss(remaining)}
+              caption={t("time left")}
+              label={t("Time left: {0}", mmss(remaining))}
+              dim={!running}
+            />
+            <p className="max-w-md text-sm text-muted-foreground">{t(SEGMENT_HINT[seg.key])}</p>
+
+            <div className="mt-1 flex items-start justify-center gap-5 sm:gap-7">
               {state.startedAt && (
-                <>
-                  <Button size="lg" variant="outline" onClick={skip}>
-                    <SkipForward /> {state.index >= segments.length - 1 ? t("Finish") : t("Next segment")}
-                  </Button>
-                  <Button size="lg" variant="outline" onClick={finish}>
-                    <Flag /> {t("Done for today")}
-                  </Button>
-                </>
+                <RoundControl label={t("Done for today")} onClick={finish}>
+                  <Flag className="size-5" />
+                </RoundControl>
+              )}
+              <div className="flex flex-col items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={running ? pause : start}
+                  aria-label={running ? t("Pause") : state.startedAt ? t("Continue") : t("Start practising")}
+                  className="grid size-[4.5rem] place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_10px_20px_-8px_rgba(200,75,23,0.8)] transition-transform active:scale-95"
+                >
+                  {running ? <Pause className="size-7 fill-current" /> : <Play className="ml-1 size-7 fill-current" />}
+                </button>
+                <span className="text-xs font-extrabold" aria-hidden="true">
+                  {running ? t("Pause") : state.startedAt ? t("Continue") : t("Start practising")}
+                </span>
+              </div>
+              {state.startedAt && (
+                <RoundControl label={state.index >= segments.length - 1 ? t("Finish") : t("Next segment")} onClick={skip}>
+                  <SkipForward className="size-5 fill-current" />
+                </RoundControl>
               )}
             </div>
+
             {learning && (
-              <p className="mt-4 text-sm">
+              <p className="text-sm">
                 {t("Now learning:")}{" "}
                 <Link href={learning.href} className="font-semibold text-primary hover:underline">
                   {learning.title}
                 </Link>
               </p>
             )}
-          </div>
-
-          <ol className="grid gap-2 rounded-xl border bg-card p-4 shadow-xs">
-            {segments.map((s, i) => {
-              const done = i < state.index;
-              return (
-                <li key={s.key} className={cn("grid grid-cols-[1.5rem_1fr_auto] items-center gap-3 rounded-lg p-2", i === state.index && "bg-primary-soft")}>
-                  <span className={cn("grid size-6 place-items-center rounded-full text-xs font-bold", done ? "bg-success text-white" : "bg-muted")}>
-                    {done ? <CircleCheck className="size-4" /> : i + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold">{t(SEGMENT_LABEL[s.key])}</p>
-                    <Progress value={(current(i) / s.ms) * 100} className="mt-1 h-1.5" label={t(SEGMENT_LABEL[s.key])} />
-                  </div>
-                  <span className="text-xs text-muted-foreground tabular-nums">
-                    {mmss(current(i))} / {Math.round(s.ms / 60_000)}′
-                  </span>
-                </li>
-              );
-            })}
-            <li className="flex items-center justify-between border-t px-2 pt-3 text-sm">
-              <span className="font-semibold">{t("Total")}</span>
-              <span className="tabular-nums">
-                {mmss(totalMs)} / {Math.round(plannedMs / 60_000)}′
+            <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t pt-3 text-sm">
+              <span>
+                <span className="font-semibold">{t("Total")}</span>{" "}
+                <span className="tabular-nums text-muted-foreground">
+                  {mmss(totalMs)} / {Math.round(plannedMs / 60_000)}′
+                </span>
               </span>
-            </li>
-            {state.startedAt && (
-              <li className="flex justify-end">
+              {state.startedAt && (
                 <Button variant="ghost" size="sm" onClick={reset} className="text-muted-foreground">
                   <RotateCcw /> {t("Start over")}
                 </Button>
-              </li>
-            )}
-          </ol>
+              )}
+            </div>
+          </div>
         </div>
 
         <div className="grid gap-3">
@@ -502,6 +528,25 @@ export function RoutineTimer({
           />
         </section>
       )}
+    </div>
+  );
+}
+
+/** Round outline button with a caption under it (next to the big play button). */
+function RoundControl({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <div className="flex w-16 flex-col items-center gap-1.5 pt-3">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={label}
+        className="grid size-12 place-items-center rounded-full border bg-card text-foreground transition-colors hover:bg-muted active:scale-95"
+      >
+        {children}
+      </button>
+      <span className="text-center text-[0.7rem] leading-tight font-semibold text-muted-foreground" aria-hidden="true">
+        {label}
+      </span>
     </div>
   );
 }

@@ -74,9 +74,24 @@ export function BottomNav({ role }: { role: "teacher" | "student" }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const all = NAV[role];
-  const main = all.slice(0, BOTTOM_MAX);
-  const remaining = all.slice(BOTTOM_MAX);
+  // Students: the practice timer is the round button in the middle (tema "Kayu & Senar").
+  const center = role === "student" ? all.find((i) => i.href === "/siswa/latihan") : undefined;
+  const rest = all.filter((i) => i !== center);
+  const main = rest.slice(0, BOTTOM_MAX - (center ? 1 : 0));
+  const remaining = rest.slice(main.length);
   const remainingActive = remaining.some((i) => active(path, i));
+  const half = Math.ceil(main.length / 2);
+  const tab = (i: Item) => (
+    <Link
+      key={i.href}
+      href={i.href}
+      aria-current={active(path, i) ? "page" : undefined}
+      className={cn("flex flex-col items-center gap-0.5 py-2 text-[0.65rem]", active(path, i) ? "font-extrabold text-primary" : "font-semibold text-muted-foreground")}
+    >
+      <i.Icon className="size-5" />
+      {t(i.label).split(" ")[0]}
+    </Link>
+  );
 
   return (
     <>
@@ -119,22 +134,32 @@ export function BottomNav({ role }: { role: "teacher" | "student" }) {
       <nav
         aria-label={t("Bottom menu")}
         className="fixed inset-x-0 bottom-0 z-50 grid border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
-        style={{ gridTemplateColumns: `repeat(${main.length + 1}, minmax(0, 1fr))` }}
+        style={{ gridTemplateColumns: `repeat(${main.length + (center ? 2 : 1)}, minmax(0, 1fr))` }}
       >
-        {main.map((i) => (
-          <Link
-            key={i.href}
-            href={i.href}
-            aria-current={active(path, i) ? "page" : undefined}
-            className={cn("flex flex-col items-center gap-0.5 py-2 text-[0.65rem] font-semibold", active(path, i) ? "text-primary" : "text-muted-foreground")}
-          >
-            <i.Icon className="size-5" />
-            {t(i.label).split(" ")[0]}
-          </Link>
-        ))}
+        {center ? (
+          <>
+            {main.slice(0, half).map(tab)}
+            <Link
+              href={center.href}
+              aria-current={active(path, center) ? "page" : undefined}
+              className={cn(
+                "-mt-6 flex flex-col items-center gap-0.5 pb-2 text-[0.65rem] font-extrabold",
+                active(path, center) ? "text-primary" : "text-muted-foreground",
+              )}
+            >
+              <span className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_0_0_5px_var(--card),0_8px_18px_-6px_rgba(200,75,23,0.7)]">
+                <center.Icon className="size-6" />
+              </span>
+              {t(center.label).split(" ")[0]}
+            </Link>
+            {main.slice(half).map(tab)}
+          </>
+        ) : (
+          main.map(tab)
+        )}
         <button
           onClick={() => setOpen((b) => !b)}
-          className={cn("flex flex-col items-center gap-0.5 py-2 text-[0.65rem] font-semibold", remainingActive || open ? "text-primary" : "text-muted-foreground")}
+          className={cn("flex flex-col items-center gap-0.5 py-2 text-[0.65rem]", remainingActive || open ? "font-extrabold text-primary" : "font-semibold text-muted-foreground")}
         >
           <Ellipsis className="size-5" />
           {t("Menu")}
