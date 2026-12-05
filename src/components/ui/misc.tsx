@@ -122,11 +122,11 @@ export function StatCard({
   keterangan?: string;
 }) {
   return (
-    <div className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-xs">
-      {icon && <div className="grid size-11 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary [&_svg]:size-5">{icon}</div>}
+    <div className="flex items-center gap-4 rounded-[1.1rem] border bg-card p-4 shadow-xs">
+      {icon && <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary [&_svg]:size-5">{icon}</div>}
       <div className="min-w-0">
-        <p className="text-xs font-medium text-muted-foreground">{label}</p>
-        <p className="truncate text-2xl font-extrabold leading-tight">{value}</p>
+        <p className="text-xs font-semibold text-muted-foreground">{label}</p>
+        <p className="font-display truncate text-2xl font-extrabold leading-tight">{value}</p>
         {keterangan && <p className="truncate text-xs text-muted-foreground">{keterangan}</p>}
       </div>
     </div>

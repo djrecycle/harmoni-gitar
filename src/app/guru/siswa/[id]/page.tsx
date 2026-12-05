@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarPlus, CircleCheck, ClipboardList, Gift, Lock, LockOpen, Mic, Plus } from "lucide-react";
+import { ArrowLeft, CalendarDays, CalendarPlus, CircleCheck, ClipboardList, Flame, Gift, Lock, LockOpen, Mic, Plus, Timer } from "lucide-react";
 import { approveUnit, setUnitOpen } from "@/app/actions/learning";
 import { setActive } from "@/app/actions/students";
 import { ActionButton } from "@/components/action-button";
 import { JournalList, PracticeStatCards, WeekTracker } from "@/components/practice-summary";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Alert, Badge, PageHeader, Progress } from "@/components/ui/misc";
+import { Alert, Badge } from "@/components/ui/misc";
 import { listTeacherAssignments } from "@/lib/assignments";
 import { getExtraLessons, getUnitCheck, getUnitMap } from "@/lib/curriculum";
 import { dayName, formatDay, shortTime } from "@/lib/dates";
@@ -22,7 +22,7 @@ import { ASSIGNMENT_STATUS_LABEL, ASSIGNMENT_STATUS_TONE } from "@/lib/rubric";
 import { listSlots, studentMeetings } from "@/lib/schedule";
 import { requireTeacher } from "@/lib/session";
 import { getStudentOfTeacher, routineFor } from "@/lib/students";
-import { formatDate, formatDateTime, today, plainText } from "@/lib/utils";
+import { cn, formatDate, formatDateTime, today, plainText } from "@/lib/utils";
 import { getT } from "@/i18n/server";
 import { ProfileForm, ResetPasswordButton, TeacherCheckForm } from "./forms";
 import { PieceRows } from "./piece-rows";
@@ -80,41 +80,64 @@ export default async function StudentProfilePage({ params }: Props) {
       <Link href="/guru/siswa" className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> {t("Students")}
       </Link>
-      <PageHeader
-        title={s.user.name}
-        description={
-          <span className="flex flex-wrap items-center gap-2">
-            <span>@{s.user.username}</span>
-            <Badge tone={active ? "success" : "neutral"}>{active ? t("Active") : t("Inactive")}</Badge>
-            {s.user.mustChangePassword && <Badge>{t("Has not changed the initial password")}</Badge>}
-          </span>
-        }
-        action={
-          <>
-            <ResetPasswordButton studentId={id} name={s.user.name} />
-            {active ? (
-              <ActionButton
-                action={setActive.bind(null, id, false)}
-                confirm={t("Make {0} inactive? They are signed out at once and cannot sign in until you activate them again. Their data is kept.", s.user.name)}
-                variant="danger-soft"
-              >
-                {t("Deactivate")}
-              </ActionButton>
-            ) : (
-              <ActionButton action={setActive.bind(null, id, true)} variant="secondary">
-                {t("Activate again")}
-              </ActionButton>
+      {/* Student header on rosewood: who, how they practise, and the account actions. */}
+      <header className="mb-6 grid gap-4 rounded-[1.5rem] bg-rosewood p-4 text-rosewood-foreground shadow-[0_10px_24px_-12px_rgba(74,36,22,0.6)] sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+        <div className="flex min-w-0 items-center gap-4">
+          <span
+            className={cn(
+              "font-display grid size-14 shrink-0 place-items-center rounded-full text-2xl font-extrabold",
+              active ? "bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-[0_0_0_3px_var(--rosewood),0_0_0_5px_var(--accent)]" : "bg-rosewood-soft text-rosewood-muted",
             )}
-          </>
-        }
-      />
+          >
+            {s.user.name.trim().slice(0, 1).toUpperCase()}
+          </span>
+          <div className="min-w-0">
+            <h1 className="truncate text-2xl font-extrabold sm:text-3xl">{s.user.name}</h1>
+            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-rosewood-muted">
+              <span>@{s.user.username}</span>
+              <Badge tone={active ? "success" : "neutral"}>{active ? t("Active") : t("Inactive")}</Badge>
+              {s.user.mustChangePassword && <Badge tone="warning">{t("Has not changed the initial password")}</Badge>}
+            </p>
+          </div>
+        </div>
+        <dl className="grid grid-cols-3 gap-2 lg:row-start-2 lg:col-span-2">
+          {[
+            { label: t("Streak"), value: stats.streak, Icon: Flame },
+            { label: t("This week"), value: t("{0} min", stats.weekMinutes), Icon: Timer },
+            { label: t("Days this week"), value: `${stats.daysThisWeek}/7`, Icon: CalendarDays },
+          ].map(({ label, value, Icon }) => (
+            <div key={label} className="rounded-[0.9rem] bg-rosewood-soft p-2.5 sm:p-3">
+              <dt className="flex items-center gap-1.5 text-[0.7rem] font-semibold text-rosewood-muted">
+                <Icon className="size-3.5 shrink-0 text-accent" /> {label}
+              </dt>
+              <dd className="font-display mt-1 text-xl leading-none font-extrabold sm:text-2xl">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex flex-wrap gap-2 lg:col-start-2 lg:row-start-1 lg:justify-end">
+          <ResetPasswordButton studentId={id} name={s.user.name} />
+          {active ? (
+            <ActionButton
+              action={setActive.bind(null, id, false)}
+              confirm={t("Make {0} inactive? They are signed out at once and cannot sign in until you activate them again. Their data is kept.", s.user.name)}
+              variant="danger-soft"
+            >
+              {t("Deactivate")}
+            </ActionButton>
+          ) : (
+            <ActionButton action={setActive.bind(null, id, true)} variant="secondary">
+              {t("Activate again")}
+            </ActionButton>
+          )}
+        </div>
+      </header>
       {!active && (
         <Alert kind="warning" className="mb-6">
           {t("This student is inactive: they cannot sign in and are left out of the schedule. Nothing has been deleted.")}
         </Alert>
       )}
 
-      <nav className="mb-6 flex gap-2 overflow-x-auto pb-1 text-sm font-semibold">
+      <nav className="mb-6 flex gap-2 overflow-x-auto pb-1 text-[0.8rem] [scrollbar-width:none]">
         {[
           ["#kemajuan", t("Progress")],
           ["#karya", t("Pieces")],
@@ -122,7 +145,7 @@ export default async function StudentProfilePage({ params }: Props) {
           ["#jadwal", t("Schedule")],
           ["#profil", t("Profile")],
         ].map(([href, label]) => (
-          <a key={href} href={href} className="shrink-0 rounded-full border bg-card px-3 py-1.5 hover:bg-muted">
+          <a key={href} href={href} className="flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-input bg-card px-3.5 font-bold text-muted-foreground hover:border-primary hover:text-primary">
             {label}
           </a>
         ))}
@@ -165,7 +188,7 @@ export default async function StudentProfilePage({ params }: Props) {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <CardTitle className="flex items-center gap-2">
-                      <span className="size-3 rounded-full" style={{ background: u.color ?? "var(--primary)" }} />
+                      <span className="size-3 shrink-0 rounded-full" style={{ background: u.color ?? "var(--success)" }} />
                       {t("Unit {0}", u.order)} · {u.title}
                     </CardTitle>
                     <CardDescription>
@@ -188,7 +211,20 @@ export default async function StudentProfilePage({ params }: Props) {
               <CardContent>
                 {u.lessons.length ? (
                   <>
-                    <Progress value={(u.done / u.lessons.length) * 100} className="mb-3" />
+                    <div
+                      className="mb-3 grid gap-[3px]"
+                      style={{ gridTemplateColumns: `repeat(${u.lessons.length}, minmax(0, 1fr))` }}
+                      role="img"
+                      aria-label={t("{0} of {1} lessons done", u.done, u.lessons.length)}
+                    >
+                      {u.lessons.map((l) => (
+                        <span
+                          key={l.id}
+                          className={cn("h-1.5 rounded-full", l.state === "open" ? "bg-accent" : l.state === "done" ? "" : "bg-border dark:bg-input")}
+                          style={l.state === "done" ? { backgroundColor: u.color ?? "var(--success)" } : undefined}
+                        />
+                      ))}
+                    </div>
                     <details>
                       <summary className="cursor-pointer text-sm font-semibold text-primary">{t("Show lessons")}</summary>
                       <ol className="mt-2 grid gap-1 text-sm">

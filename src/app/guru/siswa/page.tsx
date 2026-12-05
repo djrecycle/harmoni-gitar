@@ -11,7 +11,7 @@ import { db, schema } from "@/db";
 import { daysSince, getPracticeStatsMany } from "@/lib/practice";
 import { requireTeacher } from "@/lib/session";
 import { listStudents } from "@/lib/students";
-import { formatDate } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 import { getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -98,10 +98,19 @@ export default async function StudentsPage() {
                     const since = daysSince(st.lastPractice);
                     return (
                       <li key={s.id}>
-                        <Link href={`/guru/siswa/${s.id}`} className="flex items-center gap-3 rounded-xl border bg-card p-4 shadow-xs transition-colors hover:border-primary/50">
-                          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary-soft font-bold text-primary">{s.name.trim().slice(0, 1).toUpperCase()}</span>
+                        <Link href={`/guru/siswa/${s.id}`} className="flex items-center gap-3 rounded-[1.1rem] border bg-card p-4 shadow-xs transition-colors hover:border-primary/50">
+                          <span
+                            className={cn(
+                              "font-display grid size-11 shrink-0 place-items-center rounded-full text-lg font-extrabold",
+                              s.status === "active"
+                                ? "bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-[0_0_0_2px_var(--card),0_0_0_4px_var(--accent)]"
+                                : "bg-muted text-muted-foreground",
+                            )}
+                          >
+                            {s.name.trim().slice(0, 1).toUpperCase()}
+                          </span>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate font-bold">{s.name}</p>
+                            <p className="truncate font-extrabold">{s.name}</p>
                             <p className="truncate text-xs text-muted-foreground">
                               @{s.username} · {s.currentUnitTitle ?? "-"}
                             </p>

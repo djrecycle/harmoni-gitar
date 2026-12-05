@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarDays, CircleAlert, ClipboardCheck, MailPlus, Mic, Timer, Users } from "lucide-react";
+import { CalendarDays, CircleAlert, ClipboardCheck, Flame, MailPlus, Mic, Timer, Users } from "lucide-react";
 import { PasswordChangedNotice } from "@/components/password-changed-notice";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { EmptyState, PageHeader, StatCard } from "@/components/ui/misc";
+import { EmptyState, PageHeader } from "@/components/ui/misc";
 import { reviewQueue } from "@/lib/assignments";
 import { getUnitMap } from "@/lib/curriculum";
 import { shortTime } from "@/lib/dates";
@@ -45,6 +45,8 @@ export default async function TeacherDashboard({ searchParams }: { searchParams:
   );
 
   const weekTotal = active.reduce((n, s) => n + stats.get(s.id)!.weekMinutes, 0);
+  // The next meeting today that has not been marked yet (attendance still "scheduled").
+  const nextToday = todays.find((m) => m.status === "scheduled");
 
   return (
     <>
@@ -67,12 +69,55 @@ export default async function TeacherDashboard({ searchParams }: { searchParams:
         </EmptyState>
       ) : (
         <div className="grid gap-6">
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <StatCard label={t("Active students")} value={active.length} icon={<Users />} />
-            <StatCard label={t("Meetings today")} value={todays.length} icon={<CalendarDays />} />
-            <StatCard label={t("Recordings to review")} value={toReview.length} icon={<Mic />} />
-            <StatCard label={t("Practice this week (all students)")} value={t("{0} min", weekTotal)} icon={<Timer />} />
-          </div>
+          {/* Today at a glance, on rosewood like the student's "Today's practice" card. */}
+          <section
+            aria-labelledby="hari-ini"
+            className="grid gap-4 rounded-[1.5rem] bg-rosewood p-4 text-rosewood-foreground shadow-[0_10px_24px_-12px_rgba(74,36,22,0.6)] sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-center lg:gap-6"
+          >
+            <div className="grid gap-3">
+              <div>
+                <h2 id="hari-ini" className="text-xs font-bold tracking-[0.08em] text-rosewood-muted uppercase">
+                  {t("Today")}
+                </h2>
+                <p className="font-display mt-1 text-2xl leading-tight font-extrabold sm:text-[1.7rem]">
+                  {nextToday
+                    ? t("Next: {0} with {1}", shortTime(nextToday.startTime), nextToday.studentName)
+                    : todays.length
+                      ? t("All of today's meetings are marked.")
+                      : t("No meetings today.")}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button asChild className="rounded-xl">
+                  <Link href={nextToday ? `/guru/jadwal/${nextToday.id}` : "/guru/jadwal"}>
+                    <CalendarDays /> {nextToday ? t("Open meeting") : t("See schedule")}
+                  </Link>
+                </Button>
+                {toReview.length > 0 && (
+                  <Button asChild variant="outline" className="rounded-xl border-rosewood-muted/50 bg-rosewood-soft text-rosewood-foreground hover:bg-rosewood-soft/80">
+                    <Link href="/guru/penilaian">
+                      <Mic /> {t("Reviews")} ({toReview.length})
+                    </Link>
+                  </Button>
+                )}
+              </div>
+            </div>
+            <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {[
+                { label: t("Active students"), value: active.length, Icon: Users },
+                { label: t("Meetings today"), value: todays.length, Icon: CalendarDays },
+                { label: t("Recordings to review"), value: toReview.length, Icon: Mic },
+                { label: t("Practice this week (all students)"), value: t("{0} min", weekTotal), Icon: Timer },
+              ].map(({ label, value, Icon }) => (
+                <div key={label} className="flex flex-col gap-1 rounded-[0.9rem] bg-rosewood-soft p-3">
+                  <dt className="flex items-start gap-1.5 text-[0.7rem] leading-tight font-semibold text-rosewood-muted">
+                    <Icon className="size-3.5 shrink-0 text-accent" /> {label}
+                  </dt>
+                  <dd className="font-display mt-auto text-2xl leading-none font-extrabold">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
 
           <div className="grid gap-4 lg:grid-cols-2">
             {toReview.length > 0 && (
@@ -184,7 +229,11 @@ export default async function TeacherDashboard({ searchParams }: { searchParams:
                         <Link href={`/guru/siswa/${s.id}`} className="grid grid-cols-[1fr_auto] items-center gap-2 rounded-lg px-3 py-2 text-sm odd:bg-muted hover:underline">
                           <span className="truncate font-semibold">{s.name}</span>
                           <span className="text-muted-foreground tabular-nums">
-                            {t("{0} min", st.weekMinutes)} · {st.daysThisWeek}/7 · 🔥{st.streak}
+                            {t("{0} min", st.weekMinutes)} · {st.daysThisWeek}/7 ·{" "}
+                            <span className="inline-flex items-center gap-0.5 font-bold text-foreground">
+                              <Flame className="size-3.5 fill-accent text-primary" aria-label={t("Streak")} />
+                              {st.streak}
+                            </span>
                           </span>
                         </Link>
                       </li>
