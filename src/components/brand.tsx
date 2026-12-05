@@ -12,7 +12,7 @@ export function Brand({ href = "/", className, kecil }: { href?: string; classNa
       {!kecil && (
         <span className="leading-tight">
           Harmoni
-          <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Gitar</span>
+          <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.18em] opacity-70">Gitar</span>
         </span>
       )}
     </Link>

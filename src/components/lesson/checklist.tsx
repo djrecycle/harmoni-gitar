@@ -33,14 +33,12 @@ export function Checklist({ blockId, title, items, checked, readOnly }: { blockI
   };
 
   return (
-    <div className="rounded-xl border bg-card p-4">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <p className="flex items-center gap-2 font-bold">
-          <ListChecks className="size-5 text-primary" /> {title ?? t("Checklist")}
+    <div className="rounded-[1.25rem] border bg-card p-4">
+      <div className="mb-2 flex items-baseline justify-between gap-2">
+        <p className="font-display flex items-center gap-2 text-[1.05rem] font-extrabold">
+          <ListChecks className="size-5 self-center text-success" /> {title ?? t("Checklist")}
         </p>
-        <span className="text-xs font-semibold text-muted-foreground">
-          {ticks.size}/{items.length}
-        </span>
+        <span className="shrink-0 text-xs font-bold text-muted-foreground">{t("{0} of {1} done", ticks.size, items.length)}</span>
       </div>
       <ul className="grid gap-1.5">
         {items.map((item, i) => {
@@ -54,12 +52,12 @@ export function Checklist({ blockId, title, items, checked, readOnly }: { blockI
                 disabled={readOnly}
                 onClick={() => toggle(i)}
                 className={cn(
-                  "flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors",
-                  on ? "bg-success-soft" : "bg-muted hover:brightness-[0.98]",
+                  "flex min-h-11 w-full items-center gap-3 rounded-xl px-2 py-2 text-left text-sm transition-colors",
+                  on ? "" : "hover:bg-muted",
                   readOnly && "cursor-default",
                 )}
               >
-                <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2", on ? "border-success bg-success text-white" : "border-input bg-card")}>
+                <span className={cn("grid size-[1.375rem] shrink-0 place-items-center rounded-md border-2", on ? "border-success bg-success text-white" : "border-input bg-card")}>
                   {on && <Check className="size-3.5" strokeWidth={3} />}
                 </span>
                 <span className={cn(on && "text-muted-foreground")}>{item}</span>

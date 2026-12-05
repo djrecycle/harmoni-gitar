@@ -14,24 +14,25 @@ export async function AppShell({ user, children }: { user: CurrentUser; children
   const initial = user.name.trim().slice(0, 1).toUpperCase();
   const home = dashboardPathFor(user.role);
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[16.5rem_1fr]">
-      {/* Desktop sidebar */}
-      <aside className="no-print sticky top-0 hidden h-dvh flex-col gap-6 border-r bg-card p-4 lg:flex">
-        <div className="flex items-center justify-between gap-2 px-2 pt-2">
-          <Brand href={home} />
-          <NotificationBell user={user} />
+    <div className="min-h-dvh md:grid md:grid-cols-[6rem_1fr] lg:grid-cols-[16.5rem_1fr]">
+      {/* Side menu on rosewood: an icon rail on tablets (md), the full menu on laptops (lg). */}
+      <aside className="no-print sticky top-0 hidden h-dvh flex-col gap-5 bg-rosewood p-3 text-rosewood-foreground md:flex lg:gap-6 lg:p-4">
+        <div className="flex items-center justify-center gap-2 pt-2 lg:justify-between lg:px-2">
+          <Brand href={home} className="lg:hidden" kecil />
+          <Brand href={home} className="hidden lg:inline-flex" />
+          <NotificationBell user={user} className="hidden text-rosewood-muted hover:bg-rosewood-soft hover:text-rosewood-foreground lg:grid" />
         </div>
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto [scrollbar-width:none]">
           <SidebarNav role={user.role} />
         </div>
-        <div className="rounded-xl bg-muted p-3">
+        <div className="hidden rounded-2xl bg-rosewood-soft p-3 lg:block">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-accent font-bold text-primary-foreground">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-accent font-bold text-primary-foreground shadow-[0_0_0_2px_var(--rosewood-soft),0_0_0_4px_var(--accent)]">
               {initial}
             </span>
             <div className="min-w-0">
               <p className="truncate text-sm font-bold">{user.name}</p>
-              <Badge tone="primary" className="mt-0.5">
+              <Badge tone="warning" className="mt-0.5">
                 {user.role === "teacher" ? t("Teacher") : t("Student")}
               </Badge>
             </div>
@@ -39,19 +40,19 @@ export async function AppShell({ user, children }: { user: CurrentUser; children
           <LocaleSwitcher className="mt-3 w-full justify-center" />
           <div className="mt-2 flex items-center gap-1">
             <form action={signOut} className="flex-1">
-              <button className="flex h-9 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold text-muted-foreground hover:bg-card hover:text-danger">
+              <button className="flex h-9 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold text-rosewood-muted hover:bg-rosewood hover:text-rosewood-foreground">
                 <LogOut className="size-4" /> {t("Sign out")}
               </button>
             </form>
-            <ThemeToggle className="size-9" />
+            <ThemeToggle className="size-9 text-rosewood-muted hover:bg-rosewood hover:text-rosewood-foreground" />
           </div>
         </div>
       </aside>
 
       <div className="min-w-0">
         {/* Mobile header */}
-        <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b bg-card/90 px-4 py-2.5 backdrop-blur lg:hidden">
-          <Brand href={home} />
+        <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b bg-card/90 px-4 py-2.5 backdrop-blur md:justify-end lg:hidden">
+          <Brand href={home} className="md:hidden" />
           <div className="flex min-w-0 items-center gap-1">
             <span className="min-w-0 truncate text-sm font-semibold">{user.name.split(" ")[0]}</span>
             <NotificationBell user={user} className="shrink-0" />
@@ -59,7 +60,7 @@ export async function AppShell({ user, children }: { user: CurrentUser; children
             <ThemeToggle className="shrink-0" />
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl px-4 py-6 pb-28 sm:px-6 lg:px-8 lg:py-8 lg:pb-10">{children}</main>
+        <main className="mx-auto w-full max-w-6xl px-4 py-6 pb-28 sm:px-6 md:pb-10 lg:px-8 lg:py-8">{children}</main>
       </div>
       <BottomNav role={user.role} />
     </div>

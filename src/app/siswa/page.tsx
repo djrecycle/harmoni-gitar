@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { and, desc, eq, gte, isNotNull } from "drizzle-orm";
-import { BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, Flame, MessageSquareQuote, PartyPopper, Play } from "lucide-react";
+import { BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, Flame, MessageSquareQuote, Music, PartyPopper, Play } from "lucide-react";
 import { PasswordChangedNotice } from "@/components/password-changed-notice";
 import { WeekTracker } from "@/components/practice-summary";
 import { Rosette } from "@/components/rosette";
@@ -11,6 +11,7 @@ import { Alert, Badge, PageHeader } from "@/components/ui/misc";
 import { db, schema } from "@/db";
 import { listStudentAssignments } from "@/lib/assignments";
 import { getUnitMap, nextLesson } from "@/lib/curriculum";
+import { getAvailablePieces, nextTargetBpm } from "@/lib/pieces";
 import { dayName, formatDay, formatDayShort, isoDayOfWeek, shortTime } from "@/lib/dates";
 import { getPracticeStats } from "@/lib/practice";
 import { ROUTINE_KEYS, type RoutineKey } from "@/lib/routine";
@@ -18,7 +19,7 @@ import { studentMeetings } from "@/lib/schedule";
 import { requireStudent } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
 import { routineFor } from "@/lib/students";
-import { SEGMENT_SHORT_LABEL } from "@/lib/labels";
+import { LESSON_KIND_LABEL, SEGMENT_SHORT_LABEL } from "@/lib/labels";
 import { ASSIGNMENT_STATUS_LABEL, ASSIGNMENT_STATUS_TONE } from "@/lib/rubric";
 import { cn, shortLabel, today, plainText } from "@/lib/utils";
 import { getT } from "@/i18n/server";
@@ -51,6 +52,8 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
       .where(and(eq(P.studentId, user.id), gte(P.startedAt, new Date(`${now}T00:00:00+07:00`)))),
   ]);
   const openAssignments = assignments.filter((a) => a.status !== "done");
+  // Pieces still being worked on (not all three stages reached), for the "Pieces you are practising" row.
+  const practising = (await getAvailablePieces(user.id, map)).filter((p) => p.progress.stage < 3).slice(0, 3);
   const goal = ROUTINE_KEYS.reduce((n, k) => n + routine[k], 0);
   const practisedToday = stats.week.find((d) => d.date === now)?.minutes ?? 0;
   // Minutes per segment practised today (sessions store them with one decimal).
@@ -85,14 +88,14 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
       <div className="grid gap-4 lg:grid-cols-2">
         <section
           aria-labelledby="latihan-hari-ini"
-          className="flex flex-col gap-4 rounded-[1.5rem] bg-rosewood p-4 text-rosewood-foreground shadow-[0_10px_24px_-12px_rgba(74,36,22,0.6)] sm:flex-row sm:items-center sm:p-5"
+          className="flex flex-col gap-4 rounded-[1.5rem] bg-rosewood p-4 text-rosewood-foreground shadow-[0_10px_24px_-12px_rgba(74,36,22,0.6)] sm:flex-row sm:items-center sm:gap-6 sm:p-6 lg:col-span-2"
         >
           <Rosette
             done={practisedToday}
             total={goal}
             sub={t("of {0}′", goal)}
             label={t("Today's practice: {0} of {1} minutes", practisedToday, goal)}
-            className="self-center"
+            className="self-center sm:size-40"
           />
           <div className="flex min-w-0 flex-1 flex-col gap-3">
             <div>
@@ -103,12 +106,18 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
                 {practisedToday ? t("You practised {0} minutes today. Nice!", practisedToday) : t("You have not practised today yet.")}
               </p>
             </div>
-            <ul className="grid gap-1.5 text-sm font-semibold">
+            <ul className="grid gap-1.5 text-sm font-semibold sm:grid-cols-3 sm:gap-2">
               {ROUTINE_KEYS.filter((k) => routine[k] > 0).map((k) => {
                 const done = segToday[k];
                 const full = done >= routine[k];
                 return (
-                  <li key={k} className="flex items-center gap-2">
+                  <li
+                    key={k}
+                    className={cn(
+                      "flex items-center gap-2 sm:flex-col sm:items-start sm:gap-1.5 sm:rounded-[0.9rem] sm:bg-rosewood-soft sm:p-2.5",
+                      done > 0 && !full && "sm:shadow-[inset_0_0_0_2px_var(--primary)]",
+                    )}
+                  >
                     <span
                       aria-hidden="true"
                       className={cn("size-2.5 shrink-0 rounded-full", full ? "bg-accent" : done > 0 ? "bg-primary" : "border-2 border-rosewood-muted/60")}
@@ -116,7 +125,7 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
                     <span className="min-w-0 truncate">
                       {t(SEGMENT_SHORT_LABEL[k])} {routine[k]}′
                     </span>
-                    <span className="ml-auto shrink-0 text-xs">
+                    <span className="ml-auto shrink-0 text-xs sm:ml-0">
                       {full ? (
                         <Check className="size-4 text-accent" aria-label={t("Done")} />
                       ) : done > 0 ? (
@@ -129,7 +138,7 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
                 );
               })}
             </ul>
-            <Button asChild size="lg" className="w-full">
+            <Button asChild size="lg" className="w-full sm:w-fit sm:rounded-2xl sm:px-6">
               <Link href="/siswa/latihan">
                 <Play className="fill-current" /> {practisedToday ? t("Continue practising") : t("Start practising")}
               </Link>
@@ -272,6 +281,52 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
             )}
           </CardContent>
         </Card>
+
+        {practising.length > 0 && (
+          <section className="grid gap-2.5 lg:col-span-2" aria-labelledby="karya-dilatih">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 id="karya-dilatih" className="text-lg font-extrabold">
+                {t("Pieces you are practising")}
+              </h2>
+              <Link href="/siswa/karya" className="text-sm font-bold text-primary hover:underline">
+                {t("All pieces")}
+              </Link>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {practising.map((p) => (
+                <li key={p.id}>
+                  <Link
+                    href={`/siswa/karya/${p.slug}`}
+                    className="flex h-full flex-col gap-2 rounded-[1.1rem] border bg-card p-3.5 transition-colors hover:border-primary/40"
+                  >
+                    <div className="flex items-start gap-2">
+                      <Music className="mt-0.5 size-4 shrink-0 text-primary" />
+                      <div className="min-w-0">
+                        <p className="truncate font-extrabold">{p.title}</p>
+                        <p className="truncate text-xs text-muted-foreground">
+                          {[p.lesson ? t(LESSON_KIND_LABEL[p.lesson.kind]) : null, p.lesson?.unitOrder ? t("Unit {0}", p.lesson.unitOrder) : null, p.composer]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-3 gap-1" role="img" aria-label={t("Stage {0}", p.progress.stage)}>
+                      {[1, 2, 3].map((n) => (
+                        <span
+                          key={n}
+                          className={cn("h-1.5 rounded-full", n <= p.progress.stage ? "bg-success" : n === p.progress.stage + 1 ? "bg-primary" : "bg-border dark:bg-input")}
+                        />
+                      ))}
+                    </div>
+                    <p className="text-xs font-bold text-[#8a3410] dark:text-accent">
+                      {t("Next target: stage {0} at {1} bpm.", p.progress.stage + 1, nextTargetBpm(p, p.progress.stage))}
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="lg:col-span-2">
           <WeekTracker stats={stats} goalMinutes={goal} />

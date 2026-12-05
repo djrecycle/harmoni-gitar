@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useT } from "@/i18n/client";
 
 /** "Mark as done": saves it, then goes to the next lesson (or back to the unit map). */
-export function CompleteLessonButton({ lessonId, done }: { lessonId: string; done: boolean }) {
+export function CompleteLessonButton({ lessonId, done, className }: { lessonId: string; done: boolean; className?: string }) {
   const t = useT();
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -17,6 +17,7 @@ export function CompleteLessonButton({ lessonId, done }: { lessonId: string; don
   return (
     <Button
       size="lg"
+      className={className}
       disabled={pending}
       onClick={() =>
         start(async () => {

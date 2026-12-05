@@ -12,9 +12,9 @@ import { getT } from "@/i18n/server";
 export type LessonBlockRow = { id: string; type: string; data: Record<string, unknown> };
 
 const callout = {
-  tip: { Icon: Lightbulb, title: "Tip", className: "border-accent/40 bg-warning-soft" },
-  focus: { Icon: Crosshair, title: "Pay attention", className: "border-primary/30 bg-primary-soft" },
-  target: { Icon: Target, title: "Target", className: "border-success/30 bg-success-soft" },
+  tip: { Icon: Lightbulb, title: "Tip", className: "bg-warning-soft", titleClass: "text-[#8a3410] dark:text-accent" },
+  focus: { Icon: Crosshair, title: "Pay attention", className: "bg-primary-soft", titleClass: "text-primary" },
+  target: { Icon: Target, title: "Target", className: "bg-success-soft", titleClass: "text-success" },
 } as const;
 
 /** All blocks of a lesson, top to bottom. A block whose data does not match its type is skipped. */
@@ -47,11 +47,11 @@ export async function LessonBlocks({
             if (!d) return null;
             const c = callout[type];
             return (
-              <div key={b.id} className={cn("rounded-xl border p-4", c.className)}>
-                <p className="mb-1.5 flex items-center gap-2 text-sm font-bold">
-                  <c.Icon className="size-4.5" /> {d.title ?? t(c.title)}
+              <div key={b.id} className={cn("rounded-[1.25rem] px-4 py-3.5", c.className)}>
+                <p className={cn("font-display mb-1.5 flex items-center gap-2 text-[1.05rem] font-extrabold", c.titleClass)}>
+                  <c.Icon className="size-5" /> {d.title ?? t(c.title)}
                 </p>
-                <Markdown className="text-sm">{d.markdown}</Markdown>
+                <Markdown className="text-[0.925rem]">{d.markdown}</Markdown>
               </div>
             );
           }
@@ -67,7 +67,7 @@ export async function LessonBlocks({
             const d = parseBlock("image", b.data);
             return (
               d && (
-                <figure key={b.id} className="overflow-hidden rounded-xl border bg-card">
+                <figure key={b.id} className="overflow-hidden rounded-[1.25rem] border bg-card">
                   {/* A plain <img>: the file is served by /api/files after an access check, not by the image optimizer. */}
                   <img src={`/api/files/${d.fileKey}`} alt={d.alt} className="w-full" loading="lazy" />
                   {d.caption && <figcaption className="p-3 text-sm text-muted-foreground">{d.caption}</figcaption>}
@@ -83,7 +83,7 @@ export async function LessonBlocks({
             const d = parseBlock("video", b.data);
             if (!d) return null;
             return (
-              <figure key={b.id} className="overflow-hidden rounded-xl border bg-card">
+              <figure key={b.id} className="overflow-hidden rounded-[1.25rem] border bg-card">
                 <video src={d.fileKey ? `/api/files/${d.fileKey}` : d.url} controls preload="metadata" playsInline className="w-full" />
                 {d.caption && <figcaption className="p-3 text-sm text-muted-foreground">{d.caption}</figcaption>}
               </figure>
@@ -96,7 +96,7 @@ export async function LessonBlocks({
             // No notation yet (or not shown because its copyright status is unclear).
             return (
               d && (
-                <div key={b.id} className="flex items-start gap-3 rounded-xl border border-dashed bg-card p-4 text-sm">
+                <div key={b.id} className="flex items-start gap-3 rounded-[1.25rem] border border-dashed bg-card p-4 text-sm">
                   <Music className="mt-0.5 size-5 shrink-0 text-primary" />
                   <p>
                     {d.note && <span className="font-semibold">{d.note}. </span>}

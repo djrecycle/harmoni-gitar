@@ -339,12 +339,13 @@ export function RoutineTimer({
   }
 
   const bpmMax = selected ? selected.defaultBpm * 2 : 220;
+  const hasScore = Boolean(selected && pieceBpm);
   const setBpm = (n: number) => setPieceBpm(Math.max(20, Math.min(bpmMax, Math.round(n))));
 
   return (
-    <div className="grid gap-4">
-      <div className="grid gap-4 lg:grid-cols-[1fr_22rem] lg:items-start">
-        <div className="grid gap-4">
+    // On wide screens with a score: the score fills the left (like a music stand), the timer and tempo sit on the right.
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        <div className={cn("grid gap-4", hasScore && "lg:col-start-2 lg:row-start-1")}>
           <ol className="grid grid-cols-3 gap-1.5" aria-label={t("Segment {0} of {1}", state.index + 1, segments.length)}>
             {segments.map((s, i) => {
               const done = i < state.index;
@@ -446,7 +447,7 @@ export function RoutineTimer({
           </div>
         </div>
 
-        <div className="grid gap-3">
+        <div className={cn("grid gap-3", hasScore && "lg:col-start-2 lg:row-start-2")}>
           {pieces.length > 0 && (
             <label className="grid gap-1.5 rounded-xl border bg-card p-3 text-sm font-semibold shadow-xs">
               {t("Piece you are practising")}
@@ -511,10 +512,14 @@ export function RoutineTimer({
             />
           )}
         </div>
-      </div>
       {selected && pieceBpm && (
-        <section className="grid gap-2">
-          <h2 className="text-lg font-extrabold">{selected.title}</h2>
+        <section className="grid gap-3 rounded-[1.4rem] border bg-card p-3 shadow-[0_12px_28px_-18px_rgba(74,36,22,0.45)] sm:p-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <div>
+            {selected.segment && (
+              <p className="text-xs font-extrabold tracking-[0.06em] text-primary uppercase">{t(SEGMENT_SHORT_LABEL[selected.segment])}</p>
+            )}
+            <h2 className="text-2xl font-extrabold">{selected.title}</h2>
+          </div>
           <ScorePlayer
             key={selected.id}
             practice

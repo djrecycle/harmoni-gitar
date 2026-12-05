@@ -13,7 +13,7 @@ import { EXTRA_SEGMENT, checklistStates, getExtraLessons, getUnitCheck, getUnitM
 import { LESSON_KIND_LABEL } from "@/lib/labels";
 import { getAvailablePieces } from "@/lib/pieces";
 import { requireStudent } from "@/lib/session";
-import { formatDate } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 import { getT } from "@/i18n/server";
 
 type Props = { params: Promise<{ unit: string; pelajaran: string }> };
@@ -74,27 +74,66 @@ export default async function LessonPage({ params }: Props) {
   const pieces = blocks.some((b) => b.type === "score") ? new Map((await getAvailablePieces(student.id, f.map, f.extras)).map((p) => [p.slug, p])) : new Map();
   const nextUnit = unit && f.map.find((u) => u.order > unit.order);
 
+  const color = unit?.color ?? "var(--success)";
+  const index = unit ? unit.lessons.findIndex((l) => l.id === lesson.id) : -1;
+  const backHref = unit ? `/siswa/belajar?unit=${unit.slug}` : "/siswa/belajar";
+
   return (
     <article className="mx-auto max-w-3xl">
-      <Link href="/siswa/belajar" className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" /> {unit ? `${t("Unit {0}", unit.order)} · ${unit.title}` : t("Extra material")}
-      </Link>
+      <div className="mb-3 flex items-center gap-3">
+        <Link
+          href={backHref}
+          aria-label={t("Back to the learning map")}
+          className="grid size-11 shrink-0 place-items-center rounded-full border bg-card transition-colors hover:bg-muted"
+        >
+          <ArrowLeft className="size-5" />
+        </Link>
+        <p className="min-w-0 flex-1 truncate text-center text-[0.8rem] font-bold text-muted-foreground">
+          {unit ? `${t("Unit {0}", unit.order)} · ${t("Lesson {0} of {1}", index + 1, unit.lessons.length)}` : t("Extra material")}
+        </p>
+        {/* Keeps the line centred; shows the minutes on the right like the design's chip. */}
+        <span className="flex h-8 min-w-11 shrink-0 items-center justify-center gap-1 rounded-full border bg-card px-2.5 text-xs font-extrabold">
+          <Clock className="size-3.5" /> {lesson.estimatedMinutes ?? "–"}′
+        </span>
+      </div>
+      {unit && unit.lessons.length > 1 && (
+        <div
+          className="mb-5 grid gap-1"
+          style={{ gridTemplateColumns: `repeat(${unit.lessons.length}, minmax(0, 1fr))` }}
+          role="img"
+          aria-label={t("Lesson {0} of {1}", index + 1, unit.lessons.length)}
+        >
+          {unit.lessons.map((l) => (
+            <span
+              key={l.id}
+              className={cn("h-1.5 rounded-full", l.id === lesson.id ? "bg-accent" : l.state === "done" ? "" : "bg-border dark:bg-input")}
+              style={l.state === "done" && l.id !== lesson.id ? { backgroundColor: color } : undefined}
+            />
+          ))}
+        </div>
+      )}
+
       <header className="mb-6">
-        <div className="mb-2 flex flex-wrap items-center gap-2">
-          <Badge tone="primary">{t(LESSON_KIND_LABEL[lesson.kind])}</Badge>
+        <h1 className="text-[1.9rem] leading-[1.05] font-extrabold sm:text-4xl">{lesson.title}</h1>
+        {lesson.summary && <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">{lesson.summary}</p>}
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          <span
+            className="rounded-full px-2.5 py-1 text-xs font-bold text-white"
+            style={{ backgroundColor: color }}
+          >
+            {t(LESSON_KIND_LABEL[lesson.kind])}
+          </span>
           {lesson.estimatedMinutes && (
-            <Badge>
-              <Clock className="size-3" /> {lesson.estimatedMinutes} {t("min")}
-            </Badge>
+            <span className="rounded-full border bg-card px-2.5 py-1 text-xs font-bold">
+              {lesson.estimatedMinutes} {t("min")}
+            </span>
           )}
           {lesson.state === "done" && (
-            <Badge tone="success">
-              <CircleCheck className="size-3" /> {t("Done {0}", formatDate(lesson.doneAt))}
+            <Badge tone="success" className="py-1 font-bold">
+              <CircleCheck className="size-3.5" /> {t("Done {0}", formatDate(lesson.doneAt))}
             </Badge>
           )}
         </div>
-        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{lesson.title}</h1>
-        {lesson.summary && <p className="mt-2 text-muted-foreground">{lesson.summary}</p>}
       </header>
 
       <LessonBlocks blocks={blocks} checklists={checklists} pieces={pieces} />
@@ -108,29 +147,40 @@ export default async function LessonPage({ params }: Props) {
         </section>
       )}
 
-      <footer className="mt-8 grid gap-4 border-t pt-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <CompleteLessonButton lessonId={lesson.id} done={lesson.state === "done"} />
-          <Button asChild variant="outline">
+      {lesson.state !== "done" && (
+        <Button asChild variant="outline" size="lg" className="mt-6 w-full rounded-[0.9rem] border-[1.5px] border-rosewood font-extrabold text-rosewood sm:w-fit dark:border-rosewood-muted dark:text-rosewood-foreground">
+          <Link href="/siswa/latihan">
+            <Timer /> {t("Practise now")}
+          </Link>
+        </Button>
+      )}
+
+      <nav aria-label={t("Lessons")} className="mt-6 flex justify-between gap-3 text-sm font-semibold">
+        {prev && unit ? (
+          <Link href={`/siswa/belajar/${unit.slug}/${prev.slug}`} className="inline-flex min-w-0 items-center gap-1 text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-4 shrink-0" /> <span className="truncate">{prev.title}</span>
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next && unit && next.state !== "locked" && (
+          <Link href={`/siswa/belajar/${unit.slug}/${next.slug}`} className="inline-flex min-w-0 items-center gap-1 text-right text-primary hover:underline">
+            <span className="truncate">{next.title}</span> <ArrowRight className="size-4 shrink-0" />
+          </Link>
+        )}
+      </nav>
+
+      {/* One main action that stays at the bottom of the screen while reading (above the phone's bottom menu). */}
+      <footer className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 mt-4 rounded-2xl border bg-card/95 p-2.5 shadow-lg backdrop-blur md:bottom-4">
+        {lesson.state === "done" ? (
+          <Button asChild size="lg" className="h-12 w-full rounded-[0.9rem] text-base font-extrabold">
             <Link href="/siswa/latihan">
               <Timer /> {t("Practise now")}
             </Link>
           </Button>
-        </div>
-        <div className="flex justify-between gap-2 text-sm font-semibold">
-          {prev && unit ? (
-            <Link href={`/siswa/belajar/${unit.slug}/${prev.slug}`} className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground">
-              <ArrowLeft className="size-4" /> {prev.title}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next && unit && next.state !== "locked" && (
-            <Link href={`/siswa/belajar/${unit.slug}/${next.slug}`} className="inline-flex items-center gap-1 text-right text-primary hover:underline">
-              {next.title} <ArrowRight className="size-4" />
-            </Link>
-          )}
-        </div>
+        ) : (
+          <CompleteLessonButton lessonId={lesson.id} done={false} className="h-12 w-full rounded-[0.9rem] text-base font-extrabold" />
+        )}
       </footer>
     </article>
   );

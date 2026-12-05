@@ -48,22 +48,27 @@ function active(path: string, i: Item) {
 export function SidebarNav({ role }: { role: "teacher" | "student" }) {
   const t = useT();
   const path = usePathname();
+  // On the rosewood side menu: icon + short label stacked on tablets (md), a row on laptops (lg).
   return (
     <nav aria-label={t("Main menu")} className="flex flex-col gap-1">
-      {NAV[role].map((i) => (
-        <Link
-          key={i.href}
-          href={i.href}
-          aria-current={active(path, i) ? "page" : undefined}
-          className={cn(
-            "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors",
-            active(path, i) ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted hover:text-foreground",
-          )}
-        >
-          <i.Icon className="size-[1.1rem]" />
-          {t(i.label)}
-        </Link>
-      ))}
+      {NAV[role].map((i) => {
+        const on = active(path, i);
+        return (
+          <Link
+            key={i.href}
+            href={i.href}
+            aria-current={on ? "page" : undefined}
+            className={cn(
+              "flex flex-col items-center gap-1 rounded-2xl px-1 py-2.5 text-[0.7rem] font-bold transition-colors lg:flex-row lg:gap-3 lg:rounded-xl lg:px-3 lg:text-sm",
+              on ? "bg-rosewood-foreground text-rosewood shadow-sm" : "text-rosewood-muted hover:bg-rosewood-soft hover:text-rosewood-foreground",
+            )}
+          >
+            <i.Icon className="size-5 lg:size-[1.1rem]" />
+            <span className="max-w-full truncate lg:hidden">{t(i.label).split(" ")[0]}</span>
+            <span className="hidden lg:inline">{t(i.label)}</span>
+          </Link>
+        );
+      })}
     </nav>
   );
 }
@@ -96,7 +101,7 @@ export function BottomNav({ role }: { role: "teacher" | "student" }) {
   return (
     <>
       {open && (
-        <div className="fixed inset-0 z-40 lg:hidden" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-40 md:hidden" onClick={() => setOpen(false)}>
           <div className="absolute inset-0 bg-black/40" />
           <div
             role="dialog"
@@ -133,7 +138,7 @@ export function BottomNav({ role }: { role: "teacher" | "student" }) {
       )}
       <nav
         aria-label={t("Bottom menu")}
-        className="fixed inset-x-0 bottom-0 z-50 grid border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 grid border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
         style={{ gridTemplateColumns: `repeat(${main.length + (center ? 2 : 1)}, minmax(0, 1fr))` }}
       >
         {center ? (
