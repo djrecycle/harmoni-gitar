@@ -1,31 +1,66 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CircleCheck, Clock, Gift, Lock, PlayCircle } from "lucide-react";
-import { Badge, PageHeader, Progress } from "@/components/ui/misc";
-import { EXTRA_SEGMENT, getExtraLessons, getUnitMap } from "@/lib/curriculum";
+import { Check, Clock, Gift, Lock, Play, PlayCircle, CircleCheck } from "lucide-react";
+import { PageHeader } from "@/components/ui/misc";
+import { EXTRA_SEGMENT, getExtraLessons, getUnitMap, nextLesson, type MapLesson, type MapUnit } from "@/lib/curriculum";
 import { LESSON_KIND_LABEL } from "@/lib/labels";
 import { requireStudent } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import { getT } from "@/i18n/server";
+import type { Translate } from "@/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return { title: t("Learn") };
 }
 
-export default async function LearnMapPage() {
+/** Unit colour, or the theme's green when the unit has none. */
+const unitColor = (u: MapUnit) => u.color ?? "var(--success)";
+
+export default async function LearnMapPage({ searchParams }: { searchParams: Promise<{ unit?: string }> }) {
   const student = await requireStudent();
-  const t = await getT();
+  const [t, sp] = await Promise.all([getT(), searchParams]);
   const [map, extras] = await Promise.all([getUnitMap(student.id), getExtraLessons(student.id)]);
+  const next = nextLesson(map);
+  // The unit shown: the one picked in the chips, else the one with the next lesson, else the last open one.
+  const unit = map.find((u) => u.slug === sp.unit) ?? next?.unit ?? [...map].reverse().find((u) => u.unlocked) ?? map[0];
 
   return (
     <>
-      <PageHeader title={t("Learning map")} description={t("Work through the lessons in order. The next lesson opens when you finish the one before.")} />
-      <div className="grid gap-6">
+      <PageHeader title={t("Learn")} description={t("Work through the lessons in order. The next lesson opens when you finish the one before.")} />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+        <div className="grid gap-3">
+          {map.length > 1 && (
+            <nav aria-label={t("Units")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+              {map.map((u) => {
+                const on = u.id === unit?.id;
+                return (
+                  <Link
+                    key={u.id}
+                    href={`/siswa/belajar?unit=${u.slug}`}
+                    scroll={false}
+                    aria-current={on ? "page" : undefined}
+                    className={cn(
+                      "flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[0.8rem] whitespace-nowrap",
+                      on ? "font-extrabold text-white" : "border-[1.5px] border-input bg-card font-bold text-muted-foreground hover:text-foreground",
+                    )}
+                    style={on ? { backgroundColor: unitColor(u) } : undefined}
+                  >
+                    {!u.unlocked && <Lock className="size-3.5" style={on ? undefined : { color: unitColor(u) }} aria-label={t("Locked")} />}
+                    {t("Unit {0}", u.order)} · {u.title}
+                  </Link>
+                );
+              })}
+            </nav>
+          )}
+
+          {unit ? <UnitPath unit={unit} t={t} /> : <p className="text-sm text-muted-foreground">{t("No lessons yet.")}</p>}
+        </div>
+
         {extras.length > 0 && (
           <section className="rounded-2xl border border-accent/40 bg-card p-4 shadow-xs sm:p-5">
             <div className="mb-3 flex items-start gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-white">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
                 <Gift className="size-5" />
               </span>
               <div className="min-w-0 flex-1">
@@ -47,14 +82,7 @@ export default async function LearnMapPage() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold">{l.title}</span>
-                      <span className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-                        {t(LESSON_KIND_LABEL[l.kind])}
-                        {l.estimatedMinutes && (
-                          <span className="inline-flex items-center gap-0.5">
-                            <Clock className="size-3" /> {l.estimatedMinutes}′
-                          </span>
-                        )}
-                      </span>
+                      <LessonMeta lesson={l} t={t} />
                     </span>
                   </Link>
                 </li>
@@ -62,82 +90,143 @@ export default async function LearnMapPage() {
             </ol>
           </section>
         )}
-        {map.map((u) => (
-          <section key={u.id} className={cn("rounded-2xl border bg-card p-4 shadow-xs sm:p-5", !u.unlocked && "opacity-75")}>
-            <div className="mb-3 flex items-start gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl text-lg font-extrabold text-white" style={{ background: u.color ?? "var(--primary)" }}>
-                {u.unlocked ? u.order : <Lock className="size-5" />}
-              </span>
-              <div className="min-w-0 flex-1">
-                <h2 className="text-lg font-extrabold">
-                  {t("Unit {0}", u.order)} · {u.title}
-                </h2>
-                {u.description && <p className="text-sm text-muted-foreground">{u.description}</p>}
-              </div>
-            </div>
-            {!u.unlocked ? (
-              <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">{t("Locked. It opens after your teacher approves the unit check of the unit before.")}</p>
-            ) : !u.lessons.length ? (
-              <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">{t("The lessons of this unit are being prepared.")}</p>
-            ) : (
-              <>
-                <div className="mb-3 flex items-center gap-3">
-                  <Progress value={(u.done / u.lessons.length) * 100} />
-                  <span className="shrink-0 text-xs font-semibold text-muted-foreground">
-                    {u.done}/{u.lessons.length}
-                  </span>
-                </div>
-                <ol className="grid gap-1.5">
-                  {u.lessons.map((l, i) => {
-                    const inner = (
-                      <>
-                        <span
-                          className={cn(
-                            "grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold",
-                            l.state === "done" ? "bg-success text-white" : l.state === "open" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
-                          )}
-                        >
-                          {l.state === "done" ? <CircleCheck className="size-5" /> : l.state === "locked" ? <Lock className="size-4" /> : i + 1}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-semibold">{l.title}</span>
-                          <span className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-                            {t(LESSON_KIND_LABEL[l.kind])}
-                            {l.estimatedMinutes && (
-                              <span className="inline-flex items-center gap-0.5">
-                                <Clock className="size-3" /> {l.estimatedMinutes}′
-                              </span>
-                            )}
-                          </span>
-                        </span>
-                        {l.state === "open" && (
-                          <Badge tone="primary" className="shrink-0">
-                            <PlayCircle className="size-3.5" /> {t("Now")}
-                          </Badge>
-                        )}
-                      </>
-                    );
-                    return (
-                      <li key={l.id}>
-                        {l.state === "locked" ? (
-                          <div className="flex items-center gap-3 rounded-xl px-2 py-2 text-muted-foreground">{inner}</div>
-                        ) : (
-                          <Link
-                            href={`/siswa/belajar/${u.slug}/${l.slug}`}
-                            className={cn("flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-muted", l.state === "open" && "bg-primary-soft hover:bg-primary-soft")}
-                          >
-                            {inner}
-                          </Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-              </>
-            )}
-          </section>
-        ))}
       </div>
     </>
+  );
+}
+
+function LessonMeta({ lesson, t, className }: { lesson: MapLesson; t: Translate; className?: string }) {
+  return (
+    <span className={cn("flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground", className)}>
+      {t(LESSON_KIND_LABEL[lesson.kind])}
+      {lesson.estimatedMinutes && (
+        <span className="inline-flex items-center gap-0.5">
+          <Clock className="size-3" /> {lesson.estimatedMinutes}′
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** One unit: a summary card in the unit's colour, then its lessons as stops along a guitar neck. */
+function UnitPath({ unit: u, t }: { unit: MapUnit; t: Translate }) {
+  const color = unitColor(u);
+  const currentIndex = u.lessons.findIndex((l) => l.state === "open");
+  const after = currentIndex >= 0 ? u.lessons.length - currentIndex - 1 : 0;
+
+  return (
+    <section aria-labelledby={`unit-${u.id}`} className="grid gap-3">
+      <div className="flex items-center gap-3 rounded-[1.1rem] px-4 py-3 text-white" style={{ backgroundColor: color }}>
+        <div className="min-w-0 flex-1">
+          <h2 id={`unit-${u.id}`} className="text-lg font-extrabold">
+            {t("Unit {0}", u.order)} · {u.title}
+          </h2>
+          {u.description && <p className="mt-0.5 text-xs leading-snug text-white/85">{u.description}</p>}
+        </div>
+        {u.unlocked && u.lessons.length > 0 ? (
+          <div className="shrink-0 text-center">
+            <p className="font-display text-2xl leading-none font-extrabold">
+              {u.done}
+              <span className="text-sm text-white/70">/{u.lessons.length}</span>
+            </p>
+            <p className="mt-0.5 text-[0.7rem] font-semibold text-white/85">{t("lessons")}</p>
+          </div>
+        ) : (
+          !u.unlocked && <Lock className="size-6 shrink-0" />
+        )}
+      </div>
+
+      {!u.unlocked ? (
+        <p className="rounded-xl bg-muted p-3 text-sm text-muted-foreground">{t("Locked. It opens after your teacher approves the unit check of the unit before.")}</p>
+      ) : !u.lessons.length ? (
+        <p className="rounded-xl bg-muted p-3 text-sm text-muted-foreground">{t("The lessons of this unit are being prepared.")}</p>
+      ) : (
+        <div className="relative mx-auto w-full max-w-xl pb-2">
+          {/* The neck: rosewood fingerboard with a bone nut and six strings; each lesson row ends in a fret. */}
+          <div aria-hidden="true" className="fretboard absolute inset-y-0 left-1/2 w-[5.5rem] -translate-x-1/2">
+            <div className="fretboard-nut absolute inset-x-[-3px] top-0 h-3 rounded-[3px]" />
+            <div className="absolute inset-y-0 left-2.5 right-2.5 flex justify-between">
+              {[2, 2, 2, 1.5, 1.5, 1].map((w, i) => (
+                <span key={i} className={i < 3 ? "fretboard-string-wound" : "fretboard-string"} style={{ width: w }} />
+              ))}
+            </div>
+          </div>
+
+          <ol className="relative pt-6">
+            {u.lessons.map((l, i) => (
+              <LessonStop key={l.id} unit={u} lesson={l} index={i} color={color} t={t} />
+            ))}
+          </ol>
+
+          {after > 0 && (
+            <p className="relative mx-auto mt-2 w-fit rounded-full border bg-card px-3 py-1.5 text-xs font-bold text-muted-foreground">
+              {t("{0} more lessons after this one", after)}
+            </p>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function LessonStop({ unit, lesson: l, index: i, color, t }: { unit: MapUnit; lesson: MapLesson; index: number; color: string; t: Translate }) {
+  const left = i % 2 === 0; // labels alternate sides of the neck
+  const here = l.state === "open";
+  const stateLabel = l.state === "done" ? t("done") : here ? t("You are here") : t("Locked");
+
+  const node =
+    l.state === "done" ? (
+      <span className="grid size-10 place-items-center rounded-full bg-card" style={{ boxShadow: `0 0 0 4px ${color}`, color }}>
+        <Check className="size-5" strokeWidth={3} />
+      </span>
+    ) : here ? (
+      <span className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_0_0_5px_var(--background),0_0_0_9px_var(--accent),0_10px_22px_-6px_rgba(200,75,23,0.8)]">
+        <Play className="ml-0.5 size-6 fill-current" />
+      </span>
+    ) : (
+      <span className="grid size-10 place-items-center rounded-full border-2 border-dashed border-input bg-card text-[0.95rem] font-extrabold text-muted-foreground">
+        {l.state === "locked" ? <Lock className="size-4" /> : i + 1}
+      </span>
+    );
+
+  const label = here ? (
+    <span className={cn("block rounded-[0.9rem] border-2 border-primary bg-card px-2.5 py-2", left ? "text-right" : "text-left")}>
+      <span className="block text-[0.7rem] font-extrabold tracking-wide text-primary uppercase">{t("You are here")}</span>
+      <span className="block text-sm leading-tight font-extrabold">{l.title}</span>
+      <LessonMeta lesson={l} t={t} className={cn("mt-0.5", left && "justify-end")} />
+    </span>
+  ) : (
+    <span className={cn("block", left ? "text-right" : "text-left")}>
+      <span className="block text-[0.7rem] font-bold text-muted-foreground">{t("Lesson {0}", i + 1)}</span>
+      <span className={cn("block text-sm leading-tight font-extrabold", l.state === "locked" && "text-muted-foreground")}>{l.title}</span>
+      <LessonMeta lesson={l} t={t} className={cn("mt-0.5", left && "justify-end")} />
+    </span>
+  );
+
+  const row = (
+    <>
+      <span className="min-w-0 pr-1">{left && label}</span>
+      <span className="relative grid place-items-center self-stretch">
+        {node}
+        <span aria-hidden="true" className="fretboard-fret absolute inset-x-0 bottom-0 h-1" />
+      </span>
+      <span className="min-w-0 pl-1">{!left && label}</span>
+    </>
+  );
+  const rowClass = "grid min-h-[5.75rem] grid-cols-[minmax(0,1fr)_5.5rem_minmax(0,1fr)] items-center gap-2 sm:gap-3";
+  const aria = `${t("Lesson {0}", i + 1)}, ${l.title}, ${stateLabel}`;
+
+  return (
+    <li>
+      {l.state === "locked" ? (
+        <div className={rowClass} aria-label={aria}>
+          {row}
+        </div>
+      ) : (
+        <Link href={`/siswa/belajar/${unit.slug}/${l.slug}`} aria-label={aria} className={cn(rowClass, "group rounded-xl")}>
+          {row}
+        </Link>
+      )}
+    </li>
   );
 }

@@ -225,3 +225,14 @@
 .rosette-lg .rosette-tiles-alt { stroke-dasharray: 1.6 5; stroke-dashoffset: -1; }
 .rosette-lg .rosette-hole { fill: var(--rosewood); }
 .rosette-ring { fill: none; stroke: var(--rosewood); }
+
+/*
+ * Guitar neck on the learning map (/siswa/belajar): rosewood fingerboard, bone nut, frets and strings. A physical
+ * object, so the colours are fixed in both themes; only the edge around it follows the theme.
+ */
+.fretboard { background: linear-gradient(90deg, #35170c, #5e3020 45%, #4a2416 60%, #2c1209); box-shadow: 0 0 0 3px #e2cfae; }
+.dark .fretboard { box-shadow: 0 0 0 3px #4a3424; }
+.fretboard-nut { background: #f1e6cf; box-shadow: 0 2px 0 #c9b693; }
+.fretboard-fret { background: #d6d0c6; box-shadow: 0 1px 0 #6d6a64; }
+.fretboard-string-wound { background: #cfc6b8; }
+.fretboard-string { background: #f3ead8; }
