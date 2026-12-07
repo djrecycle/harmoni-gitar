@@ -1,5 +1,6 @@
 import { capacity, contentLength, eventLength, timeAt, type DocEvent, type DocNote, type ScoreDoc } from "@/lib/score/doc";
-import { DUR, barLength, durLength, type DurCode, type Finger } from "@/lib/score/musicxml";
+import { DUR, MAX_FRET, barLength, durLength, type DurCode, type Finger } from "@/lib/score/musicxml";
+import { choosePosition, midiAt, positions } from "@/lib/score/pitch";
 
 /*
  * Editing operations of the score editor, as pure functions (doc in, new doc out) so undo/redo is just a list
@@ -21,7 +22,7 @@ export type Input = {
 };
 
 /** Why an edit was refused (shown to the teacher). */
-export type EditError = "noRoom" | "tooLongForBar" | "lastBar" | "barTooFull" | "lastPart";
+export type EditError = "noRoom" | "tooLongForBar" | "lastBar" | "barTooFull" | "lastPart" | "noString" | "outOfRange";
 
 export type Result = { doc: ScoreDoc; cur: Cursor } | { error: EditError };
 
@@ -125,6 +126,72 @@ export function enterNote(doc: ScoreDoc, c: Cursor, input: Input, string: number
   }
   // A new chord in chord mode: stay on it so the next notes join it.
   return put(doc, c, { dur: input.dur, ...(input.dot ? { dot: true } : {}), notes: [note] }, input, input.chord);
+}
+
+/** The note before the cursor in this voice (the highest one of a chord), to place the next note near it. */
+export function prevNote(doc: ScoreDoc, c: Cursor): { midi: number; fret: number } | null {
+  const voice = doc.parts[c.part]?.voices[c.voice] ?? [];
+  for (let m = c.measure, i = c.index - 1; m >= 0; m--, i = (voice[m]?.length ?? 0) - 1)
+    for (; i >= 0; i--) {
+      const ev = voice[m]?.[i];
+      if (!ev || ev.rest || !ev.notes.length) continue;
+      const top = ev.notes.reduce((a, b) => (midiAt(b.string, b.fret) > midiAt(a.string, a.fret) ? b : a));
+      return { midi: midiAt(top.string, top.fret), fret: top.fret };
+    }
+  return null;
+}
+
+/**
+ * Enter a note by pitch (from the staff, the piano or a letter key); the editor picks the string, near the
+ * previous note. In chord mode the strings already used by the chord are skipped, and the same pitch again
+ * takes it out of the chord.
+ */
+export function enterPitch(doc: ScoreDoc, c: Cursor, input: Input, midi: number): Result & { string?: number } {
+  if (!positions(midi).length) return { error: "outOfRange" };
+  const pos = placeFor(doc, c, input, midi);
+  if (!pos) return { error: "noString" };
+  return { ...enterNote(doc, c, input, pos.string, pos.fret), string: pos.string };
+}
+
+/** Where enterPitch would play this pitch (also shown on the fretboard while the mouse is over the staff). */
+export function placeFor(doc: ScoreDoc, c: Cursor, input: Input, midi: number) {
+  const at = eventsAt(doc, c)[c.index];
+  const chordNotes = input.chord && at && !at.rest ? at.notes : [];
+  const same = chordNotes.find((n) => midiAt(n.string, n.fret) === midi);
+  if (same) return { string: same.string, fret: same.fret };
+  const prev = chordNotes[0] ?? prevNote(doc, c) ?? (at && !at.rest ? at.notes[0] : null);
+  return choosePosition(midi, prev?.fret ?? null, new Set(chordNotes.map((n) => n.string)));
+}
+
+/** Raise or lower the selected note (on `string`) by semitones, moving it to another string when needed. */
+export function changePitch(doc: ScoreDoc, c: Cursor, string: number, delta: number): (Result & { string?: number }) | null {
+  const at = eventsAt(doc, c)[c.index];
+  const note = at && !at.rest ? at.notes.find((n) => n.string === string) : null;
+  if (!note) return null;
+  const midi = midiAt(note.string, note.fret) + delta;
+  const fret = note.fret + delta;
+  const others = new Set(at!.notes.filter((n) => n !== note).map((n) => n.string));
+  const pos = fret >= 0 && fret <= MAX_FRET ? { string, fret } : choosePosition(midi, note.fret, others);
+  if (!pos) return { error: positions(midi).length ? "noString" : "outOfRange" };
+  return { ...moveNote(doc, c, string, pos.string, pos.fret), string: pos.string };
+}
+
+/** Play the selected note (on `from`) on another string at the same pitch. Null when that is not possible. */
+export function moveToString(doc: ScoreDoc, c: Cursor, from: number, to: number): (Result & { string?: number }) | null {
+  const at = eventsAt(doc, c)[c.index];
+  const note = at && !at.rest ? at.notes.find((n) => n.string === from) : null;
+  if (!note || to < 1 || to > 6 || at!.notes.some((n) => n.string === to)) return null;
+  const pos = positions(midiAt(note.string, note.fret)).find((p) => p.string === to);
+  if (!pos) return null;
+  return { ...moveNote(doc, c, from, to, pos.fret), string: to };
+}
+
+function moveNote(doc: ScoreDoc, c: Cursor, from: number, to: number, fret: number): Result {
+  const d = clone(doc);
+  const n = eventsAt(d, c)[c.index].notes.find((x) => x.string === from)!;
+  n.string = to;
+  n.fret = fret;
+  return { doc: d, cur: c };
 }
 
 export function enterRest(doc: ScoreDoc, c: Cursor, input: Input): Result {

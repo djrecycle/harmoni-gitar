@@ -1,39 +1,42 @@
 "use client";
 
-import { TUNING } from "@/lib/score/musicxml";
+import { midiAt, noteName } from "@/lib/score/pitch";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/client";
 
-const SHARP = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
-const FLAT = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
 const OPEN = ["e", "B", "G", "D", "A", "E"];
 const CIRCLED = ["①", "②", "③", "④", "⑤", "⑥"];
 
 /** Sounding pitch name of string s (1–6) at fret f, e.g. open string 1 = "E4". */
-export function pitchName(s: number, f: number, flats: boolean) {
-  const midi = TUNING[s - 1] + f;
-  return `${(flats ? FLAT : SHARP)[midi % 12]}${Math.floor(midi / 12) - 1}`;
-}
+export const pitchName = (s: number, f: number, flats: boolean) => noteName(midiAt(s, f), flats);
 
 /**
- * Tap a string and fret to enter a note (like MuseScore's tab input). The current string (for the keyboard's
- * number keys) is highlighted; the notes of the selected chord are filled in.
+ * Where the notes are played on the guitar, to check the positions (notes are written on the staff, the piano or
+ * the keyboard, not here). The selected beat's notes are filled in; the selected note's other places at the same
+ * pitch are outlined and can be tapped to move it there; the note under the mouse on the staff is shown dashed.
  */
 export function Fretboard({
   frets,
-  string,
-  active,
+  notes,
+  current,
+  alternatives,
+  preview,
   flats,
-  onPick,
-  onString,
+  onSelect,
+  onMove,
 }: {
   frets: number;
-  string: number;
-  /** Notes of the selected chord: string -> fret. */
-  active: Map<number, number>;
+  /** Notes of the selected beat: string -> fret. */
+  notes: Map<number, number>;
+  /** String of the selected note (of a chord). */
+  current: number | null;
+  /** Other places for the selected note: string -> fret. */
+  alternatives: Map<number, number>;
+  /** Places of the pitch under the mouse on the staff: string -> fret. */
+  preview: Map<number, number>;
   flats: boolean;
-  onPick: (string: number, fret: number) => void;
-  onString: (string: number) => void;
+  onSelect: (string: number) => void;
+  onMove: (string: number) => void;
 }) {
   const t = useT();
   return (
@@ -54,35 +57,41 @@ export function Fretboard({
             const s = i + 1;
             return (
               <tr key={s}>
-                <th className="sticky left-0 z-10 bg-card pr-0.5">
-                  <button
-                    type="button"
-                    onClick={() => onString(s)}
-                    aria-pressed={string === s}
-                    title={t("String {0}", s)}
-                    className={cn("h-8 w-10 rounded-md text-left text-[0.7rem] font-bold", string === s ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")}
-                  >
-                    <span className="pl-1">{CIRCLED[i]}</span> {name}
-                  </button>
+                <th className={cn("sticky left-0 z-10 h-8 w-10 bg-card pr-0.5 text-left text-[0.7rem] font-bold", current === s ? "text-primary" : "text-muted-foreground")} title={t("String {0}", s)}>
+                  <span className="pl-1">{CIRCLED[i]}</span> {name}
                 </th>
                 {Array.from({ length: frets + 1 }, (_, f) => {
-                  const on = active.get(s) === f;
+                  const on = notes.get(s) === f;
+                  const alt = alternatives.get(s) === f;
+                  const hover = preview.get(s) === f;
+                  const label = `${t("String {0}", s)}, ${t("fret {0}", f)} (${pitchName(s, f, flats)})`;
+                  const cell = cn(
+                    "flex h-8 w-10 flex-col items-center justify-center rounded-md border leading-none",
+                    on
+                      ? cn("border-sky-600 bg-sky-600 text-white", current === s && notes.size > 1 && "ring-2 ring-sky-300 ring-offset-1 ring-offset-card")
+                      : alt
+                        ? "border-2 border-dashed border-sky-600 bg-sky-50 text-sky-800 hover:bg-sky-100 dark:bg-sky-950 dark:text-sky-200"
+                        : hover
+                          ? "border-2 border-dashed border-primary bg-primary-soft text-primary"
+                          : cn("bg-card text-foreground/70", f === 0 && "border-dashed"),
+                  );
+                  const content = (
+                    <>
+                      <span className="font-bold">{f}</span>
+                      <span className={cn("text-[0.6rem]", on ? "text-white/85" : "opacity-70")}>{pitchName(s, f, flats)}</span>
+                    </>
+                  );
                   return (
                     <td key={f} className="p-0">
-                      <button
-                        type="button"
-                        onClick={() => onPick(s, f)}
-                        aria-pressed={on}
-                        aria-label={`${t("String {0}", s)}, ${t("fret {0}", f)} (${pitchName(s, f, flats)})`}
-                        className={cn(
-                          "flex h-8 w-10 flex-col items-center justify-center rounded-md border leading-none transition-colors",
-                          on ? "border-sky-600 bg-sky-600 text-white" : string === s ? "border-primary/40 bg-primary-soft/60 hover:bg-primary-soft" : "bg-card hover:bg-muted",
-                          f === 0 && !on && "border-dashed",
-                        )}
-                      >
-                        <span className="font-bold">{f}</span>
-                        <span className={cn("text-[0.6rem]", on ? "text-white/85" : "text-muted-foreground")}>{pitchName(s, f, flats)}</span>
-                      </button>
+                      {on || alt ? (
+                        <button type="button" onClick={() => (on ? onSelect(s) : onMove(s))} aria-pressed={on} aria-label={on ? label : `${t("Move the note here")}: ${label}`} title={alt ? t("Move the note here") : undefined} className={cell}>
+                          {content}
+                        </button>
+                      ) : (
+                        <div aria-label={label} className={cell}>
+                          {content}
+                        </div>
+                      )}
                     </td>
                   );
                 })}

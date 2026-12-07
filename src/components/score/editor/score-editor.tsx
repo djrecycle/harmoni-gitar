@@ -29,20 +29,26 @@ import { CHORD_RE, MAX_FRET, type DurCode, type Finger } from "@/lib/score/music
 import { DUR_CODES, FINGERS, MAX_PARTS, capacity, contentLength, timeAt, type ScoreDoc } from "@/lib/score/doc";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/client";
+import { letterToMidi, midiAt, positions } from "@/lib/score/pitch";
 import { Fretboard } from "./fretboard";
+import { Piano } from "./piano";
 import { ScoreCanvas, type CanvasHandle } from "./score-canvas";
 import {
   addPart,
   beats,
   changeDuration,
+  changePitch,
   clampCursor,
   deleteAt,
   deleteMeasure,
-  enterNote,
+  enterPitch,
   enterRest,
   eventsAt,
   insertMeasure,
   move,
+  moveToString,
+  placeFor,
+  prevNote,
   removePart,
   setTime,
   trimEnd,
@@ -74,6 +80,8 @@ const ERRORS: Record<EditError, string> = {
   lastBar: "A score needs at least one bar.",
   barTooFull: "Some bars hold more than the new time signature allows. Shorten them first.",
   lastPart: "A score needs at least one guitar.",
+  noString: "No free string for that note in this chord.",
+  outOfRange: "The guitar cannot play that note.",
 };
 
 export type ScoreMetaState = {
@@ -101,11 +109,11 @@ export function ScoreEditor({ pieceId, initialDoc, initialMeta }: { pieceId: str
   const [saving, setSaving] = useState(false);
   const [showTab, setShowTab] = useState(true);
   const [showFrets, setShowFrets] = useState(true);
+  const [showPiano, setShowPiano] = useState(false);
+  const [hover, setHover] = useState<{ midi: number; cursor: Cursor } | null>(null);
   const [frets, setFrets] = useState(12);
   const [player, setPlayer] = useState({ ready: false, playing: false });
   const canvas = useRef<CanvasHandle>({ api: null, score: null, playerReady: false });
-  /** The last number key, so "1" then "2" quickly = fret 12. */
-  const lastDigit = useRef<{ at: number; digit: number; past: number; cursor: Cursor } | null>(null);
 
   const commit = useCallback((next: ScoreDoc, c?: Cursor) => {
     setHist((h) => ({ past: [...h.past.slice(-199), h.doc], doc: next, future: [] }));
@@ -153,9 +161,28 @@ export function ScoreEditor({ pieceId, initialDoc, initialMeta }: { pieceId: str
   const selectedNote = selected && !selected.rest ? (selected.notes.find((n) => n.string === string) ?? (selected.notes.length === 1 ? selected.notes[0] : null)) : null;
   const measure = doc.measures[cur.measure] ?? {};
 
-  const pick = (s: number, f: number) => {
-    setString(s);
-    apply(enterNote(doc, cur, input, s, f));
+  const selectedMidi = selectedNote ? midiAt(selectedNote.string, selectedNote.fret) : null;
+  const pianoNotes = useMemo(() => new Set([...active].map(([s, f]) => midiAt(s, f))), [active]);
+  const alternatives = useMemo(
+    () => new Map(selectedNote && selectedMidi !== null ? positions(selectedMidi).filter((p) => !active.has(p.string)).map((p) => [p.string, p.fret]) : []),
+    [selectedNote, selectedMidi, active],
+  );
+  /** Frets 13–19 are shown by themselves while a note shown on the fretboard is up there. */
+  const highUp = useMemo(() => [...active.values(), ...alternatives.values()].some((f) => f > 12), [active, alternatives]);
+  const preview = useMemo(() => {
+    const p = hover && placeFor(doc, clampCursor(doc, hover.cursor), input, hover.midi);
+    return new Map(p ? [[p.string, p.fret]] : []);
+  }, [hover, doc, input]);
+
+  /** Write a note by pitch (staff click, piano, letter key); the string is chosen near the previous note. */
+  const write = (midi: number, at: Cursor = cur) => {
+    const r = enterPitch(doc, clampCursor(doc, at), input, midi);
+    if (apply(r) && "string" in r && r.string) setString(r.string);
+  };
+
+  /** Change the selected note: by semitones (↑/↓) or to another string at the same pitch (fretboard, Alt+↑/↓). */
+  const reposition = (r: ReturnType<typeof changePitch>) => {
+    if (r && apply(r) && "string" in r && r.string) setString(r.string);
   };
 
   const setDur = (dur: DurCode, dot = input.dot && dur !== "s") => {
@@ -230,18 +257,15 @@ export function ScoreEditor({ pieceId, initialDoc, initialMeta }: { pieceId: str
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  // Keyboard input (desktop), close to MuseScore: numbers = fret on the current string, ↑/↓ = string,
-  // ←/→ = move, Alt+2..6 = note value, "." = dot, R = rest, Del = delete, Ctrl+Z / Ctrl+Y.
+  // Keyboard input (desktop), close to MuseScore: A–G = note (nearest octave), ↑/↓ = semitone, Ctrl+↑/↓ = octave,
+  // Alt+↑/↓ = other string, ←/→ = move, 2..6 = note value, "." = dot, R = rest, Del = delete, Ctrl+Z / Ctrl+Y.
   const keyHandler = useRef<(e: KeyboardEvent) => void>(() => {});
   keyHandler.current = (e: KeyboardEvent) => {
     const el = e.target as HTMLElement | null;
     if (el && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName))) return;
     const ctrl = e.ctrlKey || e.metaKey;
     const k = e.key;
-    // Only "1" directly followed by another number makes a fret 10–19.
-    if (!/^[0-9]$/.test(k) || ctrl || e.altKey) {
-      if (!["Shift", "Alt", "Control", "Meta"].includes(k)) lastDigit.current = null;
-    }
+    const vertical = k === "ArrowUp" || k === "ArrowDown";
     if (ctrl && k.toLowerCase() === "s") {
       e.preventDefault();
       void save();
@@ -252,28 +276,19 @@ export function ScoreEditor({ pieceId, initialDoc, initialMeta }: { pieceId: str
     } else if (ctrl && k.toLowerCase() === "y") {
       e.preventDefault();
       redo();
+    } else if (vertical && selectedNote) {
+      e.preventDefault();
+      const up = k === "ArrowUp";
+      if (e.altKey) reposition(moveToString(doc, cur, selectedNote.string, selectedNote.string + (up ? -1 : 1)));
+      else reposition(changePitch(doc, cur, selectedNote.string, (up ? 1 : -1) * (ctrl ? 12 : 1)));
     } else if (ctrl) return;
-    else if (e.altKey && DUR_KEY[e.code.replace("Digit", "")]) {
+    else if (DUR_KEY[e.code.replace("Digit", "")]) {
       e.preventDefault();
       setDur(DUR_KEY[e.code.replace("Digit", "")]);
-    } else if (/^[0-9]$/.test(k)) {
+    } else if (/^[a-g]$/i.test(k) && !e.altKey) {
       e.preventDefault();
-      const digit = Number(k);
-      const prev = lastDigit.current;
-      // "1" then another digit within a moment: replace the fret-1 note just entered with fret 10–19.
-      if (prev && prev.digit === 1 && !e.altKey && Date.now() - prev.at < 700 && hist.past.length === prev.past + 1) {
-        const before = hist.past[hist.past.length - 1];
-        lastDigit.current = null;
-        const r = enterNote(before, prev.cursor, input, string, 10 + digit);
-        if ("error" in r) return void toast.error(t(ERRORS[r.error]));
-        setHist((h) => ({ past: h.past, doc: r.doc, future: [] }));
-        setCur(clampCursor(r.doc, r.cur));
-        return;
-      }
-      if (apply(enterNote(doc, cur, input, string, digit))) lastDigit.current = { at: Date.now(), digit, past: hist.past.length, cursor: cur };
-    } else if (k === "ArrowUp" || k === "ArrowDown") {
-      e.preventDefault();
-      setString((s) => Math.max(1, Math.min(6, s + (k === "ArrowUp" ? -1 : 1))));
+      const midi = letterToMidi(k, doc.key, prevNote(doc, cur)?.midi ?? null);
+      if (midi !== null) write(midi);
     } else if (k === "ArrowRight" || k === "ArrowLeft") {
       e.preventDefault();
       if (k === "ArrowRight") next();
@@ -435,7 +450,7 @@ export function ScoreEditor({ pieceId, initialDoc, initialMeta }: { pieceId: str
           </Button>
           <Sep />
           {DUR_CODES.map((d, i) => (
-            <ToolButton key={d} on={input.dur === d} onClick={() => setDur(d)} title={`${t(DUR_LABEL[d])} (Alt+${6 - i})`}>
+            <ToolButton key={d} on={input.dur === d} onClick={() => setDur(d)} title={`${t(DUR_LABEL[d])} (${6 - i})`}>
               <span className="font-music translate-y-[0.35em] text-[1.6rem]">{GLYPH[d]}</span>
             </ToolButton>
           ))}
@@ -490,9 +505,40 @@ export function ScoreEditor({ pieceId, initialDoc, initialMeta }: { pieceId: str
           <ToolButton on={showTab} onClick={() => setShowTab((s) => !s)} wide>
             {t("Tab")}
           </ToolButton>
-          <ToolButton on={showFrets} onClick={() => setShowFrets((s) => !s)} wide>
+          <ToolButton on={showPiano} onClick={() => setShowPiano((s) => !s)} title={t("Piano: tap a key to write that note")} wide>
+            {t("Piano")}
+          </ToolButton>
+          <ToolButton on={showFrets} onClick={() => setShowFrets((s) => !s)} title={t("Fretboard: where the notes are played on the guitar")} wide>
             {t("Fretboard")}
           </ToolButton>
+          <Sep />
+          <Select
+            value={doc.time}
+            onChange={(e) => changeTime0(e.target.value)}
+            aria-label={t("Time signature")}
+            title={t("Time signature")}
+            className="h-9 w-auto bg-[right_0.35rem_center] pl-2 pr-7 text-sm font-semibold"
+          >
+            {[...new Set([...TIMES, doc.time])].map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+          </Select>
+          <Select
+            value={doc.key}
+            onChange={(e) => setDocField("key", Number(e.target.value))}
+            aria-label={t("Key signature")}
+            title={t("Key signature")}
+            className="h-9 w-auto bg-[right_0.35rem_center] pl-2 pr-7 text-sm font-semibold"
+          >
+            {MAJOR.map((m, i) => {
+              const k = i - 7;
+              return (
+                <option key={k} value={k}>
+                  {k ? `${Math.abs(k)}${k > 0 ? "♯" : "♭"}` : "0"} · {t("{0} major / {1} minor", m, MINOR[i])}
+                </option>
+              );
+            })}
+          </Select>
           <span className="ml-auto min-w-0 truncate text-muted-foreground">{status}</span>
         </div>
       </div>
@@ -508,6 +554,17 @@ export function ScoreEditor({ pieceId, initialDoc, initialMeta }: { pieceId: str
           setCur(clampCursor(doc, c));
           if (s) setString(s);
         }}
+        onWrite={(c, midi) => {
+          // A click at the pitch of a note already on that beat selects it instead of writing it again.
+          const at = clampCursor(doc, c);
+          const ev = eventsAt(doc, at)[at.index];
+          const same = ev && !ev.rest && ev.notes.find((n) => midiAt(n.string, n.fret) === midi);
+          if (same) {
+            setCur(at);
+            setString(same.string);
+          } else write(midi, at);
+        }}
+        onHover={setHover}
       />
 
       {/* Selected note + bar */}
@@ -515,7 +572,7 @@ export function ScoreEditor({ pieceId, initialDoc, initialMeta }: { pieceId: str
         <section className="grid gap-2 rounded-xl border bg-card p-3">
           <h2 className="text-sm font-bold">{t("Selected note")}</h2>
           {!selected ? (
-            <p className="text-sm text-muted-foreground">{t("Tap a fret or type a number to write the next note here.")}</p>
+            <p className="text-sm text-muted-foreground">{t("Click on the staff (the mouse becomes a note), use the piano, or type A–G to write the next note here.")}</p>
           ) : (
             <div className="flex flex-wrap items-end gap-3">
               <Field label={t("Chord name above the staff")} hint={t("For the teacher's accompaniment, e.g. C, G7, Am, F#m.")}>
@@ -611,24 +668,44 @@ export function ScoreEditor({ pieceId, initialDoc, initialMeta }: { pieceId: str
           <CircleHelp className="size-4" /> {t("How to write notes")}
         </summary>
         <ul className="mt-2 grid list-disc gap-1 pl-5 text-muted-foreground">
-          <li>{t("Pick a note value at the top, then tap a string and fret on the fretboard. The cursor moves on by itself; a full bar goes on to the next bar.")}</li>
-          <li>{t("Tap a note in the score to select it. A new note there replaces it; a new note value changes its length.")}</li>
+          <li>{t("Pick a note value at the top, then click on the staff: the mouse becomes a note at the pitch under it. The cursor moves on by itself; a full bar goes on to the next bar.")}</li>
+          <li>{t("The string and fret are chosen near the previous note (first position at the start). The fretboard shows where each note is played: check it there, and tap an outlined place to play the selected note on another string.")}</li>
+          <li>{t("Notes can also be written with the piano (Piano button) or the letter keys A–G.")}</li>
+          <li>{t("Click a note head in the score to select it. ↑/↓ raise or lower it by a semitone (sharps and flats), Ctrl+↑/↓ by an octave. A new note value changes its length.")}</li>
           <li>{t("Chord on: notes go into the same beat (double stops, chords). Tap Next (→) to move on.")}</li>
           <li>{t("Voice 2 is for a second line on the same guitar, e.g. a bass note held under the melody.")}</li>
           <li>{t("A bar that is not full is filled with rests, like in MuseScore.")}</li>
-          <li>{t("Keyboard: numbers = fret on the highlighted string (1 then 2 quickly = 12), ↑/↓ = string, ←/→ = move, Alt+2…6 = note value, . = dot, R = rest, Del = delete, Space = play, Ctrl+Z / Ctrl+Y = undo / redo, Ctrl+S = save.")}</li>
+          <li>{t("Keyboard: A–G = note, ↑/↓ = semitone, Ctrl+↑/↓ = octave, Alt+↑/↓ = other string, ←/→ = move, 2…6 = note value, . = dot, R = rest, Del = delete, Space = play, Ctrl+Z / Ctrl+Y = undo / redo, Ctrl+S = save.")}</li>
         </ul>
       </details>
 
-      {showFrets && (
-        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 rounded-xl border bg-card/95 p-2 shadow-lg backdrop-blur lg:bottom-2">
-          <div className="mb-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
-            <span>{t("Tap a fret to write a note · current string: {0}", string)}</span>
-            <button type="button" className="font-semibold text-primary hover:underline" onClick={() => setFrets(frets === 12 ? MAX_FRET : 12)}>
-              {frets === 12 ? t("Show frets 13–{0}", MAX_FRET) : t("Frets 0–12 only")}
-            </button>
-          </div>
-          <Fretboard frets={frets} string={string} active={active} flats={doc.key < 0} onPick={pick} onString={setString} />
+      {(showFrets || showPiano) && (
+        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 grid gap-2 rounded-xl border bg-card/95 p-2 shadow-lg backdrop-blur lg:bottom-2">
+          {showPiano && <Piano notes={pianoNotes} flats={doc.key < 0} onPick={(m) => write(m)} />}
+          {showFrets && (
+            <div>
+              <div className="mb-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                <span>
+                  {alternatives.size ? t("Where it is played on the guitar · tap an outlined place to move the note there") : t("Where it is played on the guitar")}
+                </span>
+                {!highUp && (
+                  <button type="button" className="shrink-0 font-semibold text-primary hover:underline" onClick={() => setFrets(frets === 12 ? MAX_FRET : 12)}>
+                    {frets === 12 ? t("Show frets 13–{0}", MAX_FRET) : t("Frets 0–12 only")}
+                  </button>
+                )}
+              </div>
+              <Fretboard
+                frets={highUp || [...preview.values()].some((f) => f > 12) ? MAX_FRET : frets}
+                notes={active}
+                current={selectedNote?.string ?? null}
+                alternatives={alternatives}
+                preview={preview}
+                flats={doc.key < 0}
+                onSelect={setString}
+                onMove={(to) => selectedNote && reposition(moveToString(doc, cur, selectedNote.string, to))}
+              />
+            </div>
+          )}
         </div>
       )}
     </div>
