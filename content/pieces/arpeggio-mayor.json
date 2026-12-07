@@ -1,0 +1,13 @@
+{
+  "slug": "arpeggio-mayor",
+  "title": "Arpeggio Mayor: C, G, F",
+  "defaultBpm": 72,
+  "stageBpm": {
+    "1": 54,
+    "2": 63,
+    "3": 72
+  },
+  "timeSignature": "4/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan baru buatan sendiri untuk Harmoni Gitar (bukan salinan latihan buku sumber); arpeggio mayor 2 oktaf."
+}

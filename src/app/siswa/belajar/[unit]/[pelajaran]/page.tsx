@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, eq } from "drizzle-orm";
-import { ArrowLeft, ArrowRight, CircleCheck, Clock, Lock, Timer } from "lucide-react";
+import { ArrowLeft, ArrowRight, CircleCheck, Lock, Timer } from "lucide-react";
 import { LessonBlocks } from "@/components/lesson/blocks";
 import { CompleteLessonButton } from "@/components/lesson/complete-button";
+import { LessonSteps } from "@/components/lesson/lesson-steps";
+import { XP } from "@/lib/achievements";
 import { SelfCheck } from "@/components/lesson/self-check";
 import { Button } from "@/components/ui/button";
 import { Alert, Badge, EmptyState } from "@/components/ui/misc";
@@ -91,27 +93,15 @@ export default async function LessonPage({ params }: Props) {
         <p className="min-w-0 flex-1 truncate text-center text-[0.8rem] font-bold text-muted-foreground">
           {unit ? `${t("Unit {0}", unit.order)} · ${t("Lesson {0} of {1}", index + 1, unit.lessons.length)}` : t("Extra material")}
         </p>
-        {/* Keeps the line centred; shows the minutes on the right like the design's chip. */}
-        <span className="flex h-8 min-w-11 shrink-0 items-center justify-center gap-1 rounded-full border bg-card px-2.5 text-xs font-extrabold">
-          <Clock className="size-3.5" /> {lesson.estimatedMinutes ?? "–"}′
+        {/* The XP this lesson gives (also keeps the line centred). */}
+        <span className="flex h-8 shrink-0 items-center rounded-full bg-xp-soft px-2.5 text-[0.8rem] font-extrabold text-[#5b21b6] dark:text-xp">
+          +{XP.perLesson} XP
         </span>
       </div>
-      {unit && unit.lessons.length > 1 && (
-        <div
-          className="mb-5 grid gap-1"
-          style={{ gridTemplateColumns: `repeat(${unit.lessons.length}, minmax(0, 1fr))` }}
-          role="img"
-          aria-label={t("Lesson {0} of {1}", index + 1, unit.lessons.length)}
-        >
-          {unit.lessons.map((l) => (
-            <span
-              key={l.id}
-              className={cn("h-1.5 rounded-full", l.id === lesson.id ? "bg-accent" : l.state === "done" ? "" : "bg-border dark:bg-input")}
-              style={l.state === "done" && l.id !== lesson.id ? { backgroundColor: color } : undefined}
-            />
-          ))}
-        </div>
-      )}
+      {/* Steps of this lesson: one bar per part, filled while reading. */}
+      <div className="mb-5">
+        <LessonSteps color={color} />
+      </div>
 
       <header className="mb-6">
         <h1 className="text-[1.9rem] leading-[1.05] font-extrabold sm:text-4xl">{lesson.title}</h1>
@@ -170,8 +160,8 @@ export default async function LessonPage({ params }: Props) {
         )}
       </nav>
 
-      {/* One main action that stays at the bottom of the screen while reading (above the phone's bottom menu). */}
-      <footer className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 mt-4 rounded-2xl border bg-card/95 p-2.5 shadow-lg backdrop-blur md:bottom-4">
+      {/* One main action that stays at the bottom of the screen while reading (lessons are full screen on phones). */}
+      <footer className="sticky bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 mt-4 grid gap-1.5 rounded-2xl border bg-card/95 p-2.5 shadow-lg backdrop-blur">
         {lesson.state === "done" ? (
           <Button asChild size="lg" className="h-12 w-full rounded-[0.9rem] text-base font-extrabold">
             <Link href="/siswa/latihan">
@@ -179,7 +169,17 @@ export default async function LessonPage({ params }: Props) {
             </Link>
           </Button>
         ) : (
-          <CompleteLessonButton lessonId={lesson.id} done={false} className="h-12 w-full rounded-[0.9rem] text-base font-extrabold" />
+          <>
+            <CompleteLessonButton
+              lessonId={lesson.id}
+              done={false}
+              label={t("Finish the lesson · +{0} XP", XP.perLesson)}
+              className="h-[3.25rem] w-full rounded-2xl text-base font-extrabold"
+            />
+            {blocks.some((b) => b.type === "checklist") && (
+              <p className="text-center text-xs font-semibold text-muted-foreground">{t("Tick everything in the checklist to get ★★★.")}</p>
+            )}
+          </>
         )}
       </footer>
     </article>

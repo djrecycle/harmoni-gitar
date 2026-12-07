@@ -1,0 +1,7 @@
+# Posisi I sampai G di dawai 1, lalu geser: A (fret 5, jari 1), B (fret 7, jari 3), C (fret 8, jari 4).
+# Petik bergantian i - m. Naik lalu turun; jaga setiap nada sama panjang.
+time 4/4
+tempo 80
+part Gitar
+5.3i:q 4.0m:q 4.2i:q 4.3m:q | 3.0i:q 3.2m:q 2.0i:q 2.1m:q | 2.3i:q 1.0m:q 1.1i:q 1.3m:q | 1.5i:q 1.7m:q 1.8i:h
+1.7m:q 1.5i:q 1.3m:q 1.1i:q | 1.0m:q 2.3i:q 2.1m:q 2.0i:q | 3.2m:q 3.0i:q 4.3m:q 4.2i:q | 4.0m:q 5.3i:h. !end

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useT } from "@/i18n/client";
 
 /** "Mark as done": saves it, then goes to the next lesson (or back to the unit map). */
-export function CompleteLessonButton({ lessonId, done, className }: { lessonId: string; done: boolean; className?: string }) {
+export function CompleteLessonButton({ lessonId, done, label, className }: { lessonId: string; done: boolean; label?: string; className?: string }) {
   const t = useT();
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -28,7 +28,7 @@ export function CompleteLessonButton({ lessonId, done, className }: { lessonId: 
         })
       }
     >
-      {pending ? <LoaderCircle className="animate-spin" /> : <CircleCheck />} {t("Mark as done")}
+      {pending ? <LoaderCircle className="animate-spin" /> : <CircleCheck />} {label ?? t("Mark as done")}
     </Button>
   );
 }

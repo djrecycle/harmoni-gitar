@@ -9,44 +9,450 @@
       "slug": "allegretto-kuffner",
       "title": "Allegretto · J. Küffner",
       "kind": "etude",
-      "published": false,
-      "blocks": []
+      "summary": "Etude pertama: pola arpeggio p lalu i – m – a, dengan Fine dan D.C.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Etude pertama\n**Etude** = lagu latihan: indah didengar, sekaligus melatih satu teknik. **Joseph Küffner** (1776–1856) adalah komponis Jerman yang menulis banyak lagu pendek untuk gitar.\n\n**Allegretto** = agak cepat dan riang."
+          }
+        },
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## 5 langkah belajar etude\n1. **Ketuk ritmenya** sambil menghitung keras-keras.\n2. **Tangan kiri saja**: tekan nada-nadanya tanpa memetik.\n3. **Main per 2 birama**, pelan.\n4. **Sambungkan** semua birama.\n5. **Naikkan tempo** sedikit demi sedikit dengan tangga tempo."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Pola arpeggio: **p** memetik bas, lalu **i – m – a** naik ke dawai atas. Mainkan sampai **Fine**, lanjut ke bagian kedua, lalu **D.C.** kembali ke awal sampai Fine.",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "illustration",
+          "data": {
+            "name": "dc-al-fine"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "allegretto-kuffner",
+            "note": "Allegretto · J. Küffner (modul cetak hal. 22)"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Allegretto",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Apa langkah pertama belajar etude?",
+            "options": [
+              "Langsung main cepat",
+              "Ketuk ritmenya sambil menghitung",
+              "Hafalkan judulnya"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Setelah D.C., kamu berhenti di…",
+            "options": [
+              "Fine",
+              "Birama terakhir",
+              "Tanda ulang"
+            ],
+            "answer": 0
+          }
+        }
+      ]
     },
     {
       "slug": "andantino-cano",
       "title": "Andantino · A. Cano",
       "kind": "etude",
-      "published": false,
-      "blocks": []
+      "summary": "Bas dibuka di setiap birama, melodi masuk sesudahnya; bas ditahan.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Andantino\n**Antonio Cano** (1811–1897) adalah gitaris dan guru gitar dari Spanyol.\n\n**Andantino** = agak lambat, mengalir."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Setiap birama dibuka dengan **bas (p)**, melodi masuk sesudah **tanda diam 1/8**. Jangan terburu-buru. **Tahan nada bas** selama nilainya, sementara melodi bergerak.",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "andantino-cano",
+            "note": "Andantino · A. Cano (modul cetak hal. 23)"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Andantino",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Andantino artinya…",
+            "options": [
+              "Sangat cepat",
+              "Agak lambat, mengalir",
+              "Berhenti"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Nada bas di etude ini…",
+            "options": [
+              "Langsung dilepas",
+              "Ditahan selama nilai notnya",
+              "Tidak dimainkan"
+            ],
+            "answer": 1
+          }
+        }
+      ]
     },
     {
       "slug": "allegretto-aguado",
       "title": "Allegretto · D. Aguado",
       "kind": "etude",
-      "published": false,
-      "blocks": []
+      "summary": "Pola arpeggio not 1/16 yang berulang; tangan kiri memegang akor.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Allegretto\n**Dionisio Aguado** (1784–1849) adalah gitaris Spanyol yang menulis buku metode gitar terkenal. Etude ini memakai **not 1/16** yang berulang."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Pola arpeggio not 1/16 berulang. Kuasai **pola jari di birama pertama**, setelah itu tangan kanan tinggal mengulang. Tangan kiri **memegang bentuk akor** selama pola berjalan. Ketepatan dulu, kecepatan belakangan.",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "tip",
+          "data": {
+            "markdown": "Mainkan birama pertama saja 5 kali berturut-turut sebelum lanjut. Kalau pola birama 1 sudah rata, birama lain jauh lebih mudah."
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "allegretto-aguado",
+            "note": "Allegretto · D. Aguado (modul cetak hal. 24)"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Allegretto",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Yang dikuasai lebih dulu di etude ini adalah…",
+            "options": [
+              "Tempo cepat",
+              "Pola jari di birama pertama",
+              "Bagian terakhir"
+            ],
+            "answer": 1
+          }
+        }
+      ]
     },
     {
       "slug": "andante-sor",
       "title": "Andante · F. Sor",
       "kind": "etude",
-      "published": false,
-      "blocks": []
+      "summary": "Dua suara: melodi bertangkai ke atas, bas bertangkai ke bawah.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Andante\n**Fernando Sor** (1778–1839) adalah gitaris dan komponis Spanyol yang terkenal dengan etude-etudenya.\n\n**Andante** = tempo berjalan, tenang."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "**Dua suara**: melodi (tangkai not **ke atas**) dan bas (tangkai **ke bawah**). Bas ditahan sesuai nilai notnya. Perhatikan **tanda ulang** di tengah dan di akhir.",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "andante-sor",
+            "note": "Andante · F. Sor (modul cetak hal. 25)"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Andante",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Not dengan tangkai ke bawah di etude ini adalah…",
+            "options": [
+              "Melodi",
+              "Bas",
+              "Tanda diam"
+            ],
+            "answer": 1
+          }
+        }
+      ]
     },
     {
       "slug": "andante-carulli",
       "title": "Andante · F. Carulli",
       "kind": "etude",
-      "published": false,
-      "blocks": []
+      "summary": "Melodi di atas iringan akor: melodi harus lebih menonjol.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Andante\n**Ferdinando Carulli** (1770–1841) adalah gitaris Italia yang menulis metode gitar untuk pemula, dengan banyak lagu pendek."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Melodi di atas, akor iringan di bawah: buat **melodi terdengar lebih keras** dari iringan. Ikuti tanda **Fine** dan **D.C.** di akhir.",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "tip",
+          "data": {
+            "markdown": "Petik melodi dengan **apoyando** (lebih keras), iringan dengan **tirando** (lebih lembut).",
+            "title": "Melodi menonjol"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "andante-carulli",
+            "note": "Andante · F. Carulli (modul cetak hal. 26)"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Andante",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Bagaimana membuat melodi lebih menonjol?",
+            "options": [
+              "Melodi apoyando, iringan tirando",
+              "Semua sekeras mungkin",
+              "Iringan lebih keras"
+            ],
+            "answer": 0
+          }
+        }
+      ]
     },
     {
       "slug": "etude-aguado",
       "title": "Etude · D. Aguado",
       "kind": "etude",
-      "published": false,
-      "blocks": []
+      "summary": "Dua etude pendek dengan pola Rhythm + Bass.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Etude No. 1 dan 2\nDua etude pendek **Dionisio Aguado**. Kotak **Rhythm + Bass** di awal menunjukkan pola petikan yang dipakai sepanjang etude."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Pelajari pola di kotak **Rhythm + Bass** dulu. Kuasai **No. 1** sebelum **No. 2**.",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "etude-aguado",
+            "note": "Etude · D. Aguado (modul cetak hal. 27)"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Etude",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Etude mana yang dikuasai lebih dulu?",
+            "options": [
+              "No. 2",
+              "No. 1",
+              "Bebas"
+            ],
+            "answer": 1
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cek-unit-3",
+      "title": "Cek Unit 3",
+      "kind": "check",
+      "summary": "Menilai sendiri kemampuan Etude 1, lalu guru memeriksa dan membuka Unit 4.",
+      "estimatedMinutes": 15,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "Sebelum lanjut ke **Unit 4 · Lagu**, periksa dulu etude-etudemu. Tidak harus semuanya sampai Tahap 3, tetapi setidaknya **dua etude** sudah bisa kamu mainkan tanpa berhenti.\n\nSetelah kamu mengisi semuanya dan menekan **Selesaikan pelajaran**, guru akan memeriksa bersamamu saat les, lalu membuka Unit 4."
+          }
+        }
+      ]
     }
   ],
-  "checkItems": []
+  "checkItems": [
+    "Memakai 5 langkah belajar etude",
+    "Pola arpeggio p, lalu i – m – a (Küffner)",
+    "Menahan bas sambil melodi bergerak (Cano)",
+    "Pola 1/16 yang rata (Aguado)",
+    "Dua suara: melodi dan bas (Sor)",
+    "Melodi lebih keras dari iringan (Carulli)",
+    "Pola Rhythm + Bass (Etude Aguado)",
+    "Mengikuti tanda ulang, Fine, dan D.C.",
+    "Dua etude tanpa berhenti",
+    "Satu etude sampai Tahap 3"
+  ]
 }

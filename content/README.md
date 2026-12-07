@@ -76,5 +76,8 @@ Bentuk `data` divalidasi saat `npm run db:seed` (`src/lib/blocks.ts`): blok yang
 - Pelajaran yang dihapus dari file **tidak** dihapus dari database (kemajuan siswa ikut terhapus); skrip hanya
   memberi peringatan. Sembunyikan dengan `"published": false`.
 
-Status saat ini (Tahap 1): **Unit 1 lengkap** (17 pelajaran, semua `published: true`, plus 12 butir Cek Unit 1).
-Unit 2–4 baru berisi judul dan daftar pelajaran, semua `published: false`; isinya menyusul bersama notasi (Tahap 2).
+Status saat ini (7 Des 2026): **Unit 1–4 berisi lengkap** dan `published: true`, masing-masing dengan Cek Unit.
+Unit 2 (Teknik 1) sudah punya notasi interaktif (latihan buatan sendiri). Etude Unit 3 dan lagu klasik Unit 4 belum
+punya notasi: blok `score`-nya merujuk slug yang belum ada di `content/pieces`, jadi siswa melihat "segera hadir" dan
+nomor halaman modul cetak. Begitu `<slug>.json` + `<slug>.musicxml` ditambahkan (lihat `content/pieces/README.md`),
+notasinya langsung muncul di pelajaran itu. Walts (B. Calatayud) diganti **Waltz Harmonik** buatan sendiri.

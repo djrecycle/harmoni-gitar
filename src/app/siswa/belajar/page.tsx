@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, Clock, Gift, Lock, Play, PlayCircle, CircleCheck } from "lucide-react";
-import { PageHeader } from "@/components/ui/misc";
+import { XP, lessonStars } from "@/lib/achievements";
 import { EXTRA_SEGMENT, getExtraLessons, getUnitMap, nextLesson, type MapLesson, type MapUnit } from "@/lib/curriculum";
 import { LESSON_KIND_LABEL } from "@/lib/labels";
 import { requireStudent } from "@/lib/session";
@@ -24,10 +24,14 @@ export default async function LearnMapPage({ searchParams }: { searchParams: Pro
   const next = nextLesson(map);
   // The unit shown: the one picked in the chips, else the one with the next lesson, else the last open one.
   const unit = map.find((u) => u.slug === sp.unit) ?? next?.unit ?? [...map].reverse().find((u) => u.unlocked) ?? map[0];
+  const stars = await lessonStars(student.id, unit?.lessons.filter((l) => l.state === "done").map((l) => l.id) ?? []);
 
   return (
     <>
-      <PageHeader title={t("Learn")} description={t("Work through the lessons in order. The next lesson opens when you finish the one before.")} />
+      <header className="mb-3 flex items-baseline justify-between gap-3 md:mb-6">
+        <h1 className="text-[1.75rem] leading-tight font-extrabold md:text-3xl">{t("Learn")}</h1>
+        <span className="text-[0.8rem] font-bold text-muted-foreground">{t("Your guitar journey")}</span>
+      </header>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
         <div className="grid gap-3">
           {map.length > 1 && (
@@ -54,7 +58,7 @@ export default async function LearnMapPage({ searchParams }: { searchParams: Pro
             </nav>
           )}
 
-          {unit ? <UnitPath unit={unit} t={t} /> : <p className="text-sm text-muted-foreground">{t("No lessons yet.")}</p>}
+          {unit ? <UnitPath unit={unit} stars={stars} t={t} /> : <p className="text-sm text-muted-foreground">{t("No lessons yet.")}</p>}
         </div>
 
         {extras.length > 0 && (
@@ -95,7 +99,7 @@ export default async function LearnMapPage({ searchParams }: { searchParams: Pro
   );
 }
 
-function LessonMeta({ lesson, t, className }: { lesson: MapLesson; t: Translate; className?: string }) {
+function LessonMeta({ lesson, t, xp, className }: { lesson: MapLesson; t: Translate; /** Show the XP the lesson gives. */ xp?: boolean; className?: string }) {
   return (
     <span className={cn("flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground", className)}>
       {t(LESSON_KIND_LABEL[lesson.kind])}
@@ -104,15 +108,18 @@ function LessonMeta({ lesson, t, className }: { lesson: MapLesson; t: Translate;
           <Clock className="size-3" /> {lesson.estimatedMinutes}′
         </span>
       )}
+      {xp && <span className="font-bold text-xp">+{XP.perLesson} XP</span>}
     </span>
   );
 }
 
 /** One unit: a summary card in the unit's colour, then its lessons as stops along a guitar neck. */
-function UnitPath({ unit: u, t }: { unit: MapUnit; t: Translate }) {
+function UnitPath({ unit: u, stars, t }: { unit: MapUnit; stars: Map<string, number>; t: Translate }) {
   const color = unitColor(u);
   const currentIndex = u.lessons.findIndex((l) => l.state === "open");
-  const after = currentIndex >= 0 ? u.lessons.length - currentIndex - 1 : 0;
+  // Lessons after the current one, not counting the unit check at the end (it is named on its own).
+  const check = u.lessons.find((l) => l.kind === "check");
+  const after = currentIndex >= 0 ? u.lessons.slice(currentIndex + 1).filter((l) => l !== check).length : 0;
 
   return (
     <section aria-labelledby={`unit-${u.id}`} className="grid gap-3">
@@ -154,13 +161,17 @@ function UnitPath({ unit: u, t }: { unit: MapUnit; t: Translate }) {
 
           <ol className="relative pt-6">
             {u.lessons.map((l, i) => (
-              <LessonStop key={l.id} unit={u} lesson={l} index={i} color={color} t={t} />
+              <LessonStop key={l.id} unit={u} lesson={l} index={i} color={color} stars={stars.get(l.id)} t={t} />
             ))}
           </ol>
 
-          {after > 0 && (
-            <p className="relative mx-auto mt-2 w-fit rounded-full border bg-card px-3 py-1.5 text-xs font-bold text-muted-foreground">
-              {t("{0} more lessons after this one", after)}
+          {currentIndex >= 0 && (after > 0 || (check && check !== u.lessons[currentIndex])) && (
+            <p className="relative mx-auto mt-2 w-fit max-w-full rounded-full border bg-card px-3 py-1.5 text-center text-xs font-bold text-muted-foreground">
+              {after > 0 && check
+                ? t("{0} more lessons after this one, then {1}", after, check.title)
+                : after > 0
+                  ? t("{0} more lessons after this one", after)
+                  : t("After this: {0}", check!.title)}
             </p>
           )}
         </div>
@@ -169,7 +180,7 @@ function UnitPath({ unit: u, t }: { unit: MapUnit; t: Translate }) {
   );
 }
 
-function LessonStop({ unit, lesson: l, index: i, color, t }: { unit: MapUnit; lesson: MapLesson; index: number; color: string; t: Translate }) {
+function LessonStop({ unit, lesson: l, index: i, color, stars, t }: { unit: MapUnit; lesson: MapLesson; index: number; color: string; stars?: number; t: Translate }) {
   const left = i % 2 === 0; // labels alternate sides of the neck
   const here = l.state === "open";
   const stateLabel = l.state === "done" ? t("done") : here ? t("You are here") : t("Locked");
@@ -193,13 +204,20 @@ function LessonStop({ unit, lesson: l, index: i, color, t }: { unit: MapUnit; le
     <span className={cn("block rounded-[0.9rem] border-2 border-primary bg-card px-2.5 py-2", left ? "text-right" : "text-left")}>
       <span className="block text-[0.7rem] font-extrabold tracking-wide text-primary uppercase">{t("You are here")}</span>
       <span className="block text-sm leading-tight font-extrabold">{l.title}</span>
-      <LessonMeta lesson={l} t={t} className={cn("mt-0.5", left && "justify-end")} />
+      <LessonMeta lesson={l} t={t} xp className={cn("mt-0.5", left && "justify-end")} />
     </span>
   ) : (
     <span className={cn("block", left ? "text-right" : "text-left")}>
       <span className="block text-[0.7rem] font-bold text-muted-foreground">{t("Lesson {0}", i + 1)}</span>
       <span className={cn("block text-sm leading-tight font-extrabold", l.state === "locked" && "text-muted-foreground")}>{l.title}</span>
-      <LessonMeta lesson={l} t={t} className={cn("mt-0.5", left && "justify-end")} />
+      {l.state === "done" && stars ? (
+        <span className="mt-0.5 block text-xs tracking-[2px] text-[#d08a12]" role="img" aria-label={t("{0} stars", stars)}>
+          {"★".repeat(stars)}
+          <span className="text-[#d8c4a6] dark:text-input">{"★".repeat(3 - stars)}</span>
+        </span>
+      ) : (
+        <LessonMeta lesson={l} t={t} className={cn("mt-0.5", left && "justify-end")} />
+      )}
     </span>
   );
 

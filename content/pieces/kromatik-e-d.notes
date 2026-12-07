@@ -1,0 +1,11 @@
+# Satu jari untuk satu fret: fret 1 = jari 1, fret 2 = jari 2, fret 3 = jari 3, fret 4 = jari 4.
+# Dawai 3 hanya sampai fret 3 (fret 4 = dawai 2 terbuka).
+time 4/4
+tempo 80
+part Gitar
+<Kromatik dari E> 6.0i:q 6.1m:q 6.2i:q 6.3m:q | 6.4i:q 5.0m:q 5.1i:q 5.2m:q | 5.3i:q 5.4m:q 4.0i:q 4.1m:q | 4.2i:q 4.3m:q 4.4i:q 3.0m:q
+3.1i:q 3.2m:q 3.3i:q 2.0m:q | 2.1i:q 2.2m:q 2.3i:q 2.4m:q | 1.0i:h 2.4m:q 2.3i:q | 2.2m:q 2.1i:q 2.0m:q 3.3i:q
+3.2m:q 3.1i:q 3.0m:q 4.4i:q | 4.3m:q 4.2i:q 4.1m:q 4.0i:q | 5.4m:q 5.3i:q 5.2m:q 5.1i:q | 5.0m:q 6.4i:q 6.3m:q 6.2i:q
+6.1m:q 6.0i:h. !!
+<Kromatik dari D> 4.0i:q 4.1m:q 4.2i:q 4.3m:q | 4.4i:q 3.0m:q 3.1i:q 3.2m:q | 3.3i:q 2.0m:q 2.1i:q 2.2m:q | 2.3i:h 2.2m:q 2.1i:q
+2.0m:q 3.3i:q 3.2m:q 3.1i:q | 3.0m:q 4.4i:q 4.3m:q 4.2i:q | 4.1m:q 4.0i:h. !end

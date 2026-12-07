@@ -1,0 +1,8 @@
+# Posisi I. F# di dawai 4 fret 4 (jari 4) dan dawai 1 fret 2 (jari 2).
+# Petik bergantian i - m. Naik lalu turun; jaga setiap nada sama panjang.
+time 4/4
+tempo 80
+key 1
+part Gitar
+6.3i:q 5.0m:q 5.2i:q 5.3m:q | 4.0i:q 4.2m:q 4.4i:q 3.0m:q | 3.2i:q 2.0m:q 2.1i:q 2.3m:q | 1.0i:q 1.2m:q 1.3i:h
+1.2m:q 1.0i:q 2.3m:q 2.1i:q | 2.0m:q 3.2i:q 3.0m:q 4.4i:q | 4.2m:q 4.0i:q 5.3m:q 5.2i:q | 5.0m:q 6.3i:h. !end

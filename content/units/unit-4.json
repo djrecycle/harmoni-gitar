@@ -2,51 +2,432 @@
   "slug": "unit-4",
   "order": 4,
   "title": "Lagu",
-  "color": "#be185d",
-  "description": "Walzer, Anglaise, Walts, Gallop, Spagnoletta, Minuet in G.",
+  "color": "#0f766e",
+  "description": "Walzer, Anglaise, Waltz Harmonik, Gallop, Spagnoletta, Minuet in G.",
   "lessons": [
     {
       "slug": "walzer-carulli",
       "title": "Walzer · F. Carulli",
       "kind": "piece",
-      "published": false,
-      "blocks": []
+      "summary": "Tarian tiga ketukan: ketukan pertama paling kuat, bas ditahan.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Walzer\n**Walzer** (waltz) adalah tarian tiga ketukan. Ini lagu pertama di unit Lagu, karya **Ferdinando Carulli**."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Irama waltz: **tiga ketukan**, ketukan pertama paling kuat. Bas (**not 1/2 bertitik**) ditahan sementara melodi berjalan. Akhiri dengan **D.C. al Fine**.",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "illustration",
+          "data": {
+            "name": "time-signature"
+          }
+        },
+        {
+          "type": "tip",
+          "data": {
+            "markdown": "Pilih **satu lagu** di unit ini untuk dimainkan di depan kelas atau keluarga pada akhir semester. Rekam dan kirim lewat menu **Tugas** supaya guru bisa memberi pujian dan saran.",
+            "title": "Saatnya tampil!"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "walzer-carulli",
+            "note": "Walzer · F. Carulli (modul cetak hal. 28)"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Walzer",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Ketukan mana yang paling kuat dalam waltz?",
+            "options": [
+              "Ketukan 1",
+              "Ketukan 2",
+              "Ketukan 3"
+            ],
+            "answer": 0
+          }
+        }
+      ]
     },
     {
       "slug": "anglaise-carulli",
       "title": "Anglaise · F. Carulli",
       "kind": "piece",
-      "published": false,
-      "blocks": []
+      "summary": "Bas bergerak di bawah melodi; ketukan tetap rata.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Anglaise\n**Anglaise** = tarian \"gaya Inggris\" yang lincah, juga karya **Ferdinando Carulli**."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Bas bergerak di bawah melodi: jaga ketukan **tetap rata**. Bas dengan **p**, melodi dengan **i – m**. Sampai **Fine**, lanjut bagian kedua, lalu **D.C.**",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "anglaise-carulli",
+            "note": "Anglaise · F. Carulli (modul cetak hal. 29)"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Anglaise",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Melodi di lagu ini dipetik dengan…",
+            "options": [
+              "p",
+              "i – m bergantian",
+              "Hanya a"
+            ],
+            "answer": 1
+          }
+        }
+      ]
     },
     {
-      "slug": "walts-calatayud",
-      "title": "Walts · B. Calatayud",
+      "slug": "waltz-harmonik",
+      "title": "Waltz Harmonik",
       "kind": "piece",
-      "published": false,
-      "blocks": []
+      "summary": "Bas – akor – akor, ditutup harmonik di fret XII.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Waltz Harmonik\nWaltz latihan buatan Harmoni Gitar. Lagu ini melatih irama **bas – akor – akor** dan ditutup dengan **harmonik** di fret XII."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Tiga ketukan: **bas – akor – akor**. Ketukan 1 = bas (**p**) bersama melodi (**a**), ketukan 2 dan 3 = akor (**i + m**).",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "text",
+          "data": {
+            "markdown": "### Harmonik di fret XII\n1. Sentuh dawai **tepat di atas kawat fret 12**, jangan ditekan.\n2. Petik dawainya.\n3. Langsung **angkat jari kiri**.\n\nBunyinya seperti lonceng kecil. Di notasi, harmonik ditulis sebagai nada di fret 12."
+          }
+        },
+        {
+          "type": "tip",
+          "data": {
+            "markdown": "Kalau harmoniknya tidak berbunyi, geser jari sedikit sampai tepat di atas kawat fret, bukan di tengah kotak fret."
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "waltz-harmonik",
+            "note": "Waltz Harmonik"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Waltz Harmonik",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Bagaimana memainkan harmonik?",
+            "options": [
+              "Tekan dawai kuat-kuat di fret 12",
+              "Sentuh di atas kawat fret 12, petik, lalu angkat jari",
+              "Petik di dekat lubang suara"
+            ],
+            "answer": 1
+          }
+        }
+      ]
     },
     {
       "slug": "gallop-carcassi",
       "title": "Gallop · M. Carcassi",
       "kind": "piece",
-      "published": false,
-      "blocks": []
+      "summary": "Lincah seperti derap kuda: not 1/8 harus rata.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Gallop\n**Matteo Carcassi** (1792–1853) adalah gitaris Italia. **Gallop** meniru derap kuda yang berlari."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Lincah seperti derap kuda: **not 1/8 harus rata**. Perhatikan **tanda ulang** di tengah lagu. Latih bagian yang cepat **per dua birama**.",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "gallop-carcassi",
+            "note": "Gallop · M. Carcassi (modul cetak hal. 31)"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Gallop",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Bagian yang cepat sebaiknya dilatih…",
+            "options": [
+              "Langsung seluruh lagu",
+              "Per dua birama",
+              "Hanya sekali"
+            ],
+            "answer": 1
+          }
+        }
+      ]
     },
     {
       "slug": "spagnoletta",
       "title": "Spagnoletta · Anonim",
       "kind": "piece",
-      "published": false,
-      "blocks": []
+      "summary": "Tarian Renaisans dengan tanda volta 1. dan 2.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Spagnoletta\nTarian dari **zaman Renaisans** (sekitar 400 tahun lalu). Penciptanya tidak diketahui (anonim)."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Tanda volta **1.** dan **2.**: putaran pertama mainkan kotak **1**, putaran kedua lompat ke kotak **2**. Akor tiga nada dipetik **bersamaan**.",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "spagnoletta",
+            "note": "Spagnoletta · Anonim (modul cetak hal. 32)"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Spagnoletta",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Pada putaran kedua, kotak volta mana yang dimainkan?",
+            "options": [
+              "Kotak 1",
+              "Kotak 2",
+              "Keduanya"
+            ],
+            "answer": 1
+          }
+        }
+      ]
     },
     {
       "slug": "minuet-in-g",
       "title": "Minuet in G · Anonim",
       "kind": "piece",
-      "published": false,
-      "blocks": []
+      "summary": "Tarian anggun tiga ketukan; bagian kedua di posisi II.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Minuet in G\n**Minuet** = tarian anggun tiga ketukan. Lagu ini tercatat di buku musik keluarga Bach dan lama dikira karya Bach, tetapi kini diyakini karya **Christian Petzold**."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Angka Romawi **II** di bagian kedua: pindah ke **posisi II** (jari 1 di fret 2). **Bernapaslah** di akhir setiap frasa.",
+            "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "minuet-in-g",
+            "note": "Minuet in G · Anonim (modul cetak hal. 33)"
+          }
+        },
+        {
+          "type": "target",
+          "data": {
+            "markdown": "**Tahap 1 · Pelan**: baca dan petik per 2 birama.\n\n**Tahap 2 · Sedang**: sambung semua birama tanpa berhenti.\n\n**Tahap 3 · Tempo asli**: mainkan untuk guru atau teman.\n\nCentang tahapnya di bawah notasi setiap kali kamu mencapainya.",
+            "title": "Tiga tahap"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa? · Minuet in G",
+            "items": [
+              "Ritmenya bisa kuketuk sambil menghitung",
+              "Tangan kiri hafal tanpa memetik",
+              "Tahap 1 · Pelan: per 2 birama",
+              "Tahap 2 · Sedang: sambung tanpa berhenti",
+              "Tahap 3 · Tempo asli: kumainkan untuk guru/teman"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Posisi II berarti…",
+            "options": [
+              "Jari 1 di fret 2",
+              "Dawai ke-2",
+              "Main 2 kali"
+            ],
+            "answer": 0
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cek-unit-4",
+      "title": "Cek Unit 4",
+      "kind": "check",
+      "summary": "Menilai sendiri kemampuan unit Lagu dan bersiap tampil.",
+      "estimatedMinutes": 15,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "Ini cek terakhir modul. Pilih lagu terbaikmu, mainkan sampai **Tahap 3**, lalu tampilkan di depan guru, teman, atau keluarga.\n\nSetelah kamu mengisi semuanya dan menekan **Selesaikan pelajaran**, guru akan memeriksa bersamamu saat les."
+          }
+        }
+      ]
     }
   ],
-  "checkItems": []
+  "checkItems": [
+    "Irama waltz: ketukan 1 paling kuat",
+    "Menahan bas not 1/2 bertitik (Walzer)",
+    "Bas bergerak, ketukan tetap rata (Anglaise)",
+    "Bas – akor – akor dan harmonik XII (Waltz Harmonik)",
+    "Not 1/8 yang rata (Gallop)",
+    "Tanda volta 1. dan 2. (Spagnoletta)",
+    "Pindah ke posisi II (Minuet in G)",
+    "Satu lagu sampai Tahap 3",
+    "Tampil di depan guru, teman, atau keluarga"
+  ]
 }

@@ -7,6 +7,7 @@ import { NotificationBell } from "@/components/notifications/bell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/misc";
 import { dashboardPathFor, type CurrentUser } from "@/lib/session";
+import { cn } from "@/lib/utils";
 import { getT } from "@/i18n/server";
 
 export async function AppShell({ user, children }: { user: CurrentUser; children: React.ReactNode }) {
@@ -50,8 +51,14 @@ export async function AppShell({ user, children }: { user: CurrentUser; children
       </aside>
 
       <div className="min-w-0">
-        {/* Mobile header */}
-        <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b bg-card/90 px-4 py-2.5 backdrop-blur md:justify-end lg:hidden">
+        {/* Top bar on phones and tablets. Students on phones have none (each page has its own header, as in the
+            design); their bell, language, theme and menu are in the header of Home. */}
+        <header
+          className={cn(
+            "no-print sticky top-0 z-30 items-center justify-between border-b bg-card/90 px-4 py-2.5 backdrop-blur md:justify-end lg:hidden",
+            user.role === "student" ? "hidden md:flex" : "flex",
+          )}
+        >
           <Brand href={home} className="md:hidden" />
           <div className="flex min-w-0 items-center gap-1">
             <span className="min-w-0 truncate text-sm font-semibold">{user.name.split(" ")[0]}</span>
@@ -60,7 +67,7 @@ export async function AppShell({ user, children }: { user: CurrentUser; children
             <ThemeToggle className="shrink-0" />
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl px-4 py-6 pb-28 sm:px-6 md:pb-10 lg:px-8 lg:py-8">{children}</main>
+        <main className={cn("mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6 md:py-6 md:pb-10 lg:px-8 lg:py-8", user.role === "student" ? "pt-4" : "pt-6")}>{children}</main>
       </div>
       <BottomNav role={user.role} />
     </div>

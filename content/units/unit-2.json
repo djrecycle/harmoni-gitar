@@ -3,29 +3,334 @@
   "order": 2,
   "title": "Teknik 1",
   "color": "#7c3aed",
-  "description": "Tangganada mayor & kromatik 2 oktaf, arpeggio mayor, latihan Mauro Giuliani.",
+  "description": "Tangganada mayor & kromatik 2 oktaf, arpeggio mayor, pola arpeggio ala Mauro Giuliani.",
   "lessons": [
     {
       "slug": "tangganada-2-oktaf",
       "title": "Tangganada 2 Oktaf",
       "kind": "technique",
-      "published": false,
-      "blocks": []
+      "summary": "Tangganada G, C, dan F mayor dua oktaf dengan metronom dan tangga tempo.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Apa itu tangganada?\n**Tangganada** adalah deretan nada yang naik dan turun berurutan, misalnya **G A B C D E F# G**. Dua oktaf berarti kamu naik sampai nada yang sama **dua kali lebih tinggi**, lalu turun lagi.\n\nTangganada melatih jari kiri hafal letak nada, dan jari kanan memetik **rata**: sama keras, sama panjang."
+          }
+        },
+        {
+          "type": "text",
+          "data": {
+            "markdown": "### Membaca angka di notasi\n| Tanda | Artinya |\n|---|---|\n| Angka **0–4** di samping not | jari tangan kiri (0 = dawai terbuka) |\n| Angka **Romawi** (I, II, V) | posisi tangan kiri: jari 1 di fret itu |\n| Nomor dalam **lingkaran** (① … ⑥) | dawai yang dipakai |"
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Petik **apoyando** bergantian **i – m** sepanjang tangganada. Jangan memakai jari yang sama dua kali berturut-turut.",
+            "title": "Tangan kanan"
+          }
+        },
+        {
+          "type": "tip",
+          "data": {
+            "markdown": "Mulai di **60 bpm**. Kalau **3 kali berturut-turut tanpa salah**, naikkan **4 bpm**. Salah? Ulangi di tempo yang sama. Tombol *Tanpa salah* di halaman Latihan menghitungnya untukmu.",
+            "title": "Tangga tempo"
+          }
+        },
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## G mayor\nSeluruhnya di **posisi I**. **F#** ditekan jari 4 di dawai ④ fret 4, dan jari 2 di dawai ① fret 2."
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "tangganada-g-mayor",
+            "note": "Tangganada G mayor, 2 oktaf"
+          }
+        },
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## C mayor\nMulai di dawai ⑤ fret 3 (jari 3). Setelah **G** di dawai ①, **geser ke posisi V**: A (fret 5, jari 1), B (fret 7, jari 3), C (fret 8, jari 4)."
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "tangganada-c-mayor",
+            "note": "Tangganada C mayor, 2 oktaf"
+          }
+        },
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## F mayor\nMulai di dawai ⑥ fret 1. **Bb** ada di dawai ⑤ fret 1 dan dawai ③ fret 3."
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "tangganada-f-mayor",
+            "note": "Tangganada F mayor, 2 oktaf"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa?",
+            "items": [
+              "G mayor naik-turun tanpa berhenti",
+              "C mayor dengan geser ke posisi V",
+              "F mayor dengan Bb yang benar",
+              "i – m selalu bergantian",
+              "Sampai 72 bpm tanpa salah"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Angka Romawi V di atas not artinya…",
+            "options": [
+              "Dawai ke-5",
+              "Jari 1 di fret 5 (posisi V)",
+              "Mainkan 5 kali"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Kapan tempo boleh dinaikkan 4 bpm?",
+            "options": [
+              "Setelah 3 kali berturut-turut tanpa salah",
+              "Setiap selesai satu kali",
+              "Kalau sudah bosan"
+            ],
+            "answer": 0
+          }
+        }
+      ]
     },
     {
       "slug": "kromatik-arpeggio-mayor",
       "title": "Kromatik & Arpeggio Mayor",
       "kind": "technique",
-      "published": false,
-      "blocks": []
+      "summary": "Tangganada kromatik dari E dan D, lalu arpeggio C, G, dan F mayor.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Tangganada kromatik\n**Kromatik** = naik **satu fret demi satu fret**, tanpa ada yang dilompati. Aturannya mudah: **satu jari untuk satu fret**.\n\n| Fret | 0 | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|---|\n| Jari | terbuka | 1 | 2 | 3 | 4 |\n\nDi dawai ③ cukup sampai fret 3, karena fret 4 dawai ③ sama dengan dawai ② terbuka."
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Jari kiri yang sudah menekan **tetap di dawai** sampai jari berikutnya turun. Jangan diangkat tinggi-tinggi.",
+            "title": "Jari tetap dekat"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "kromatik-e-d",
+            "note": "Kromatik dari E (2 oktaf) dan dari D"
+          }
+        },
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Arpeggio mayor\n**Arpeggio** = nada-nada akor yang dimainkan **satu per satu**, naik lalu turun. Arpeggio C mayor memakai nada **C – E – G** saja.\n\n| Arpeggio | Nada |\n|---|---|\n| C mayor | C E G |\n| G mayor | G B D |\n| F mayor | F A C |\n\nPetik bergantian **i – m**."
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "arpeggio-mayor",
+            "note": "Arpeggio C, G, dan F mayor"
+          }
+        },
+        {
+          "type": "tip",
+          "data": {
+            "markdown": "Mulai di **60 bpm**. Kalau **3 kali berturut-turut tanpa salah**, naikkan **4 bpm**. Salah? Ulangi di tempo yang sama. Tombol *Tanpa salah* di halaman Latihan menghitungnya untukmu.",
+            "title": "Tangga tempo"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa?",
+            "items": [
+              "Kromatik dari E naik-turun",
+              "Kromatik dari D naik-turun",
+              "Satu jari untuk satu fret",
+              "Arpeggio C, G, dan F mayor",
+              "Arpeggio C dengan geser ke posisi V"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Nada-nada arpeggio G mayor adalah…",
+            "options": [
+              "G B D",
+              "G A B",
+              "C E G"
+            ],
+            "answer": 0
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Di tangganada kromatik, jari 3 menekan fret…",
+            "options": [
+              "1",
+              "3",
+              "4"
+            ],
+            "answer": 1
+          }
+        }
+      ]
     },
     {
       "slug": "arpeggio-giuliani-1-5",
-      "title": "Arpeggio Mauro Giuliani No. 1–5",
+      "title": "Pola Arpeggio No. 1–5",
       "kind": "technique",
-      "published": false,
-      "blocks": []
+      "summary": "Lima pola petikan tangan kanan di akor C dan G7, ala 120 studi arpeggio Mauro Giuliani.",
+      "estimatedMinutes": 30,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "## Mauro Giuliani\n**Mauro Giuliani** (1781–1829) adalah gitaris Italia. Ia menulis **120 latihan arpeggio** untuk tangan kanan: tangan kiri cukup memegang dua akor, tangan kanan berlatih pola petikan yang berbeda-beda.\n\nDi sini kita berlatih **5 pola** dengan cara yang sama, di akor **C** dan **G7**."
+          }
+        },
+        {
+          "type": "text",
+          "data": {
+            "markdown": "### Akor yang dipegang\n| Akor | Bas (p) | i | m | a |\n|---|---|---|---|---|\n| C | ⑤ fret 3 | ③ terbuka | ② fret 1 | ① terbuka |\n| G7 | ⑥ fret 3 | ③ terbuka | ② terbuka | ① fret 1 |\n\nSetiap jari tangan kanan punya dawainya sendiri: **p** bas, **i** dawai ③, **m** dawai ②, **a** dawai ①."
+          }
+        },
+        {
+          "type": "illustration",
+          "data": {
+            "name": "fingers"
+          }
+        },
+        {
+          "type": "text",
+          "data": {
+            "markdown": "### Lima pola\n| No. | Pola | Birama |\n|---|---|---|\n| 1 | p i m i | 4/4 |\n| 2 | p i m a | 4/4 |\n| 3 | p a m i | 4/4 |\n| 4 | p i m a m i | 3/4 |\n| 5 | p, lalu akor i+m+a dua kali | 3/4 |"
+          }
+        },
+        {
+          "type": "focus",
+          "data": {
+            "markdown": "Arpeggio dipetik **tirando**: jari tidak bersandar di dawai sebelahnya, supaya semua dawai tetap berbunyi.",
+            "title": "Tirando"
+          }
+        },
+        {
+          "type": "illustration",
+          "data": {
+            "name": "tirando"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "pola-arpeggio-c-g7",
+            "note": "Pola arpeggio 1–5 di akor C dan G7"
+          }
+        },
+        {
+          "type": "tip",
+          "data": {
+            "markdown": "Kuasai satu pola dulu sampai rata, baru pindah ke pola berikutnya. Latih **satu pola per hari** di bagian Pemanasan.",
+            "title": "Sedikit demi sedikit"
+          }
+        },
+        {
+          "type": "checklist",
+          "data": {
+            "title": "Sudah bisa?",
+            "items": [
+              "Pola 1 · p i m i",
+              "Pola 2 · p i m a",
+              "Pola 3 · p a m i",
+              "Pola 4 · p i m a m i",
+              "Pola 5 · bas lalu akor",
+              "Tangan kiri pindah C ↔ G7 tanpa berhenti"
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Pada pola ini, jari a memetik dawai…",
+            "options": [
+              "①",
+              "③",
+              "⑤"
+            ],
+            "answer": 0
+          }
+        },
+        {
+          "type": "quiz",
+          "data": {
+            "question": "Arpeggio sebaiknya dipetik…",
+            "options": [
+              "Apoyando",
+              "Tirando",
+              "Dengan pick"
+            ],
+            "answer": 1,
+            "explain": "Tirando membiarkan dawai di sebelahnya tetap berbunyi."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cek-unit-2",
+      "title": "Cek Unit 2",
+      "kind": "check",
+      "summary": "Menilai sendiri kemampuan Teknik 1, lalu guru memeriksa dan membuka Unit 3.",
+      "estimatedMinutes": 15,
+      "published": true,
+      "blocks": [
+        {
+          "type": "text",
+          "data": {
+            "markdown": "Sebelum lanjut ke **Unit 3 · Etude 1**, periksa dulu kemampuan teknikmu. Kalau sebagian besar sudah **Sudah**, kamu siap memainkan etude. Yang masih **Belum**, ulangi pelajarannya dengan tangga tempo.\n\nSetelah kamu mengisi semuanya dan menekan **Selesaikan pelajaran**, guru akan memeriksa bersamamu saat les, lalu membuka Unit 3."
+          }
+        }
+      ]
     }
   ],
-  "checkItems": []
+  "checkItems": [
+    "Tangganada G mayor 2 oktaf",
+    "Tangganada C mayor 2 oktaf dengan geser posisi",
+    "Tangganada F mayor 2 oktaf",
+    "Kromatik dari E, satu jari satu fret",
+    "Kromatik dari D",
+    "Arpeggio C, G, dan F mayor",
+    "Pola arpeggio 1–3 (4/4)",
+    "Pola arpeggio 4–5 (3/4)",
+    "Petikan i – m bergantian dan rata",
+    "Memakai metronom dan tangga tempo"
+  ]
 }

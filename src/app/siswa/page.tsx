@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { and, desc, eq, gte, isNotNull } from "drizzle-orm";
-import { BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, Flame, MessageSquareQuote, Music, PartyPopper, Play } from "lucide-react";
+import { BookOpen, Check, ChevronRight, ClipboardList, Flame, Music, PartyPopper, Play, Trophy } from "lucide-react";
 import { PasswordChangedNotice } from "@/components/password-changed-notice";
-import { WeekTracker } from "@/components/practice-summary";
 import { Rosette } from "@/components/rosette";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Alert, Badge, PageHeader } from "@/components/ui/misc";
+import { Alert, Badge } from "@/components/ui/misc";
+import { LocaleSwitcher } from "@/components/locale-switcher";
+import { StudentMenu } from "@/components/nav-links";
+import { NotificationBell } from "@/components/notifications/bell";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { XP, getAchievements } from "@/lib/achievements";
 import { db, schema } from "@/db";
 import { listStudentAssignments } from "@/lib/assignments";
 import { getUnitMap, nextLesson } from "@/lib/curriculum";
 import { getAvailablePieces, nextTargetBpm } from "@/lib/pieces";
-import { dayName, formatDay, formatDayShort, isoDayOfWeek, shortTime } from "@/lib/dates";
+import { formatDay, formatDayShort } from "@/lib/dates";
 import { getPracticeStats } from "@/lib/practice";
 import { ROUTINE_KEYS, type RoutineKey } from "@/lib/routine";
-import { studentMeetings } from "@/lib/schedule";
 import { requireStudent } from "@/lib/session";
-import { getSettings } from "@/lib/settings";
 import { routineFor } from "@/lib/students";
 import { LESSON_KIND_LABEL, SEGMENT_SHORT_LABEL } from "@/lib/labels";
 import { ASSIGNMENT_STATUS_LABEL, ASSIGNMENT_STATUS_TONE } from "@/lib/rubric";
@@ -30,18 +32,18 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StudentHome({ searchParams }: { searchParams: Promise<{ sandi?: string; baru?: string }> }) {
-  const [user, { studioName }, t, sp] = await Promise.all([requireStudent(), getSettings(), getT(), searchParams]);
+  const [user, t, sp] = await Promise.all([requireStudent(), getT(), searchParams]);
   const now = today();
   const M = schema.meeting;
   const P = schema.practiceSession;
-  const [map, stats, { routine }, [nextMeeting], [lastNote], assignments, todaySessions] = await Promise.all([
+  const [map, stats, { routine }, [lastNote], assignments, todaySessions] = await Promise.all([
     getUnitMap(user.id),
     getPracticeStats(user.id),
     routineFor(user.id),
-    studentMeetings(user.id, { from: now, limit: 1 }),
     db
-      .select({ date: M.date, teacherNote: M.teacherNote })
+      .select({ date: M.date, teacherNote: M.teacherNote, teacherName: schema.user.name })
       .from(M)
+      .innerJoin(schema.user, eq(schema.user.id, M.teacherId))
       .where(and(eq(M.studentId, user.id), isNotNull(M.teacherNote)))
       .orderBy(desc(M.date))
       .limit(1),
@@ -52,6 +54,8 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
       .where(and(eq(P.studentId, user.id), gte(P.startedAt, new Date(`${now}T00:00:00+07:00`)))),
   ]);
   const openAssignments = assignments.filter((a) => a.status !== "done");
+  const achievements = await getAchievements(user.id, map);
+  const { level, challenge } = achievements;
   // Pieces still being worked on (not all three stages reached), for the "Pieces you are practising" row.
   const practising = (await getAvailablePieces(user.id, map)).filter((p) => p.progress.stage < 3).slice(0, 3);
   const goal = ROUTINE_KEYS.reduce((n, k) => n + routine[k], 0);
@@ -62,6 +66,21 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
   ) as Record<RoutineKey, number>;
   const next = nextLesson(map);
   const current = next?.unit ?? [...map].reverse().find((u) => u.unlocked);
+  // The avatar takes the colour of the unit the student is in.
+  const avatarColor = current?.color ?? "var(--success)";
+  const challengeLabel = {
+    days: t("Practise {0} days", challenge.items[0].total),
+    minutes: t("Practise {0} minutes in total", challenge.items[1].total),
+    tempo: t("Raise the tempo of a piece"),
+  };
+  const openChallenge = challenge.items.find((i) => i.done < i.total);
+  const initials = (name: string) =>
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0]!.toUpperCase())
+      .join("");
 
   return (
     <>
@@ -71,42 +90,50 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
           {t("Start with the first lesson, then practise with the timer every day.")}
         </Alert>
       )}
-      <PageHeader
-        title={t("Hello, {0}!", user.name.split(" ")[0])}
-        description={t("Welcome to {0}.", studioName)}
-        action={
-          <Link
-            href="/siswa/jurnal"
-            aria-label={t("{0} days in a row", stats.streak)}
-            className="flex h-10 items-center gap-1.5 rounded-full bg-accent px-3.5 text-base font-extrabold text-accent-foreground shadow-sm"
-          >
-            <Flame className="size-5 fill-primary text-primary" /> {stats.streak}
-          </Link>
-        }
-      />
+      {/* Header as in the design: avatar (opens the menu on phones), greeting, streak, bell. */}
+      <header className="mb-3 flex items-center gap-3 md:mb-6">
+        <div className="md:hidden">
+          <StudentMenu name={user.name} color={avatarColor}>
+            <LocaleSwitcher />
+            <ThemeToggle />
+          </StudentMenu>
+        </div>
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-[1.3rem] leading-tight font-extrabold md:text-3xl">{t("Hello, {0}!", user.name.split(" ")[0])}</h1>
+          <p className="mt-0.5 text-[0.8rem] text-muted-foreground md:text-sm">{t("Ready to play guitar today?")}</p>
+        </div>
+        <Link
+          href="/siswa/prestasi"
+          aria-label={t("{0} days in a row", stats.streak)}
+          className="flex h-9 shrink-0 items-center gap-1 rounded-full bg-accent px-3 text-[0.95rem] font-extrabold text-accent-foreground"
+        >
+          <Flame className="size-[1.1rem] fill-primary text-primary" /> {stats.streak}
+        </Link>
+        <NotificationBell user={user} className="size-11 shrink-0 rounded-full border bg-card text-foreground md:hidden" />
+      </header>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
         <section
           aria-labelledby="latihan-hari-ini"
-          className="flex flex-col gap-4 rounded-[1.5rem] bg-rosewood p-4 text-rosewood-foreground shadow-[0_10px_24px_-12px_rgba(74,36,22,0.6)] sm:flex-row sm:items-center sm:gap-6 sm:p-6 lg:col-span-2"
+          className="flex items-center gap-3.5 rounded-[1.5rem] bg-rosewood p-4 text-rosewood-foreground shadow-[0_10px_24px_-12px_rgba(74,36,22,0.6)] sm:gap-6 sm:p-6 lg:col-span-2"
         >
           <Rosette
             done={practisedToday}
             total={goal}
             sub={t("of {0}′", goal)}
             label={t("Today's practice: {0} of {1} minutes", practisedToday, goal)}
-            className="self-center sm:size-40"
+            className="size-[7.4rem] sm:size-40"
           />
-          <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <div className="flex min-w-0 flex-1 flex-col gap-2 sm:gap-3">
             <div>
               <h2 id="latihan-hari-ini" className="text-xs font-bold uppercase tracking-[0.08em] text-rosewood-muted">
                 {t("Today's practice")}
               </h2>
-              <p className="mt-0.5 text-sm text-rosewood-muted">
+              <p className="mt-0.5 hidden text-sm text-rosewood-muted sm:block">
                 {practisedToday ? t("You practised {0} minutes today. Nice!", practisedToday) : t("You have not practised today yet.")}
               </p>
             </div>
-            <ul className="grid gap-1.5 text-sm font-semibold sm:grid-cols-3 sm:gap-2">
+            <ul className="grid gap-1 text-[0.8rem] font-semibold sm:grid-cols-3 sm:gap-2 sm:text-sm">
               {ROUTINE_KEYS.filter((k) => routine[k] > 0).map((k) => {
                 const done = segToday[k];
                 const full = done >= routine[k];
@@ -138,7 +165,7 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
                 );
               })}
             </ul>
-            <Button asChild size="lg" className="w-full sm:w-fit sm:rounded-2xl sm:px-6">
+            <Button asChild size="lg" className="h-11 w-full rounded-[0.9rem] px-2 font-extrabold sm:w-fit sm:rounded-2xl sm:px-6">
               <Link href="/siswa/latihan">
                 <Play className="fill-current" /> {practisedToday ? t("Continue practising") : t("Start practising")}
               </Link>
@@ -146,35 +173,25 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
           </div>
         </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ClipboardList className="size-4.5 text-primary" /> {t("Assignments")}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="grid gap-2">
-            {openAssignments.length ? (
-              <ul className="grid gap-1.5">
-                {openAssignments.slice(0, 3).map((a) => (
-                  <li key={a.id}>
-                    <Link href={`/siswa/tugas/${a.id}`} className="flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2 text-sm hover:bg-primary-soft">
-                      <span className="min-w-0 truncate font-semibold">{a.pieceTitle ?? a.lesson?.title ?? shortLabel(plainText(a.instructions ?? ""), 50)}</span>
-                      <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
-                        {a.dueDate && formatDayShort(a.dueDate)}
-                        <Badge tone={ASSIGNMENT_STATUS_TONE[a.status]}>{t(ASSIGNMENT_STATUS_LABEL[a.status])}</Badge>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-muted-foreground">{t("No open assignments.")}</p>
-            )}
-            <Link href="/siswa/tugas" className="text-sm font-semibold text-primary hover:underline">
-              {t("All assignments")}
-            </Link>
-          </CardContent>
-        </Card>
+        <Link href="/siswa/prestasi" className="flex items-center gap-3 rounded-[1.1rem] border bg-card px-3.5 py-3 transition-colors hover:border-xp/50">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-xp font-display font-extrabold text-white">{level.n}</span>
+          <span className="min-w-0 flex-1">
+            <span className="flex justify-between gap-2 text-[0.8rem] font-bold">
+              <span className="truncate">
+                {t("Level {0}", level.n)} · {t(level.name)}
+              </span>
+              <span className="shrink-0 text-muted-foreground tabular-nums">
+                {achievements.xp}/{level.to} XP
+              </span>
+            </span>
+            <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-border dark:bg-input" aria-hidden="true">
+              <span
+                className="block h-full rounded-full bg-xp"
+                style={{ width: `${Math.round(Math.min(1, (achievements.xp - level.from) / (level.to - level.from)) * 100)}%` }}
+              />
+            </span>
+          </span>
+        </Link>
 
         {next ? (
           <Link
@@ -244,43 +261,69 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
           </Card>
         )}
 
+        <Link href="/siswa/prestasi" className="flex items-center gap-3 rounded-[1.1rem] bg-warning-soft px-3.5 py-3">
+          <Trophy className="size-9 shrink-0 text-[#9e3a10] dark:text-accent" strokeWidth={1.8} />
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs font-bold text-[#9e3a10] dark:text-accent">{t("This week's challenge")}</span>
+            <span className="mt-0.5 block text-sm leading-snug font-bold">
+              {openChallenge ? `${challengeLabel[openChallenge.key]} (${openChallenge.done}/${openChallenge.total})` : t("Done! +{0} XP this week", XP.perChallengeWeek)}
+            </span>
+          </span>
+          <span className="shrink-0 text-center">
+            <span className="flex gap-1" role="img" aria-label={t("{0} of {1} done", challenge.items.filter((i) => i.done >= i.total).length, challenge.items.length)}>
+              {challenge.items.map((i) => (
+                <span key={i.key} className={cn("size-3 rounded-full border-2 border-success", i.done >= i.total && "bg-success")} />
+              ))}
+            </span>
+            <span className="mt-1 block text-[0.7rem] font-extrabold">+{XP.perChallengeWeek} XP</span>
+          </span>
+        </Link>
+
+        {lastNote?.teacherNote && (
+          <div className="flex items-start gap-2.5">
+            <span className="grid size-[2.1rem] shrink-0 place-items-center rounded-full bg-rosewood text-[0.8rem] font-extrabold text-rosewood-foreground" aria-hidden="true">
+              {initials(lastNote.teacherName)}
+            </span>
+            <div className="min-w-0 flex-1 rounded-[0.25rem_1rem_1rem_1rem] border bg-card px-3 py-2.5">
+              <p className="text-[0.8rem] leading-relaxed whitespace-pre-line">
+                <b>{lastNote.teacherName}:</b> {lastNote.teacherNote}
+              </p>
+              <p className="mt-1 text-[0.7rem] text-muted-foreground">{formatDay(lastNote.date)}</p>
+            </div>
+          </div>
+        )}
+
+        {openAssignments.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <CalendarDays className="size-4.5 text-primary" /> {t("Next lesson with your teacher")}
+              <ClipboardList className="size-4.5 text-primary" /> {t("Assignments")}
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            {nextMeeting ? (
-              <p className="text-lg font-bold">
-                {nextMeeting.date === now ? t("Today") : t(dayName(isoDayOfWeek(nextMeeting.date)))}, {formatDay(nextMeeting.date)} · {shortTime(nextMeeting.startTime)}
-              </p>
+          <CardContent className="grid gap-2">
+            {openAssignments.length ? (
+              <ul className="grid gap-1.5">
+                {openAssignments.slice(0, 3).map((a) => (
+                  <li key={a.id}>
+                    <Link href={`/siswa/tugas/${a.id}`} className="flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2 text-sm hover:bg-primary-soft">
+                      <span className="min-w-0 truncate font-semibold">{a.pieceTitle ?? a.lesson?.title ?? shortLabel(plainText(a.instructions ?? ""), 50)}</span>
+                      <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+                        {a.dueDate && formatDayShort(a.dueDate)}
+                        <Badge tone={ASSIGNMENT_STATUS_TONE[a.status]}>{t(ASSIGNMENT_STATUS_LABEL[a.status])}</Badge>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             ) : (
-              <p className="text-sm text-muted-foreground">{t("No meeting scheduled yet.")}</p>
+              <p className="text-sm text-muted-foreground">{t("No open assignments.")}</p>
             )}
-            <Link href="/siswa/jadwal" className="mt-2 inline-block text-sm font-semibold text-primary hover:underline">
-              {t("See schedule")}
+            <Link href="/siswa/tugas" className="text-sm font-semibold text-primary hover:underline">
+              {t("All assignments")}
             </Link>
           </CardContent>
         </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <MessageSquareQuote className="size-4.5 text-primary" /> {t("Latest note from your teacher")}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {lastNote?.teacherNote ? (
-              <>
-                <p className="whitespace-pre-line rounded-[0.25rem_1rem_1rem_1rem] bg-muted px-3.5 py-2.5 text-sm leading-relaxed">{lastNote.teacherNote}</p>
-                <p className="mt-2 text-xs text-muted-foreground">{formatDay(lastNote.date)}</p>
-              </>
-            ) : (
-              <p className="text-sm text-muted-foreground">{t("No notes yet.")}</p>
-            )}
-          </CardContent>
-        </Card>
+        )}
 
         {practising.length > 0 && (
           <section className="grid gap-2.5 lg:col-span-2" aria-labelledby="karya-dilatih">
@@ -328,9 +371,6 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
           </section>
         )}
 
-        <div className="lg:col-span-2">
-          <WeekTracker stats={stats} goalMinutes={goal} />
-        </div>
       </div>
     </>
   );

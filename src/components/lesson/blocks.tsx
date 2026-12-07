@@ -32,7 +32,7 @@ export async function LessonBlocks({
 }) {
   const t = await getT();
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-4" data-lesson-blocks="">
       {blocks.map((b) => {
         const type = b.type as BlockType;
         switch (type) {

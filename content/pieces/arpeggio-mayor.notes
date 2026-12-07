@@ -1,0 +1,8 @@
+# Nada-nada akor satu per satu, naik lalu turun. Petik bergantian i - m.
+# C: nada terakhir (C tinggi) di dawai 1 fret 8: geser ke posisi V.
+time 4/4
+tempo 72
+part Gitar
+<Arpeggio C Mayor> [C] 5.3i:q 4.2m:q 3.0i:q 2.1m:q | 1.0i:q 1.3m:q 1.8i:h | 1.3m:q 1.0i:q 2.1m:q 3.0i:q | 4.2m:q 5.3i:h r:q !!
+<Arpeggio G Mayor> [G] 6.3i:q 5.2m:q 4.0i:q 3.0m:q | 2.0i:q 2.3m:q 1.3i:h | 2.3m:q 2.0i:q 3.0m:q 4.0i:q | 5.2m:q 6.3i:h r:q !!
+<Arpeggio F Mayor> [F] 6.1i:q 5.0m:q 5.3i:q 4.3m:q | 3.2i:q 2.1m:q 1.1i:h | 2.1m:q 3.2i:q 4.3m:q 5.3i:q | 5.0m:q 6.1i:h r:q !end

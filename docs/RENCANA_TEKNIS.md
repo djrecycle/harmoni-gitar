@@ -220,7 +220,8 @@ Setiap tahap selesai = bisa dipakai siswa sungguhan.
 **Tahap 2: Notasi interaktif**
 - alphaTab + karya Unit 1 dalam MusicXML (hasil tulis ulang notasi), target 3 tahap per karya, `piece_progress`.
 - Unit 2–4 dimasukkan bertahap sesuai selesainya notasi.
-- **Status (11 Nov 2026): Unit 1 selesai dan diuji di browser.** Unit 2–4 belum: notasinya perlu ditulis ulang dari partitur yang benar (Carulli, Sor, Aguado, Giuliani, dst.), lebih aman lewat MuseScore oleh guru daripada ditulis dari ingatan.
+- **Status (11 Nov 2026): Unit 1 selesai dan diuji di browser.**
+- **(7 Des 2026) Isi Unit 2–4 dibuat** mengikuti alur modul (hal. 19–33): pelajaran, fokus, tahap, daftar periksa, kuis, dan Cek Unit 2/3/4. Unit 2 punya notasi interaktif (latihan buatan sendiri). Notasi 11 etude/lagu klasik Unit 3–4 belum: tulis ulang dari partitur yang benar lewat MuseScore (lebih aman daripada ditulis dari ingatan), daftar slug di `content/pieces/README.md`. Walts Calatayud diganti Waltz Harmonik buatan sendiri.
 - Catatan Tahap 2:
   - alphaTab **tidak di-bundle**: `scripts/copy-alphatab.mjs` (jalan otomatis sebelum `dev`/`build`) menyalin file browser alphaTab ke `public/alphatab/` (tidak masuk git), lalu pemutar memuatnya saat halaman dibuka. Dengan begitu worker, audio worklet, font Bravura, dan soundfont ditemukan tanpa plugin bundler (Turbopack tidak mem-bundle audio worklet).
   - Tanda "♪ alphaTab.net" di notasi adalah syarat lisensi alphaTab: jangan disembunyikan.
@@ -259,6 +260,10 @@ Setiap tahap selesai = bisa dipakai siswa sungguhan.
   - Diuji di browser dengan nada sintetis (mikrofon asli belum diuji); perlu dicoba dengan gitar sungguhan, terutama ketepatan waktu dan nada yang masih berdengung dari not sebelumnya.
 - **Tuner** (`/siswa/tuner`, `/guru/tuner`): 13 tuning (standar, Drop D, lute/vihuela, double drop D, DADGAD, open D/G/E/A/C, drop C, turun ½ dan 1 nada) + kromatik; senar dikenali otomatis atau dipilih manual; jarum −50…+50 sen, "Pas!" di ±4 sen dan tanda ✓ per senar; nada acuan A4 415–466 Hz; tombol bunyi nada contoh per senar (sintesis Karplus–Strong, akurat < 0,2 sen). Pilihan tuning dan A4 disimpan di perangkat.
 - Mikrofon hanya jalan di HTTPS atau localhost: untuk HP di jaringan lokal perlu HTTPS.
+
+**Tampilan "Kayu & Senar" dan Prestasi (dikerjakan atas permintaan, 5–7 Des 2026)**
+- Tampilan siswa mengikuti kanvas desain "Kayu & Senar": warna rosewood, rosette, peta belajar di leher gitar, navigasi bawah HP Beranda · Belajar · Latihan (tombol bulat) · Prestasi · Tuner; menu lain di balik avatar di Beranda. Pelajaran dan Sesi latihan tampil penuh tanpa navigasi bawah di HP.
+- Halaman `/siswa/prestasi`: level & XP, tantangan mingguan, lencana, pujian guru. **Tidak ada tabel baru**: semuanya dihitung dari data yang ada (`src/lib/achievements.ts`). XP = 10 per 10 menit latihan + 20 per pelajaran selesai + 15 per +4 bpm (per karya, dihitung dari `practice_session.maxBpm`) + 100 per minggu dengan tantangan lengkap (latihan 6 hari, 120 menit, dan naik tempo). Bintang pelajaran (1–3) dari centang daftar periksanya.
 
 **Tahap 4: Pelengkap**
 - Pengingat latihan (Web Push). (Editor materi dan tuner sudah dibuat lebih awal, lihat "Materi buatan guru" dan "Latihan dengan partitur".)

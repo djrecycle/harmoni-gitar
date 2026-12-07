@@ -1,0 +1,13 @@
+{
+  "slug": "waltz-harmonik",
+  "title": "Waltz Harmonik",
+  "defaultBpm": 96,
+  "stageBpm": {
+    "1": 66,
+    "2": 80,
+    "3": 96
+  },
+  "timeSignature": "3/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Lagu baru buatan sendiri untuk Harmoni Gitar, pengganti Walts karya B. Calatayud (masih dilindungi hak cipta). Dua akor terakhir dimainkan sebagai harmonik di fret XII."
+}

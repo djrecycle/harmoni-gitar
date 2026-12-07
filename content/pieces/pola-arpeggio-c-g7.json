@@ -1,0 +1,13 @@
+{
+  "slug": "pola-arpeggio-c-g7",
+  "title": "Pola Arpeggio 1–5 (C dan G7)",
+  "defaultBpm": 72,
+  "stageBpm": {
+    "1": 54,
+    "2": 63,
+    "3": 72
+  },
+  "timeSignature": "4/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan baru buatan sendiri untuk Harmoni Gitar (bukan salinan latihan buku sumber); lima pola petikan tangan kanan dengan semangat 120 studi arpeggio Mauro Giuliani (Op. 1)."
+}

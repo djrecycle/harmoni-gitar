@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, CircleCheck, Flag, Minus, Pause, Play, Plus, RotateCcw, SkipForward } from "lucide-react";
+import { Check, CircleCheck, Flag, Minus, Pause, Play, Plus, RotateCcw, SkipForward, X } from "lucide-react";
 import { toast } from "sonner";
 import { savePracticeSession } from "@/app/actions/practice";
 import { Metronome } from "@/components/metronome";
@@ -345,7 +345,17 @@ export function RoutineTimer({
   return (
     // On wide screens with a score: the score fills the left (like a music stand), the timer and tempo sit on the right.
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-        <div className={cn("grid gap-4", hasScore && "lg:col-start-2 lg:row-start-1")}>
+        {/* Header as in the design: close, title, practised / planned minutes. */}
+        <header className="flex items-center gap-3 lg:col-span-2">
+          <Link href="/siswa" aria-label={t("Close the session")} className="grid size-10 shrink-0 place-items-center rounded-full border bg-card hover:bg-muted">
+            <X className="size-[1.1rem]" strokeWidth={2.4} />
+          </Link>
+          <h1 className="min-w-0 flex-1 truncate text-[1.4rem] leading-tight font-extrabold md:text-3xl">{t("Practice session")}</h1>
+          <span className="flex h-8 shrink-0 items-center rounded-full bg-warning-soft px-3 text-[0.8rem] font-extrabold tabular-nums" aria-label={t("Total")}>
+            {Math.floor(totalMs / 60_000)}′ / {Math.round(plannedMs / 60_000)}′
+          </span>
+        </header>
+        <div className={cn("grid gap-4", hasScore && "lg:col-start-2 lg:row-start-2")}>
           <ol className="grid grid-cols-3 gap-1.5" aria-label={t("Segment {0} of {1}", state.index + 1, segments.length)}>
             {segments.map((s, i) => {
               const done = i < state.index;
@@ -398,11 +408,9 @@ export function RoutineTimer({
             <p className="max-w-md text-sm text-muted-foreground">{t(SEGMENT_HINT[seg.key])}</p>
 
             <div className="mt-1 flex items-start justify-center gap-5 sm:gap-7">
-              {state.startedAt && (
-                <RoundControl label={t("Done for today")} onClick={finish}>
-                  <Flag className="size-5" />
-                </RoundControl>
-              )}
+              <RoundControl label={t("Start over")} onClick={reset} disabled={!state.startedAt}>
+                <RotateCcw className="size-5" />
+              </RoundControl>
               <div className="flex flex-col items-center gap-1.5">
                 <button
                   type="button"
@@ -416,11 +424,9 @@ export function RoutineTimer({
                   {running ? t("Pause") : state.startedAt ? t("Continue") : t("Start practising")}
                 </span>
               </div>
-              {state.startedAt && (
-                <RoundControl label={state.index >= segments.length - 1 ? t("Finish") : t("Next segment")} onClick={skip}>
-                  <SkipForward className="size-5 fill-current" />
-                </RoundControl>
-              )}
+              <RoundControl label={state.index >= segments.length - 1 ? t("Finish") : t("Next segment")} onClick={skip} disabled={!state.startedAt}>
+                <SkipForward className="size-5 fill-current" />
+              </RoundControl>
             </div>
 
             {learning && (
@@ -431,23 +437,15 @@ export function RoutineTimer({
                 </Link>
               </p>
             )}
-            <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t pt-3 text-sm">
-              <span>
-                <span className="font-semibold">{t("Total")}</span>{" "}
-                <span className="tabular-nums text-muted-foreground">
-                  {mmss(totalMs)} / {Math.round(plannedMs / 60_000)}′
-                </span>
-              </span>
-              {state.startedAt && (
-                <Button variant="ghost" size="sm" onClick={reset} className="text-muted-foreground">
-                  <RotateCcw /> {t("Start over")}
-                </Button>
-              )}
-            </div>
+            {state.startedAt && (
+              <Button variant="outline" onClick={finish} className="w-full rounded-xl border-[1.5px] font-extrabold">
+                <Flag /> {t("Done for today")}
+              </Button>
+            )}
           </div>
         </div>
 
-        <div className={cn("grid gap-3", hasScore && "lg:col-start-2 lg:row-start-2")}>
+        <div className={cn("grid gap-3", hasScore && "lg:col-start-2 lg:row-start-3")}>
           {pieces.length > 0 && (
             <label className="grid gap-1.5 rounded-xl border bg-card p-3 text-sm font-semibold shadow-xs">
               {t("Piece you are practising")}
@@ -513,7 +511,7 @@ export function RoutineTimer({
           )}
         </div>
       {selected && pieceBpm && (
-        <section className="grid gap-3 rounded-[1.4rem] border bg-card p-3 shadow-[0_12px_28px_-18px_rgba(74,36,22,0.45)] sm:p-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+        <section className="grid gap-3 rounded-[1.4rem] border bg-card p-3 shadow-[0_12px_28px_-18px_rgba(74,36,22,0.45)] sm:p-5 lg:col-start-1 lg:row-span-2 lg:row-start-2">
           <div>
             {selected.segment && (
               <p className="text-xs font-extrabold tracking-[0.06em] text-primary uppercase">{t(SEGMENT_SHORT_LABEL[selected.segment])}</p>
@@ -538,14 +536,15 @@ export function RoutineTimer({
 }
 
 /** Round outline button with a caption under it (next to the big play button). */
-function RoundControl({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+function RoundControl({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
   return (
-    <div className="flex w-16 flex-col items-center gap-1.5 pt-3">
+    <div className={cn("flex w-16 flex-col items-center gap-1.5 pt-3", disabled && "opacity-45")}>
       <button
         type="button"
         onClick={onClick}
+        disabled={disabled}
         aria-label={label}
-        className="grid size-12 place-items-center rounded-full border bg-card text-foreground transition-colors hover:bg-muted active:scale-95"
+        className="grid size-12 place-items-center rounded-full border bg-card text-foreground transition-colors enabled:hover:bg-muted enabled:active:scale-95"
       >
         {children}
       </button>

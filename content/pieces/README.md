@@ -77,7 +77,16 @@ part Gitar 1 voice 2   # suara kedua di gitar yang sama (mis. bas yang ditahan)
 
 15 karya Unit 1. Tiga lagu rakyat ditulis ulang (`public_domain`): Lightly Row, Aura Lee, Moon Night (*Au clair de la
 lune*). Suara kedua dan akornya disusun sendiri. Dua belas latihan lainnya **dibuat baru** (`own_work`) dengan tujuan
-yang sama seperti latihan di modul (bukan salinan latihan buku sumber). Unit 2–4 menyusul.
+yang sama seperti latihan di modul (bukan salinan latihan buku sumber).
+
+Unit 2 (`own_work`): tangganada G, C, F mayor 2 oktaf, kromatik dari E dan D, arpeggio C/G/F mayor, dan
+`pola-arpeggio-c-g7` (lima pola tangan kanan ala studi Giuliani, bukan salinan studinya). Unit 4: `waltz-harmonik`
+(buatan sendiri, pengganti Walts Calatayud).
+
+**Belum ada notasi** (tulis ulang dari partitur yang benar di MuseScore, simpan dengan slug ini, lalu `npm run db:seed`):
+`allegretto-kuffner`, `andantino-cano`, `allegretto-aguado`, `andante-sor`, `andante-carulli`, `etude-aguado` (Unit 3),
+`walzer-carulli`, `anglaise-carulli`, `gallop-carcassi`, `spagnoletta`, `minuet-in-g` (Unit 4). Semuanya
+`public_domain`.
 
 Lihat juga bagian 9 di [docs/RENCANA_TEKNIS.md](../../docs/RENCANA_TEKNIS.md).
 

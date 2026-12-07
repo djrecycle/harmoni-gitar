@@ -1,0 +1,13 @@
+{
+  "slug": "kromatik-e-d",
+  "title": "Tangganada Kromatik dari E dan D",
+  "defaultBpm": 80,
+  "stageBpm": {
+    "1": 60,
+    "2": 70,
+    "3": 80
+  },
+  "timeSignature": "4/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan baru buatan sendiri untuk Harmoni Gitar (bukan salinan latihan buku sumber); kromatik posisi I, satu jari satu fret."
+}
