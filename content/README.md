@@ -77,7 +77,8 @@ Bentuk `data` divalidasi saat `npm run db:seed` (`src/lib/blocks.ts`): blok yang
   memberi peringatan. Sembunyikan dengan `"published": false`.
 
 Status saat ini (7 Des 2026): **Unit 1–4 berisi lengkap** dan `published: true`, masing-masing dengan Cek Unit.
-Unit 2 (Teknik 1) sudah punya notasi interaktif (latihan buatan sendiri). Etude Unit 3 dan lagu klasik Unit 4 belum
+Unit 2 (Teknik 1) sudah punya notasi interaktif (latihan buatan sendiri). Etude Unit 3 dan lagu klasik Unit 4: tiap pelajaran
+punya **latihan pendamping buatan sendiri** (notasi interaktif, teknik yang sama). Karya klasik aslinya belum
 punya notasi: blok `score`-nya merujuk slug yang belum ada di `content/pieces`, jadi siswa melihat "segera hadir" dan
 nomor halaman modul cetak. Begitu `<slug>.json` + `<slug>.musicxml` ditambahkan (lihat `content/pieces/README.md`),
 notasinya langsung muncul di pelajaran itu. Walts (B. Calatayud) diganti **Waltz Harmonik** buatan sendiri.

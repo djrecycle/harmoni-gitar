@@ -1,0 +1,13 @@
+{
+  "slug": "latihan-ritme-bas",
+  "title": "Latihan Pola Ritme dan Bas",
+  "defaultBpm": 80,
+  "stageBpm": {
+    "1": 50,
+    "2": 64,
+    "3": 80
+  },
+  "timeSignature": "4/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan pendamping buatan sendiri untuk Harmoni Gitar (bukan salinan karya di modul cetak). Pendamping Etude (D. Aguado): pola Ritme + Bas dengan bas bergantian, dua pola berurutan."
+}

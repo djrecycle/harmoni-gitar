@@ -1,0 +1,13 @@
+{
+  "slug": "latihan-bas-berjalan",
+  "title": "Latihan Bas Berjalan di Bawah Melodi",
+  "defaultBpm": 84,
+  "stageBpm": {
+    "1": 52,
+    "2": 68,
+    "3": 84
+  },
+  "timeSignature": "4/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan pendamping buatan sendiri untuk Harmoni Gitar (bukan salinan karya di modul cetak). Pendamping Anglaise (F. Carulli): bas berjalan not 1/4 (p) di bawah melodi not 1/8 (i-m bergantian), dengan Fine dan D.C."
+}

@@ -1,0 +1,8 @@
+# Akor tiga nada dipetik bersamaan (p-i-m). Putaran pertama berakhir di Kotak 1; putaran kedua lompat ke Kotak 2 dan selesai.
+time 4/4
+tempo 76
+part Gitar
+<A> [Am] 5.0p+3.2i+2.1m:q 5.0p+3.2i+2.1m:q 5.0p+3.2i+2.1m:h | [G] 6.3p+3.0i+2.0m:q 6.3p+3.0i+2.0m:q 6.3p+3.0i+2.0m:h | [F] 4.3p+3.2i+2.1m:q 4.3p+3.2i+2.1m:q 4.3p+3.2i+2.1m:h | [E] 6.0p+3.1i+2.0m:q 6.0p+3.1i+2.0m:q 6.0p+3.1i+2.0m:h
+[E] 6.0p+3.1i+2.0m:w {Kotak 1} !!
+<A ulang> [Am] 5.0p+3.2i+2.1m:q 5.0p+3.2i+2.1m:q 5.0p+3.2i+2.1m:h | [G] 6.3p+3.0i+2.0m:q 6.3p+3.0i+2.0m:q 6.3p+3.0i+2.0m:h | [F] 4.3p+3.2i+2.1m:q 4.3p+3.2i+2.1m:q 4.3p+3.2i+2.1m:h | [E] 6.0p+3.1i+2.0m:q 6.0p+3.1i+2.0m:q 6.0p+3.1i+2.0m:h
+[Am] 5.0p+3.2i+2.1m:w {Kotak 2} !end

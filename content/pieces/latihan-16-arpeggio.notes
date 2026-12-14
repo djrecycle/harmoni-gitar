@@ -1,0 +1,6 @@
+# Satu pola jari berulang. Tangan kiri memegang bentuk akor sepanjang birama.
+time 4/4
+tempo 66
+part Gitar
+<A> [C] 5.3p:s 3.0i:s 2.1m:s 1.0a:s 5.3p:s 3.0i:s 2.1m:s 1.0a:s 5.3p:s 3.0i:s 2.1m:s 1.0a:s 5.3p:s 3.0i:s 2.1m:s 1.0a:s | [C] 5.3p:s 3.0i:s 2.1m:s 1.0a:s 5.3p:s 3.0i:s 2.1m:s 1.0a:s 5.3p:s 3.0i:s 2.1m:s 1.0a:s 5.3p:s 3.0i:s 2.1m:s 1.0a:s | [G7] 6.3p:s 3.0i:s 2.0m:s 1.1a:s 6.3p:s 3.0i:s 2.0m:s 1.1a:s 6.3p:s 3.0i:s 2.0m:s 1.1a:s 6.3p:s 3.0i:s 2.0m:s 1.1a:s | [G7] 6.3p:s 3.0i:s 2.0m:s 1.1a:s 6.3p:s 3.0i:s 2.0m:s 1.1a:s 6.3p:s 3.0i:s 2.0m:s 1.1a:s 6.3p:s 3.0i:s 2.0m:s 1.1a:s
+[C] 5.3p:s 1.0a:s 2.1m:s 3.0i:s 5.3p:s 1.0a:s 2.1m:s 3.0i:s 5.3p:s 1.0a:s 2.1m:s 3.0i:s 5.3p:s 1.0a:s 2.1m:s 3.0i:s | [Am] 5.0p:s 1.0a:s 2.1m:s 3.2i:s 5.0p:s 1.0a:s 2.1m:s 3.2i:s 5.0p:s 1.0a:s 2.1m:s 3.2i:s 5.0p:s 1.0a:s 2.1m:s 3.2i:s | [G7] 6.3p:s 1.1a:s 2.0m:s 3.0i:s 6.3p:s 1.1a:s 2.0m:s 3.0i:s 6.3p:s 1.1a:s 2.0m:s 3.0i:s 6.3p:s 1.1a:s 2.0m:s 3.0i:s | [C] 5.3p:s 1.0a:s 2.1m:s 3.0i:s 5.3p:s 1.0a:s 2.1m:s 3.0i:s 5.3p:s 1.0a:s 2.1m:s 3.0i:s 5.3p:s 1.0a:s 2.1m:s 3.0i:s !end

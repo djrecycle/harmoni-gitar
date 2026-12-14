@@ -42,6 +42,13 @@
         {
           "type": "score",
           "data": {
+            "piece": "latihan-waltz-bas-tahan",
+            "note": "Latihan pendamping · waltz dengan bas ditahan (buatan sendiri)"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
             "piece": "walzer-carulli",
             "note": "Walzer · F. Carulli (modul cetak hal. 28)"
           }
@@ -99,6 +106,13 @@
           "data": {
             "markdown": "Bas bergerak di bawah melodi: jaga ketukan **tetap rata**. Bas dengan **p**, melodi dengan **i – m**. Sampai **Fine**, lanjut bagian kedua, lalu **D.C.**",
             "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "latihan-bas-berjalan",
+            "note": "Latihan pendamping · bas berjalan di bawah melodi (buatan sendiri)"
           }
         },
         {
@@ -240,6 +254,13 @@
         {
           "type": "score",
           "data": {
+            "piece": "latihan-lari-delapan",
+            "note": "Latihan pendamping · lari not 1/8 yang rata (buatan sendiri)"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
             "piece": "gallop-carcassi",
             "note": "Gallop · M. Carcassi (modul cetak hal. 31)"
           }
@@ -302,6 +323,13 @@
         {
           "type": "score",
           "data": {
+            "piece": "latihan-akor-tiga-nada",
+            "note": "Latihan pendamping · akor tiga nada dan kotak 1–2 (buatan sendiri)"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
             "piece": "spagnoletta",
             "note": "Spagnoletta · Anonim (modul cetak hal. 32)"
           }
@@ -359,6 +387,13 @@
           "data": {
             "markdown": "Angka Romawi **II** di bagian kedua: pindah ke **posisi II** (jari 1 di fret 2). **Bernapaslah** di akhir setiap frasa.",
             "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "latihan-posisi-ii",
+            "note": "Latihan pendamping · posisi I lalu posisi II (buatan sendiri)"
           }
         },
         {

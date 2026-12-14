@@ -1,0 +1,7 @@
+# Suara 1 = melodi (tangkai ke atas, mulai setelah tanda diam 1/8). Suara 2 = bas yang ditahan satu birama penuh.
+time 4/4
+tempo 72
+part Gitar
+<A> [C] r:e 1.0m:e 2.3i:e 2.1m:e 2.0i:q 2.1m:q | [G7] r:e 2.3m:e 2.0i:e 2.3m:e 1.1i:q 2.3m:q | [C] r:e 1.0m:e 1.3i:e 1.0m:e 2.3i:q 2.1m:q | [Am] r:e 2.1m:e 2.0i:e 3.2m:e 2.1i:q 1.0m:q | [Dm] r:e 2.3m:e 1.1i:e 2.3m:e 3.2i:q 2.3m:q | [G7] r:e 2.0m:e 2.3i:e 1.1m:e 2.3i:q 2.0m:q | [C] r:e 1.0m:e 2.3i:e 2.1m:e 2.3i:q 1.0m:q | [C] 2.1m:w !end
+part Gitar voice 2
+5.3p:w | 6.3p:w | 5.3p:w | 5.0p:w | 4.0p:w | 6.3p:w | 5.3p:w | 5.3p:w

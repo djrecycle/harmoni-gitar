@@ -1,0 +1,13 @@
+{
+  "slug": "latihan-melodi-akor",
+  "title": "Latihan Melodi di Atas Akor",
+  "defaultBpm": 72,
+  "stageBpm": {
+    "1": 46,
+    "2": 58,
+    "3": 72
+  },
+  "timeSignature": "4/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan pendamping buatan sendiri untuk Harmoni Gitar (bukan salinan karya di modul cetak). Pendamping Andante (F. Carulli): melodi dipetik apoyando, iringan akor tirando, dengan Fine dan D.C."
+}

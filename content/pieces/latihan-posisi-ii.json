@@ -1,0 +1,13 @@
+{
+  "slug": "latihan-posisi-ii",
+  "title": "Latihan Minuet: Posisi I lalu Posisi II",
+  "defaultBpm": 108,
+  "stageBpm": {
+    "1": 68,
+    "2": 88,
+    "3": 108
+  },
+  "timeSignature": "3/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan pendamping buatan sendiri untuk Harmoni Gitar (bukan salinan karya di modul cetak). Pendamping Minuet in G: tarian tiga ketukan di G mayor; bagian A di posisi I, bagian B di posisi II (jari 1 di fret 2)."
+}

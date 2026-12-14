@@ -1,0 +1,7 @@
+# Suara 1 = melodi (apoyando, lebih keras). Suara 2 = akor tiga nada (tirando, lebih lembut). Fine di birama 4, D.C. al Fine di birama 8.
+time 4/4
+tempo 72
+part Gitar
+<A> [C] 1.0m:q 1.3i:q 1.0m:q 2.1i:q | [G7] 2.3m:q 2.0i:q 2.3m:q 1.1i:q | [C] 1.0m:q 2.3i:q 2.1m:q 1.0i:q | [C] 2.1m:w {Fine} !! | <B> [Am] 3.2m:q 2.1i:q 1.0m:q 2.1i:q | [F] 1.1m:q 2.1i:q 3.2m:q 2.1i:q | [G7] 2.0m:q 2.3i:q 1.1m:q 2.3i:q | [G7] 2.3m:q 2.0i:q 3.0m:q 2.0i:q {D.C. al Fine}
+part Gitar voice 2
+5.3p+4.2i+3.0m:h 5.3p+4.2i+3.0m:h | 6.3p+4.0i+3.0m:h 6.3p+4.0i+3.0m:h | 5.3p+4.2i+3.0m:h 5.3p+4.2i+3.0m:h | 5.3p+4.2i+3.0m:w | 5.0p+4.2i+3.2m:h 5.0p+4.2i+3.2m:h | 6.1p+4.3i+3.2m:h 6.1p+4.3i+3.2m:h | 6.3p+4.0i+3.0m:h 6.3p+4.0i+3.0m:h | 6.3p+4.0i+3.0m:h 6.3p+4.0i+3.0m:h

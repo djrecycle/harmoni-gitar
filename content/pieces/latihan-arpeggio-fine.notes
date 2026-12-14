@@ -1,0 +1,6 @@
+# Arpeggio p-i-m-a dalam A minor. Bagian A berakhir di Fine; bagian B berakhir di D.C. al Fine.
+time 4/4
+tempo 88
+part Gitar
+<A> [Am] 5.0p:e 3.2i:e 2.1m:e 1.0a:e 5.0p:e 3.2i:e 2.1m:e 1.0a:e | [Am] 5.0p:e 3.2i:e 2.1m:e 1.0a:e 5.0p:e 3.2i:e 2.1m:e 1.0a:e | [E7] 6.0p:e 3.1i:e 2.0m:e 1.0a:e 6.0p:e 3.1i:e 2.0m:e 1.0a:e | [Am] 5.0p:e 3.2i:e 2.1m:e 1.0a:e 5.0p:e 3.2i:e 2.1m:e 1.0a:e {Fine} !!
+<B> [Dm] 4.0p:e 3.2i:e 2.3m:e 1.1a:e 2.3m:e 3.2i:e 2.3m:e 3.2i:e | [Am] 5.0p:e 3.2i:e 2.1m:e 1.0a:e 2.1m:e 3.2i:e 2.1m:e 3.2i:e | [E7] 6.0p:e 3.1i:e 2.0m:e 1.0a:e 2.0m:e 3.1i:e 2.0m:e 3.1i:e | [E7] 6.0p:e 3.1i:e 2.0m:e 1.0a:e 2.0m:e 3.1i:e 2.0m:e 3.1i:e {D.C. al Fine}
