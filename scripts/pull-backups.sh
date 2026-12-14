@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Tarik backup harian dari VPS ke laptop: Harmoni Gitar dan LMS Harmoni (satu VPS).
+# Tarik backup harian Harmoni Gitar dari VPS ke laptop. (LMS Harmoni punya penarikan sendiri:
+# scripts/pull-backups-lms.sh di proyek LMS_Harmoni.)
 #
 #   ./scripts/pull-backups.sh            # tarik sekarang
 #   ./scripts/pull-backups.sh --install  # pasang timer systemd user: tiap hari 08.00, menyusul kalau laptop mati
@@ -16,7 +17,7 @@ if [ "${1:-}" = "--install" ]; then
   mkdir -p "$UNIT_DIR"
   cat > "$UNIT_DIR/harmoni-pull-backups.service" <<EOF
 [Unit]
-Description=Tarik backup Harmoni Gitar + LMS Harmoni dari VPS
+Description=Tarik backup Harmoni Gitar dari VPS
 After=network-online.target
 
 [Service]
@@ -54,7 +55,7 @@ echo "==> $(date '+%F %T') menarik backup dari $VPS_HOST"
 
 status=0
 # nama lokal | folder di VPS | pola file
-for entry in "harmoni-gitar|/opt/harmoni-gitar/backups|harmoni-gitar-*" "harmoni-lms|/var/backups/harmoni-lms|harmoni-lms-*"; do
+for entry in "harmoni-gitar|/opt/harmoni-gitar/backups|harmoni-gitar-*"; do
   IFS='|' read -r name remote pattern <<< "$entry"
   mkdir -p "$DEST/$name"
   # -t menyimpan waktu file dari VPS, dipakai untuk retensi dan pengecekan umur di bawah.
