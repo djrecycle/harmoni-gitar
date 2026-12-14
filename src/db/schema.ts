@@ -693,6 +693,42 @@ export const appSetting = pgTable("app_setting", {
   ...timestamps,
 });
 
+/** A file in the teacher's library (the printed module as a PDF, a score book…). Students see only what is shared with them. */
+export const libraryItem = pgTable(
+  "library_item",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    teacherId: text("teacher_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    description: text("description"),
+    /** Storage key under library/ (see src/lib/storage.ts); readable only by the teacher and the students it is shared with. */
+    fileKey: text("file_key").notNull().unique(),
+    /** The name a download is saved under, e.g. "Modul_Latihan_Gitar_Klasik.pdf". */
+    fileName: text("file_name").notNull(),
+    sizeBytes: integer("size_bytes").notNull(),
+    ...timestamps,
+  },
+  (t) => [index("library_item_teacher_idx").on(t.teacherId)],
+);
+
+/** One student a library item is sent to. */
+export const libraryShare = pgTable(
+  "library_share",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    itemId: uuid("item_id")
+      .notNull()
+      .references(() => libraryItem.id, { onDelete: "cascade" }),
+    studentId: text("student_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex("library_share_unique").on(t.itemId, t.studentId), index("library_share_student_idx").on(t.studentId)],
+);
+
 /** In-app notification (new assignment, recording reviewed, schedule changed). */
 export const notification = pgTable(
   "notification",

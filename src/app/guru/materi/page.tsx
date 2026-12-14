@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { asc, eq, isNotNull } from "drizzle-orm";
-import { Eye, EyeOff, FilePlus2, Gift, Music, Pencil, Plus, Upload } from "lucide-react";
+import { Eye, EyeOff, FilePlus2, Gift, Library, Music, Pencil, Plus, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge, PageHeader } from "@/components/ui/misc";
@@ -58,6 +58,11 @@ export default async function MaterialsPage() {
             <Button asChild size="sm" variant="outline">
               <Link href="/guru/materi/partitur/baru">
                 <Music /> {t("Write a score")}
+              </Link>
+            </Button>
+            <Button asChild size="sm" variant="outline">
+              <Link href="/guru/materi/perpustakaan">
+                <Library /> {t("Library")}
               </Link>
             </Button>
             <Button asChild size="sm" variant="outline">

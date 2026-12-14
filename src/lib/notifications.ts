@@ -11,6 +11,7 @@ export const NOTIFICATION_TITLE: Record<string, string> = {
   recording_submitted: "New recording to review",
   recording_reviewed: "Your recording has been reviewed",
   assignment_done: "Assignment marked as done",
+  library_new: "New file from your teacher",
 };
 
 export async function notify(userIds: string | string[], n: { type: keyof typeof NOTIFICATION_TITLE; body?: string; link?: string }) {
