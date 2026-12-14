@@ -3,7 +3,7 @@
 #
 #   ./deploy.sh
 #
-# Pembangunan berjalan terlepas di VPS (log: /root/harmoni-gitar-deploy.log), jadi koneksi SSH yang putus
+# Pembangunan berjalan terlepas di VPS (log: $REMOTE_STATE/harmoni-gitar-deploy.log), jadi koneksi SSH yang putus
 # tidak menghentikannya: skrip ini hanya menyambung ulang dan terus mengikuti log sampai selesai.
 # Persiapan pertama kali di VPS: lihat bagian "Deploy ke VPS" di docs/RENCANA_TEKNIS.md.
 #
@@ -15,11 +15,14 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 VPS_HOST="${VPS_HOST:?Isi VPS_HOST di .deploy.env (mis. root@203.0.113.10)}"
 REMOTE_DIR="${REMOTE_DIR:-/opt/harmoni-gitar}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/id_ed25519}"
+# Login non-root (mis. ubuntu@server): isi REMOTE_SUDO=sudo dan REMOTE_STATE=/home/ubuntu di .deploy.env.
+REMOTE_STATE="${REMOTE_STATE:-/root}"
+REMOTE_SUDO="${REMOTE_SUDO:-}"
 
-LOG=/root/harmoni-gitar-deploy.log
-PIDFILE=/root/harmoni-gitar-deploy.pid
-EXITFILE=/root/harmoni-gitar-deploy.exit
-COMPOSE="docker compose --env-file .env.docker -f docker-compose.yml -f docker-compose.vps.yml"
+LOG="$REMOTE_STATE/harmoni-gitar-deploy.log"
+PIDFILE="$REMOTE_STATE/harmoni-gitar-deploy.pid"
+EXITFILE="$REMOTE_STATE/harmoni-gitar-deploy.exit"
+COMPOSE="${REMOTE_SUDO:+$REMOTE_SUDO }docker compose --env-file .env.docker -f docker-compose.yml -f docker-compose.vps.yml"
 
 SSH_OPTS=(-i "$SSH_KEY" -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ConnectTimeout=15)
 SSH=(ssh "${SSH_OPTS[@]}")
@@ -66,10 +69,11 @@ done
 
 echo "==> Memulai pembangunan ulang di VPS (terlepas)"
 # Hanya argumen satu kata di sini: ssh menggabungkannya jadi satu baris perintah.
-"${SSH[@]}" "$VPS_HOST" bash -s -- "$REMOTE_DIR" "$LOG" "$PIDFILE" "$EXITFILE" <<'REMOTE'
+"${SSH[@]}" "$VPS_HOST" bash -s -- "$REMOTE_DIR" "$LOG" "$PIDFILE" "$EXITFILE" "${REMOTE_SUDO:-nosudo}" <<'REMOTE'
 set -euo pipefail
-REMOTE_DIR="$1"; LOG="$2"; PIDFILE="$3"; EXITFILE="$4"
-COMPOSE="docker compose --env-file .env.docker -f docker-compose.yml -f docker-compose.vps.yml"
+REMOTE_DIR="$1"; LOG="$2"; PIDFILE="$3"; EXITFILE="$4"; SUDO_WORD="$5"
+if [ "$SUDO_WORD" = nosudo ]; then COMPOSE="docker compose"; else COMPOSE="$SUDO_WORD docker compose"; fi
+COMPOSE="$COMPOSE --env-file .env.docker -f docker-compose.yml -f docker-compose.vps.yml"
 if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
   echo "!! Deploy lain masih berjalan (pid $(cat "$PIDFILE")). Ikuti dengan: tail -f $LOG" >&2
   exit 1
