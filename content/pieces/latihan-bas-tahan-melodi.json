@@ -1,0 +1,13 @@
+{
+  "slug": "latihan-bas-tahan-melodi",
+  "title": "Latihan Bas Ditahan, Melodi Bergerak",
+  "defaultBpm": 72,
+  "stageBpm": {
+    "1": 46,
+    "2": 58,
+    "3": 72
+  },
+  "timeSignature": "4/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan pendamping buatan sendiri untuk Harmoni Gitar (bukan salinan karya di modul cetak). Pendamping Andantino (A. Cano): bas ditahan satu birama penuh sementara melodi bergerak setelah tanda diam 1/8."
+}

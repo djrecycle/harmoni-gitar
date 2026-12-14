@@ -1,0 +1,13 @@
+{
+  "slug": "latihan-arpeggio-fine",
+  "title": "Latihan Arpeggio dengan Fine dan D.C.",
+  "defaultBpm": 88,
+  "stageBpm": {
+    "1": 54,
+    "2": 70,
+    "3": 88
+  },
+  "timeSignature": "4/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan pendamping buatan sendiri untuk Harmoni Gitar (bukan salinan karya di modul cetak). Pendamping Allegretto (J. Küffner): arpeggio p-i-m-a di Am, E7, Dm dengan Fine dan D.C."
+}

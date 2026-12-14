@@ -160,6 +160,8 @@ Pertemuan dibuat otomatis dari `lesson_slot` untuk 8 minggu ke depan (dan seming
 | `app_setting` | Feature flag, nama studio, nomor WA guru, pengaturan pengingat, **durasi default timer rutinitas** (`routine`: `{ warmup: 15, etude: 10, piece: 10 }`; `warmup` = pemanasan, postur & teknik) |
 | `notification` | Notifikasi dalam aplikasi (tugas baru, rekaman dinilai, jadwal berubah) |
 | `push_subscription` | Untuk pengingat latihan via Web Push (tahap 4) |
+| `library_item` | **Perpustakaan guru** (14 Des 2026): berkas PDF (mis. modul cetak): judul, keterangan, `fileKey` (`library/<uuid>.pdf`), nama unduhan, ukuran |
+| `library_share` | Siswa yang dikirimi sebuah berkas (satu baris per siswa, unik per berkas). Dihapus = siswa kehilangan akses seketika |
 
 ## 6. Halaman (route)
 
@@ -173,6 +175,7 @@ Prefiks route dalam bahasa Indonesia agar mudah dibaca. Semua halaman dipriorita
 - `/siswa/latihan` sesi latihan: timer rutinitas 4 segmen, pilih materi, metronom, notasi alphaTab, tuner
 - `/siswa/tugas`, `/siswa/tugas/[id]` (rekam & kirim)
 - `/siswa/jurnal` riwayat latihan + pelacak mingguan
+- `/siswa/perpustakaan` berkas PDF yang dikirim guru (unduh). Berkasnya hanya bisa dibaca penerima dan gurunya (`/api/files/library/…`, dicek di server)
 - `/siswa/jadwal` pertemuan & absensi
 - `/siswa/tuner`, `/siswa/metronom` (alat berdiri sendiri)
 
@@ -183,6 +186,7 @@ Prefiks route dalam bahasa Indonesia agar mudah dibaca. Semua halaman dipriorita
 - `/guru/penilaian` antrean rekaman → form rubrik
 - `/guru/jadwal` kalender mingguan, kelola `lesson_slot`, absensi per pertemuan
 - `/guru/materi` (dulu `/guru/kurikulum`, dialihkan otomatis): unit/pelajaran, materi tambahan, partitur. `/guru/materi/pelajaran/baru` (`?unit=`, `?siswa=`), `/guru/materi/pelajaran/[id]` (ubah), `/guru/materi/pelajaran/[id]/pratinjau`, `/guru/materi/partitur/baru` (editor), `/guru/materi/partitur/unggah`, `/guru/materi/partitur/[slug]` (pratinjau), `/guru/materi/partitur/[slug]/ubah`
+- `/guru/materi/perpustakaan` **perpustakaan**: tambah PDF (maks. 30 MB, lewat `/api/upload/library`), pilih siswa penerima (notifikasi `library_new` ke yang baru dipilih), ubah judul, unduh, hapus. Berkas baru **belum dikirim ke siapa pun**. Impor lewat terminal: `npm run library:add -- <berkas.pdf> --title "…"` (di Docker: jalankan di service `tools` dengan folder berkas di-mount)
 - `/guru/pembayaran` **(tersembunyi, flag)**
 - `/guru/pengaturan` profil studio, feature flag, undangan aktif, durasi default timer rutinitas
 
@@ -221,7 +225,7 @@ Setiap tahap selesai = bisa dipakai siswa sungguhan.
 - alphaTab + karya Unit 1 dalam MusicXML (hasil tulis ulang notasi), target 3 tahap per karya, `piece_progress`.
 - Unit 2–4 dimasukkan bertahap sesuai selesainya notasi.
 - **Status (11 Nov 2026): Unit 1 selesai dan diuji di browser.**
-- **(7 Des 2026) Isi Unit 2–4 dibuat** mengikuti alur modul (hal. 19–33): pelajaran, fokus, tahap, daftar periksa, kuis, dan Cek Unit 2/3/4. Unit 2 punya notasi interaktif (latihan buatan sendiri). Notasi 11 etude/lagu klasik Unit 3–4 belum: tulis ulang dari partitur yang benar lewat MuseScore (lebih aman daripada ditulis dari ingatan), daftar slug di `content/pieces/README.md`. Walts Calatayud diganti Waltz Harmonik buatan sendiri.
+- **(7 Des 2026) Isi Unit 2–4 dibuat** mengikuti alur modul (hal. 19–33): pelajaran, fokus, tahap, daftar periksa, kuis, dan Cek Unit 2/3/4. Unit 2 punya notasi interaktif (latihan buatan sendiri). Notasi 11 etude/lagu klasik Unit 3–4 belum: tulis ulang dari partitur yang benar lewat MuseScore (lebih aman daripada ditulis dari ingatan), daftar slug di `content/pieces/README.md`. Walts Calatayud diganti Waltz Harmonik buatan sendiri. **(14 Des 2026)** Tiap etude/lagu klasik Unit 3–4 diberi satu latihan pendamping buatan sendiri (`own_work`, teknik yang sama) yang tampil di atas blok karya aslinya; notasi karya aslinya tetap menunggu MuseScore.
 - Catatan Tahap 2:
   - alphaTab **tidak di-bundle**: `scripts/copy-alphatab.mjs` (jalan otomatis sebelum `dev`/`build`) menyalin file browser alphaTab ke `public/alphatab/` (tidak masuk git), lalu pemutar memuatnya saat halaman dibuka. Dengan begitu worker, audio worklet, font Bravura, dan soundfont ditemukan tanpa plugin bundler (Turbopack tidak mem-bundle audio worklet).
   - Tanda "♪ alphaTab.net" di notasi adalah syarat lisensi alphaTab: jangan disembunyikan.
@@ -277,6 +281,7 @@ Setiap tahap selesai = bisa dipakai siswa sungguhan.
   - latihan buatan sendiri → `own_work`;
   - **Walts, B. Calatayud** → kemungkinan masih dilindungi; ganti atau `licensed` setelah ada izin;
   - latihan karangan penulis buku sumber → buat latihan baru (`own_work`).
+- **Perpustakaan (PDF modul cetak):** satu-satunya tempat berkas buku sumber boleh masuk. Berkasnya tidak pernah publik: hanya terbaca oleh guru pemiliknya dan siswa yang dipilih guru, dan tidak dikirim ke siapa pun secara otomatis. Modul memuat karya yang mungkin masih dilindungi (mis. Walts Calatayud), jadi **guru yang memutuskan** apakah modul boleh dibagikan ke siswa; aplikasi hanya menyediakan jalurnya.
 - Video demonstrasi direkam sendiri oleh guru.
 
 ## 10. Keamanan dan privasi

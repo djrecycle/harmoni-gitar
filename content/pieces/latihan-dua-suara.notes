@@ -1,0 +1,10 @@
+# Suara 1 = melodi (tangkai ke atas). Suara 2 = bas (tangkai ke bawah), dua not 1/2 per birama.
+# Di modul bagian ini memakai tanda ulang; di sini pengulangannya sudah ditulis lengkap.
+time 4/4
+tempo 66
+part Gitar
+<A> [C] 1.0m:q 1.3i:q 1.0m:q 2.1i:q | [G] 2.3m:q 2.0i:q 2.3m:q 1.3i:q | [Am] 1.0m:q 2.1i:q 1.0m:q 3.2i:q | [F] 1.1m:q 3.2i:q 2.1m:q 1.1i:q | [C] 1.0m:q 2.3i:q 2.1m:q 3.0i:q | [G7] 2.0m:q 2.3i:q 1.1m:q 2.3i:q | [C] 1.0m:q 2.3i:q 2.1m:q 2.3i:q | [C] 2.1m:w !!
+<B> [Am] 3.2m:q 2.1i:q 1.0m:q 2.1i:q | [Dm] 2.3m:q 1.1i:q 2.3m:q 3.2i:q | [G7] 2.0m:q 2.3i:q 1.1m:q 2.3i:q | [C] 1.0m:q 2.3i:q 2.1m:q 3.0i:q | [Am] 2.1m:q 1.0i:q 2.1m:q 3.2i:q | [F] 1.1m:q 2.1i:q 3.2m:q 2.1i:q | [G7] 2.0m:q 2.3i:q 1.1m:q 2.3i:q | [C] 2.1m:w !end
+part Gitar voice 2
+5.3p:h 4.2p:h | 6.3p:h 4.0p:h | 5.0p:h 4.2p:h | 6.1p:h 4.3p:h | 5.3p:h 4.2p:h | 6.3p:h 5.2p:h | 5.3p:h 4.2p:h | 5.3p:w
+5.0p:h 4.2p:h | 4.0p:h 5.0p:h | 6.3p:h 5.2p:h | 5.3p:h 4.2p:h | 5.0p:h 4.2p:h | 6.1p:h 4.3p:h | 6.3p:h 5.2p:h | 5.3p:w

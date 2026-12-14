@@ -33,6 +33,7 @@ const NAV: Record<"teacher" | "student", Item[]> = {
     { href: "/siswa/tuner", label: "Tuner", Icon: AudioLines },
     { href: "/siswa/tugas", label: "Assignments", Icon: ClipboardList },
     { href: "/siswa/karya", label: "Pieces", Icon: Music },
+    { href: "/siswa/perpustakaan", label: "Library", Icon: Library },
     { href: "/siswa/jurnal", label: "Journal", Icon: NotebookPen },
     { href: "/siswa/jadwal", label: "Schedule", Icon: CalendarDays },
     { href: "/siswa/metronom", label: "Metronome", Icon: Waves },
@@ -134,7 +135,7 @@ function StudentBottomNav() {
 }
 
 /** Links that are not in the students' bottom bar, for the avatar menu on Home. */
-export const STUDENT_MENU_HREFS = ["/siswa/tugas", "/siswa/karya", "/siswa/jurnal", "/siswa/jadwal", "/siswa/metronom", "/siswa/notifikasi"] as const;
+export const STUDENT_MENU_HREFS = ["/siswa/tugas", "/siswa/karya", "/siswa/perpustakaan", "/siswa/jurnal", "/siswa/jadwal", "/siswa/metronom", "/siswa/notifikasi"] as const;
 
 /**
  * The student's avatar on Home (unit colour, gold ring). Tapping it opens the menu with the pages that are not in the

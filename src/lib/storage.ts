@@ -64,13 +64,14 @@ export function mimeFromKey(key: string): string {
  *  - score/…                MusicXML of a piece: any signed-in user
  *  - recording/<studentId>/… student recordings: the student and their teacher
  *  - payment/<studentId>/…  payment proofs: the teacher only, and only while payments are on
+ *  - library/<id>.pdf       library files: the teacher who added it and the students it is shared with
  */
-export const KEY_PREFIXES = ["media", "score", "recording", "payment"] as const;
+export const KEY_PREFIXES = ["media", "score", "recording", "payment", "library"] as const;
 export type KeyPrefix = (typeof KEY_PREFIXES)[number];
 
 /** A valid storage key: only under one of KEY_PREFIXES, without `..`. */
 export function isValidKey(key: string) {
-  return /^(media|score|recording|payment)\/[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*\.[A-Za-z0-9]{2,8}$/.test(key) && !key.includes("..");
+  return /^(media|score|recording|payment|library)\/[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*\.[A-Za-z0-9]{2,8}$/.test(key) && !key.includes("..");
 }
 
 export async function saveFile(key: string, data: Buffer, contentType: string) {

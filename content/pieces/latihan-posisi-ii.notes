@@ -1,0 +1,10 @@
+# Bagian A di posisi I. Bagian B di posisi II: jari 1 di fret 2, tanpa dawai kosong. Bernapas di akhir tiap frasa.
+time 3/4
+tempo 108
+key 1
+part Gitar
+<A · posisi I> [G] 2.3m:q 2.0i:q 3.0m:q | [G] 3.2m:q 2.0i:q 2.3m:q | [D] 1.2m:q 2.3i:q 3.2m:q | [D] 2.3m:h. | [G] 2.3m:q 2.0i:q 3.0m:q | [C] 2.1m:q 3.2i:q 2.1m:q | [D] 3.2m:q 2.3i:q 1.2m:q | [G] 3.0m:h. !!
+<B · posisi II> [G] 1.3m:q 1.2i:q 2.5m:q | [G] 2.3m:q 3.4i:q 3.2m:q | [C] 3.5m:q 3.4i:q 3.2m:q | [D] 4.4m:q 3.2i:q 2.3m:q | [G] 1.3m:q 1.2i:q 2.5m:q | [Em] 2.5m:q 2.3i:q 3.4m:q | [D] 3.2m:q 4.4i:q 4.2m:q | [G] 4.5m:h. !end
+part Gitar voice 2
+6.3p:h. | 6.3p:h. | 4.0p:h. | 4.0p:h. | 6.3p:h. | 5.3p:h. | 4.0p:h. | 6.3p:h.
+6.3p:h. | 6.3p:h. | 5.3p:h. | 4.0p:h. | 6.3p:h. | 6.0p:h. | 4.0p:h. | 6.3p:h.

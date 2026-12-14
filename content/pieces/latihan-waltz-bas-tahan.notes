@@ -1,0 +1,7 @@
+# Ketukan 1 paling kuat. Suara 2 = bas (not 1/2 bertitik) ditahan selama melodi bergerak. Fine di birama 4, D.C. al Fine di birama 8.
+time 3/4
+tempo 100
+part Gitar
+<A> [C] 1.0m:q 1.3i:q 1.0m:q | [C] 2.3m:q 2.1i:q 2.3m:q | [G7] 2.0m:q 2.3i:q 1.1m:q | [C] 2.1m:h. {Fine} !! | <B> [Am] 3.2m:q 2.1i:q 1.0m:q | [F] 1.1m:q 2.1i:q 3.2m:q | [G7] 2.3m:q 2.0i:q 2.3m:q | [G7] 1.1m:q 2.3i:q 2.0m:q {D.C. al Fine}
+part Gitar voice 2
+5.3p:h. | 5.3p:h. | 6.3p:h. | 5.3p:h. | 5.0p:h. | 4.3p:h. | 6.3p:h. | 6.3p:h.

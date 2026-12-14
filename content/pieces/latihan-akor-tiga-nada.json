@@ -1,0 +1,13 @@
+{
+  "slug": "latihan-akor-tiga-nada",
+  "title": "Latihan Akor Tiga Nada dengan Kotak 1 dan 2",
+  "defaultBpm": 76,
+  "stageBpm": {
+    "1": 48,
+    "2": 62,
+    "3": 76
+  },
+  "timeSignature": "4/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan pendamping buatan sendiri untuk Harmoni Gitar (bukan salinan karya di modul cetak). Pendamping Spagnoletta (anonim): akor tiga nada dipetik bersamaan, dengan kotak volta 1 dan 2 yang ditulis lengkap."
+}

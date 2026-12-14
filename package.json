@@ -13,6 +13,7 @@
     "db:migrate": "tsx scripts/db-migrate.ts",
     "db:seed": "tsx scripts/seed-content.ts",
     "scores:build": "tsx scripts/build-scores.ts",
+    "library:add": "tsx scripts/add-library-file.ts",
     "setup:teacher": "tsx scripts/setup-teacher.ts"
   },
   "dependencies": {

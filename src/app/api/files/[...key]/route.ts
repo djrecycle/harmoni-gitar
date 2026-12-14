@@ -1,5 +1,7 @@
 import { Readable } from "node:stream";
 import { NextResponse } from "next/server";
+import { and, eq } from "drizzle-orm";
+import { db, schema } from "@/db";
 import { isTeacherOfStudent } from "@/lib/access";
 import { isFeatureEnabled } from "@/lib/features";
 import { getCurrentUser, type CurrentUser } from "@/lib/session";
@@ -13,12 +15,24 @@ export const runtime = "nodejs";
  *  - media/, score/   any signed-in user (lesson images and notation)
  *  - recording/<id>/  the student themself, or their teacher
  *  - payment/<id>/    their teacher only, and only while the payments feature is on
+ *  - library/         the teacher who added the file, and the students it is shared with
  */
 async function canRead(user: CurrentUser, key: string): Promise<boolean> {
   const [prefix, owner] = key.split("/");
   if (prefix === "media" || prefix === "score") return true;
   if (prefix === "recording") return owner === user.id || (user.role === "teacher" && (await isTeacherOfStudent(user.id, owner)));
   if (prefix === "payment") return user.role === "teacher" && (await isFeatureEnabled("payments")) && (await isTeacherOfStudent(user.id, owner));
+  if (prefix === "library") {
+    const [item] = await db.select({ id: schema.libraryItem.id, teacherId: schema.libraryItem.teacherId }).from(schema.libraryItem).where(eq(schema.libraryItem.fileKey, key)).limit(1);
+    if (!item) return false;
+    if (user.role === "teacher") return item.teacherId === user.id;
+    const [share] = await db
+      .select({ id: schema.libraryShare.id })
+      .from(schema.libraryShare)
+      .where(and(eq(schema.libraryShare.itemId, item.id), eq(schema.libraryShare.studentId, user.id)))
+      .limit(1);
+    return Boolean(share);
+  }
   return false;
 }
 

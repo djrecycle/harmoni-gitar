@@ -1,0 +1,13 @@
+{
+  "slug": "latihan-lari-delapan",
+  "title": "Latihan Lari Not 1/8 (Gallop)",
+  "defaultBpm": 100,
+  "stageBpm": {
+    "1": 60,
+    "2": 80,
+    "3": 100
+  },
+  "timeSignature": "2/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan pendamping buatan sendiri untuk Harmoni Gitar (bukan salinan karya di modul cetak). Pendamping Gallop (M. Carcassi): lari tangganada not 1/8 yang rata, dilatih per dua birama."
+}

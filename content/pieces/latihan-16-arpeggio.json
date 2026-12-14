@@ -1,0 +1,13 @@
+{
+  "slug": "latihan-16-arpeggio",
+  "title": "Latihan Arpeggio Not 1/16",
+  "defaultBpm": 66,
+  "stageBpm": {
+    "1": 40,
+    "2": 52,
+    "3": 66
+  },
+  "timeSignature": "4/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan pendamping buatan sendiri untuk Harmoni Gitar (bukan salinan karya di modul cetak). Pendamping Allegretto (D. Aguado): satu pola jari p-i-m-a berulang dalam not 1/16 di C, G7, dan Am."
+}

@@ -41,6 +41,13 @@
         {
           "type": "score",
           "data": {
+            "piece": "latihan-arpeggio-fine",
+            "note": "Latihan pendamping · arpeggio dengan Fine dan D.C. (buatan sendiri)"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
             "piece": "allegretto-kuffner",
             "note": "Allegretto · J. Küffner (modul cetak hal. 22)"
           }
@@ -110,6 +117,13 @@
           "data": {
             "markdown": "Setiap birama dibuka dengan **bas (p)**, melodi masuk sesudah **tanda diam 1/8**. Jangan terburu-buru. **Tahan nada bas** selama nilainya, sementara melodi bergerak.",
             "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "latihan-bas-tahan-melodi",
+            "note": "Latihan pendamping · bas ditahan, melodi bergerak (buatan sendiri)"
           }
         },
         {
@@ -195,6 +209,13 @@
         {
           "type": "score",
           "data": {
+            "piece": "latihan-16-arpeggio",
+            "note": "Latihan pendamping · arpeggio not 1/16 (buatan sendiri)"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
             "piece": "allegretto-aguado",
             "note": "Allegretto · D. Aguado (modul cetak hal. 24)"
           }
@@ -252,6 +273,13 @@
           "data": {
             "markdown": "**Dua suara**: melodi (tangkai not **ke atas**) dan bas (tangkai **ke bawah**). Bas ditahan sesuai nilai notnya. Perhatikan **tanda ulang** di tengah dan di akhir.",
             "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "latihan-dua-suara",
+            "note": "Latihan pendamping · melodi dan bas dalam dua suara (buatan sendiri)"
           }
         },
         {
@@ -326,6 +354,13 @@
         {
           "type": "score",
           "data": {
+            "piece": "latihan-melodi-akor",
+            "note": "Latihan pendamping · melodi di atas akor (buatan sendiri)"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
             "piece": "andante-carulli",
             "note": "Andante · F. Carulli (modul cetak hal. 26)"
           }
@@ -383,6 +418,13 @@
           "data": {
             "markdown": "Pelajari pola di kotak **Rhythm + Bass** dulu. Kuasai **No. 1** sebelum **No. 2**.",
             "title": "Fokus"
+          }
+        },
+        {
+          "type": "score",
+          "data": {
+            "piece": "latihan-ritme-bas",
+            "note": "Latihan pendamping · pola ritme dan bas (buatan sendiri)"
           }
         },
         {

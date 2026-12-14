@@ -83,7 +83,15 @@ Unit 2 (`own_work`): tangganada G, C, F mayor 2 oktaf, kromatik dari E dan D, ar
 `pola-arpeggio-c-g7` (lima pola tangan kanan ala studi Giuliani, bukan salinan studinya). Unit 4: `waltz-harmonik`
 (buatan sendiri, pengganti Walts Calatayud).
 
-**Belum ada notasi** (tulis ulang dari partitur yang benar di MuseScore, simpan dengan slug ini, lalu `npm run db:seed`):
+**Latihan pendamping Unit 3–4** (`own_work`, 14 Des 2026): tiap etude/lagu klasik di bawah punya satu latihan buatan sendiri dengan
+teknik yang sama, ditampilkan di pelajarannya tepat di atas blok karya aslinya. Bukan salinan karya di modul.
+`latihan-arpeggio-fine` (Küffner), `latihan-bas-tahan-melodi` (Cano), `latihan-16-arpeggio` (Aguado Allegretto),
+`latihan-dua-suara` (Sor), `latihan-melodi-akor` (Carulli Andante), `latihan-ritme-bas` (Aguado Etude),
+`latihan-waltz-bas-tahan` (Walzer), `latihan-bas-berjalan` (Anglaise), `latihan-lari-delapan` (Gallop),
+`latihan-akor-tiga-nada` (Spagnoletta), `latihan-posisi-ii` (Minuet in G). Format `.notes` belum punya tanda ulang dan
+volta, jadi pengulangan ditulis lengkap (volta diberi teks "Kotak 1" dan "Kotak 2").
+
+**Karya aslinya belum ada notasi** (tulis ulang dari partitur yang benar di MuseScore, simpan dengan slug ini, lalu `npm run db:seed`):
 `allegretto-kuffner`, `andantino-cano`, `allegretto-aguado`, `andante-sor`, `andante-carulli`, `etude-aguado` (Unit 3),
 `walzer-carulli`, `anglaise-carulli`, `gallop-carcassi`, `spagnoletta`, `minuet-in-g` (Unit 4). Semuanya
 `public_domain`.

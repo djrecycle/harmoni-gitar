@@ -1,0 +1,13 @@
+{
+  "slug": "latihan-waltz-bas-tahan",
+  "title": "Latihan Waltz: Bas Ditahan",
+  "defaultBpm": 100,
+  "stageBpm": {
+    "1": 64,
+    "2": 82,
+    "3": 100
+  },
+  "timeSignature": "3/4",
+  "copyrightStatus": "own_work",
+  "sourceNote": "Latihan pendamping buatan sendiri untuk Harmoni Gitar (bukan salinan karya di modul cetak). Pendamping Walzer (F. Carulli): bas not 1/2 bertitik ditahan selama satu birama, melodi tiga not 1/4, dengan Fine dan D.C."
+}

@@ -1,0 +1,7 @@
+# No. 1: bas (p) lalu akor (i-m-a), bergantian dua kali per birama.
+# No. 2: bas lalu dua akor 1/8.
+time 4/4
+tempo 80
+part Gitar
+<No. 1 · bas, akor> [C] 5.3p:q 3.0i+2.1m+1.0a:q 6.3p:q 3.0i+2.1m+1.0a:q | [C] 5.3p:q 3.0i+2.1m+1.0a:q 6.3p:q 3.0i+2.1m+1.0a:q | [G7] 6.3p:q 3.0i+2.0m+1.1a:q 4.0p:q 3.0i+2.0m+1.1a:q | [C] 5.3p:q 3.0i+2.1m+1.0a:q 6.3p:q 3.0i+2.1m+1.0a:q | [Am] 5.0p:q 3.2i+2.1m+1.0a:q 6.0p:q 3.2i+2.1m+1.0a:q | [F] 4.3p:q 3.2i+2.1m+1.1a:q 5.3p:q 3.2i+2.1m+1.1a:q | [G7] 6.3p:q 3.0i+2.0m+1.1a:q 4.0p:q 3.0i+2.0m+1.1a:q | [C] 5.3p:q 3.0i+2.1m+1.0a:q 6.3p:q 3.0i+2.1m+1.0a:q !!
+<No. 2 · bas, akor, akor> [C] 5.3p:q 3.0i+2.1m+1.0a:e 3.0i+2.1m+1.0a:e 6.3p:q 3.0i+2.1m+1.0a:e 3.0i+2.1m+1.0a:e | [C] 5.3p:q 3.0i+2.1m+1.0a:e 3.0i+2.1m+1.0a:e 6.3p:q 3.0i+2.1m+1.0a:e 3.0i+2.1m+1.0a:e | [G7] 6.3p:q 3.0i+2.0m+1.1a:e 3.0i+2.0m+1.1a:e 4.0p:q 3.0i+2.0m+1.1a:e 3.0i+2.0m+1.1a:e | [C] 5.3p:q 3.0i+2.1m+1.0a:e 3.0i+2.1m+1.0a:e 6.3p:q 3.0i+2.1m+1.0a:e 3.0i+2.1m+1.0a:e | [Am] 5.0p:q 3.2i+2.1m+1.0a:e 3.2i+2.1m+1.0a:e 6.0p:q 3.2i+2.1m+1.0a:e 3.2i+2.1m+1.0a:e | [F] 4.3p:q 3.2i+2.1m+1.1a:e 3.2i+2.1m+1.1a:e 5.3p:q 3.2i+2.1m+1.1a:e 3.2i+2.1m+1.1a:e | [G7] 6.3p:q 3.0i+2.0m+1.1a:e 3.0i+2.0m+1.1a:e 4.0p:q 3.0i+2.0m+1.1a:e 3.0i+2.0m+1.1a:e | [C] 5.3p:q 3.0i+2.1m+1.0a:e 3.0i+2.1m+1.0a:e 6.3p:q 3.0i+2.1m+1.0a:e 3.0i+2.1m+1.0a:e !end

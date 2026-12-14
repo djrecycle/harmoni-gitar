@@ -1,0 +1,7 @@
+# Suara 2 = bas berjalan (p), ketukan harus rata. Suara 1 = melodi not 1/8 dengan i-m bergantian.
+time 4/4
+tempo 84
+part Gitar
+<A> [C] 1.0m:e 2.3i:e 1.0m:e 1.1i:e 1.3m:e 1.1i:e 1.0m:e 2.3i:e | [G7] 2.0m:e 2.3i:e 1.1m:e 2.3i:e 2.0m:e 2.3i:e 1.1m:e 2.3i:e | [C] 1.0m:e 1.3i:e 1.0m:e 2.1i:e 1.0m:e 1.3i:e 1.0m:e 2.3i:e | [C] 2.1m:q 1.0i:q 2.1m:h {Fine} !! | <B> [Am] 2.1m:e 2.0i:e 3.2m:e 2.0i:e 2.1m:e 1.0i:e 2.1m:e 2.0i:e | [F] 3.2m:e 2.1i:e 1.1m:e 2.1i:e 3.2m:e 2.1i:e 1.1m:e 2.1i:e | [G7] 2.3m:e 1.1i:e 1.3m:e 1.1i:e 2.3m:e 2.0i:e 2.3m:e 2.0i:e | [G7] 2.3m:q 2.0i:q 2.3m:h {D.C. al Fine}
+part Gitar voice 2
+5.3p:q 4.2p:q 3.0p:q 4.2p:q | 6.3p:q 5.2p:q 4.0p:q 5.2p:q | 5.3p:q 4.2p:q 3.0p:q 4.2p:q | 5.3p:h 3.0p:h | 5.0p:q 4.2p:q 3.2p:q 4.2p:q | 6.1p:q 5.0p:q 5.3p:q 5.0p:q | 6.3p:q 5.2p:q 4.0p:q 5.2p:q | 6.3p:h 4.0p:h
